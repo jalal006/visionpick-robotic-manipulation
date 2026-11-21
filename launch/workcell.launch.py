@@ -4,6 +4,8 @@ import sys
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, ExecuteProcess, RegisterEventHandler
+from launch.actions import OpaqueFunction
+from launch_ros.actions import Node
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -16,7 +18,18 @@ from workcell_logic import load_config, world_xml
 def generate_launch_description():
     world = ROOT / "logs/workcell.sdf"
     world.parent.mkdir(exist_ok=True)
-    world.write_text(world_xml(load_config()))
+    def configure(context):
+        if LaunchConfiguration("camera").perform(context) == "false":
+            world.write_text(world_xml(load_config()))
+            return []
+        from camera_scene import generate
+        world.write_text(generate(int(LaunchConfiguration("seed").perform(context)),
+                                  LaunchConfiguration("empty").perform(context) == "true"))
+        return [
+            Node(package="ros_gz_bridge", executable="parameter_bridge", parameters=[
+                {"config_file": str(ROOT/"config/camera_bridge.yaml"), "use_sim_time": True}]),
+            ExecuteProcess(cmd=["python3", str(ROOT/"scripts/detect_blocks.py")], output="screen"),
+        ]
     def include(package, filename, arguments):
         path = Path(get_package_share_directory(package)) / "launch" / filename
         return IncludeLaunchDescription(PythonLaunchDescriptionSource(str(path)), launch_arguments=arguments.items())
@@ -27,6 +40,10 @@ def generate_launch_description():
         return []
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="true"),
+        DeclareLaunchArgument("camera", default_value="false", choices=["true","false"]),
+        DeclareLaunchArgument("empty", default_value="false", choices=["true","false"]),
+        DeclareLaunchArgument("seed", default_value="7"),
+        OpaqueFunction(function=configure),
         include("ur_simulation_gz", "ur_sim_control.launch.py", {
             "ur_type": "ur5e", "world_file": str(world), "launch_rviz": "false",
             "gazebo_gui": LaunchConfiguration("gui")}),

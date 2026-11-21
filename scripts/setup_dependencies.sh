@@ -7,6 +7,7 @@ source /etc/os-release
 packages=(ros-jazzy-moveit ros-jazzy-ur-simulation-gz ros-jazzy-ur-robot-driver
  ros-jazzy-gz-ros2-control ros-jazzy-ros2controlcli ros-jazzy-joint-state-broadcaster
  ros-jazzy-joint-trajectory-controller ros-jazzy-ros-gz ros-jazzy-rviz2
+ ros-jazzy-ros-gz-bridge ros-jazzy-cv-bridge ros-jazzy-vision-msgs python3-opencv
  python3-colcon-common-extensions python3-rosdep python3-pytest git)
 missing=()
 for p in "${packages[@]}"; do
