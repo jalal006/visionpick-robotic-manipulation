@@ -1,0 +1,12 @@
+---
+name: visionpick-gazebo-harmonic
+description: Launch or diagnose VisionPick’s Gazebo Harmonic workcell, scene geometry, readiness, and shutdown.
+---
+
+# Gazebo Harmonic workcell
+
+Start `bash scripts/launch_workcell.sh gui:=false` from the configured checkout for headless operation. The default opens Gazebo and RViz. The wrapper checks the shared launch lock, ROS nodes and Gazebo world services before starting `scripts/workcell_process.py`. Inspect any reported conflict in the selected domain and partition. Stop your own launch with Ctrl+C.
+
+Trace the world from `config/workcell.json` through `scripts/workcell_logic.py` and `launch/workcell.launch.py` to the generated `logs/workcell.sdf`. The launch includes the official UR control wrapper with a custom world and the official MoveIt wrapper with simulated time, once each. `scripts/workcell_scene.py` emits `SCENE_READY` after scene checks. For a mismatch, compare the live Gazebo poses and expanded SDF collision dimensions against the MoveIt readback in `scripts/workcell_runtime.py`. Keep object IDs stable across repeated additions.
+
+Camera mode adds the Ogre2 Sensors system and one-way image/info bridge to the same server. Use camera:=true seed:=7. Server-only WSLg and display-free EGL are distinct modes.

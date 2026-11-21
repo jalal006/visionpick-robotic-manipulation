@@ -1,5 +1,11 @@
 # VisionPick project status
 
+## November 21 local camera checkpoint
+
+Tested implementation `f42de9a67624c8353a3238e27795befa104d22b6` is local. Published baseline `6d67f29cd2c32e3fcf388ae763e87eab862cf1bc`. RGB, per-frame camera info, detections and overlays passed in WSLg GUI and server-only runs. Seeds 7, 11 and 19 yielded all nine expected blocks. Rebooting seed 7 reproduced the raw frame. Empty and absent-stream checks passed. Maximum annotation discrepancies were 1.24 pixels and 1.25 degrees. The suite passed 68 tests. See [commands and measurements](MILESTONE_03_VERIFICATION.md). The next checkpoint is owner testing before publication, followed by calibration and stamped TF2 geometry.
+
+## Historical November 14 checkpoint
+
 - **Project:** VisionPick — Autonomous Camera-Guided Robotic Manipulation.
 - **Checkpoint:** 2026-11-14, Europe/Prague.
 - **Verified milestone:** Milestone 2 COMPLETE locally; Milestone 1 remains functional.

@@ -17,8 +17,16 @@ published on [GitHub](https://github.com/jalal006/visionpick-robotic-manipulatio
 [latest verification](docs/MILESTONE_01_RECHECK_2026-11-08.md) and
 [limitations](docs/ENVIRONMENT.md) before presenting this work.
 
-This is independent of ReConFactory. No camera, gripper, perception, AI, sorting,
-or custom ROS package is implemented yet.
+## Run the Milestone 3 camera
+
+In each PowerShell window enter `wsl -d Ubuntu-24.04 -u ahadd --cd /home/ahadd/visionpick_ws`.
+Source `scripts/common.sh` in both Ubuntu shells. In the first run
+`bash scripts/launch_workcell.sh camera:=true seed:=7`. After SCENE_READY, run
+`python3 scripts/verify_camera.py` in the second. The verifier writes raw.png,
+overlay.png and result.json under logs/camera-check. The robot stays parked while
+the detector measures red, green and blue rectangles in image pixels.
+
+[Camera verification, repeat and empty-scene instructions](docs/MILESTONE_03_VERIFICATION.md).
 
 ## Run Milestone 2
 
@@ -159,8 +167,8 @@ For the RViz procedure and passive evidence recorder, see
 |---|---|---|
 | 1 | Reproducible UR5e + Gazebo + MoveIt, measured A/B/home | Locally verified |
 | 2 | Table, fixture, collision-aware execution and blocked-goal rejection | Locally verified |
-| 3 | Simulated camera, calibration and TF2 geometry | Planned |
-| 4 | OpenCV colored-block detection and pose estimation | Planned |
+| 3 | Rendered RGB and colored-block detections in pixels | Local implementation |
+| 4 | Calibration and TF2 robot-base localization | Planned |
 | 5 | Simulated gripper, objects, collision-aware grasp and place | Planned |
 | 6 | Autonomous sorting and placement verification | Planned |
 | 7 | Failure detection, recovery and randomized scenarios | Planned |
