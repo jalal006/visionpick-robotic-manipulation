@@ -89,7 +89,7 @@ The original raw/overlay pairs are retained locally in logs/m3 under each run na
 
 A fresh camera-disabled workcell passed the motion regression after the camera
 checks. The fixture blocked the negative goal and the three safe executions
-settled. Milestone 3 is verified locally and awaits owner testing and push approval.
+settled. Milestone 3 was subsequently published on main at `a919871`, directly following the tested implementation `f42de9a`.
 
 The complete interface audit also passed with RViz present in a fresh GUI launch.
 The single-message ROS CameraInfo inspection returned from the live bridge.

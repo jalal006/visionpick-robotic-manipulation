@@ -1,8 +1,16 @@
 # VisionPick project status
 
-## November 21 local camera checkpoint
+## November 28 · Milestone 4 verified locally
 
-Tested implementation `f42de9a67624c8353a3238e27795befa104d22b6` is local. Published baseline `6d67f29cd2c32e3fcf388ae763e87eab862cf1bc`. RGB, per-frame camera info, detections and overlays passed in WSLg GUI and server-only runs. Seeds 7, 11 and 19 yielded all nine expected blocks. Rebooting seed 7 reproduced the raw frame. Empty and absent-stream checks passed. Maximum annotation discrepancies were 1.24 pixels and 1.25 degrees. The suite passed 68 tests. See [commands and measurements](MILESTONE_03_VERIFICATION.md). The next checkpoint is owner testing before publication, followed by calibration and stamped TF2 geometry.
+Tested implementation `b3a1d44359c4249199a332873ebab8da3b4368f9`. Published baseline `a919871d9f64a24b00c3803b688449dc3ee6ded1`. Owner testing and explicit push approval are the next checkpoint. Milestone 5 introduces the simulated gripper.
+
+Five calibration landmarks gave a maximum residual of **0.8951 px** (rounded up). Seeds 25, 26, 28, 29 and 33 yielded **15/15 distinct blocks, 20/20 frames and 60/60 expected object observations**, with zero missing, duplicate, rejected or unexpected objects. Worst XY error was **2.856 mm** (rounded up), worst long-axis error **0.084°** (rounded up). The clipped-blue and empty runs each passed four advancing frames. The absent-stream check exited at the requested deadline. The existing seed 7 camera check passed and all 87 pytest cases passed in Jazzy.
+
+The first camera-disabled motion regression rejected a candidate safe B path because of fixture contact. A fresh run passed the negative control and all three measured executions. The GUI demonstration ran under WSLg. See [verification and reproduction commands](MILESTONE_04_VERIFICATION.md) and [per-frame numeric evidence](evidence/milestone04-results.json).
+
+## Published Milestone 3 camera checkpoint
+
+Remote main at `a919871d9f64a24b00c3803b688449dc3ee6ded1` includes its direct parent, the tested implementation `f42de9a67624c8353a3238e27795befa104d22b6`. RGB, per-frame camera info, detections and overlays passed in WSLg GUI and server-only runs. Seeds 7, 11 and 19 yielded all nine expected blocks. Rebooting seed 7 reproduced the raw frame. Empty and absent-stream checks passed. Maximum annotation discrepancies were 1.24 pixels and 1.25 degrees. The suite passed 68 tests. See [commands and measurements](MILESTONE_03_VERIFICATION.md).
 
 ## Historical November 14 checkpoint
 
@@ -16,7 +24,7 @@ Tested implementation `f42de9a67624c8353a3238e27795befa104d22b6` is local. Publi
 - The new final commit SHA and matching remote SHA are reported after publication,
   avoiding a self-referential commit in this file.
 
-## Current verification
+### Milestone 2 verification
 
 A fresh GUI-enabled workcell launch passed geometry readback, idempotent planning
 scene setup, collision-free home, safe A/B/home planning and execution, measured
@@ -45,7 +53,7 @@ Details: [verification](MILESTONE_02_VERIFICATION.md),
 [gripper research only](GRIPPER_FEASIBILITY.md).
 Historical Milestone 1 reports and evidence are unchanged.
 
-## Reproduce
+### Reproduce Milestone 2
 
 In Windows PowerShell:
 
@@ -72,7 +80,7 @@ Use `gui:=false` on the launcher for headless physics. Stop the launch with Ctrl
 The plain Ubuntu app opens a different distribution/user; from that Bash shell,
 use `wsl.exe` in place of PowerShell's `wsl`. Never run both milestone launchers.
 
-## Scope and limitations
+### Milestone 2 scope and limitations
 
 One solid worktable and one fixture, no camera, gripper, blocks, recognition,
 sorting or AI. Collision sampling is discrete. Contact topics reported no

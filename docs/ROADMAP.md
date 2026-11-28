@@ -1,6 +1,6 @@
 # VisionPick roadmap
 
-Milestones 1 and 2 are published. Milestone 3 is local pending owner testing.
+Milestones 1–3 are published. Milestone 4 is local pending owner verification.
 
 1. **Simulation foundation — COMPLETE:** official UR5e, Jazzy, Harmonic,
    controllers, measured A/B/home motion, MoveIt and RViz execution.
@@ -8,15 +8,11 @@ Milestones 1 and 2 are published. Milestone 3 is local pending owner testing.
    Gazebo and MoveIt, safe trajectory execution, measured settling, blocked-goal
    rejection with a successful planning-only control case. Gripper research only.
 3. **Rendered camera and image-space perception:** opt-in RGB, seeded rectangles,
-   pixel centers and orientations. See [local results](MILESTONE_03_VERIFICATION.md).
-4. **Camera geometry — PLANNED:** calibrate intrinsics/extrinsics and validate
-   timestamped TF2 localization in robot-base coordinates.
+   pixel centers and orientations. See [verification](MILESTONE_03_VERIFICATION.md).
+4. **Camera geometry — verified locally:** rendered landmark calibration and acquisition-time block localization in robot-base coordinates. See [verification](MILESTONE_04_VERIFICATION.md).
 5. **Gripper and grasp/place — PLANNED:** validate a simulated two-finger gripper,
    objects, contact or an explicitly validated attachment constraint, approach,
    retreat, collision-aware transport, release and placement checks.
-6. **Autonomous sorting — PLANNED:** explicit task state machine linking perception,
-   planning, grasping and visual placement verification.
-7. **Failure recovery — PLANNED:** bounded retries for stale images, misses,
-   failed plans and incorrect placement, with recorded outcomes.
-8. **Benchmark and release — PLANNED:** at least 30 seeded randomized scenes,
-   success/time/error metrics, reproducible demo and honestly scoped portfolio claims.
+6. **Multi-object sorting and safe failures — PLANNED:** coordinate perception, grasping, placement checks and bounded recovery.
+7. **Benchmark — PLANNED:** measure success, time and error across at least 30 seeded randomized scenes.
+8. **Final packaging — PLANNED:** publish the reproducible demo, documentation and CI.

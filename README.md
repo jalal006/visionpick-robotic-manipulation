@@ -17,6 +17,10 @@ published on [GitHub](https://github.com/jalal006/visionpick-robotic-manipulatio
 [latest verification](docs/MILESTONE_01_RECHECK_2026-11-08.md) and
 [limitations](docs/ENVIRONMENT.md) before presenting this work.
 
+## Run Milestone 4 localization
+
+The overhead camera now reports stamped block positions and long-axis orientations in the UR5e base frame. See the [two-terminal test and measured accuracy](docs/MILESTONE_04_VERIFICATION.md).
+
 ## Run the Milestone 3 camera
 
 In each PowerShell window enter `wsl -d Ubuntu-24.04 -u ahadd --cd /home/ahadd/visionpick_ws`.
@@ -167,12 +171,12 @@ For the RViz procedure and passive evidence recorder, see
 |---|---|---|
 | 1 | Reproducible UR5e + Gazebo + MoveIt, measured A/B/home | Locally verified |
 | 2 | Table, fixture, collision-aware execution and blocked-goal rejection | Locally verified |
-| 3 | Rendered RGB and colored-block detections in pixels | Local implementation |
-| 4 | Calibration and TF2 robot-base localization | Planned |
+| 3 | Rendered RGB and colored-block detections in pixels | Published |
+| 4 | Calibration and TF2 robot-base localization | Locally verified |
 | 5 | Simulated gripper, objects, collision-aware grasp and place | Planned |
-| 6 | Autonomous sorting and placement verification | Planned |
-| 7 | Failure detection, recovery and randomized scenarios | Planned |
-| 8 | Repeatable benchmarks, demo and portfolio release | Planned |
+| 6 | Multi-object sorting, placement verification and safe failures | Planned |
+| 7 | Benchmark on at least 30 seeded scenes | Planned |
+| 8 | Final demo, documentation and CI packaging | Planned |
 
 Details: [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md),
 [project status](docs/PROJECT_STATUS.md), [environment](docs/ENVIRONMENT.md).

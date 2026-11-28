@@ -12,3 +12,5 @@ Read the run in sequence: the negative control demonstrates fixture-dependent re
 For a Milestone 1 regression from home, use `python3 scripts/verify_motion.py --mode direct`, then `python3 scripts/verify_motion.py --mode moveit`, then `python3 scripts/verify_motion.py --mode direct --return-home`, sequentially in the sourced terminal. Compare observations with `docs/MILESTONE_01_VERIFICATION.md` or `docs/MILESTONE_02_VERIFICATION.md` as appropriate. A GUI demonstration, a headless run and historical evidence each support different claims. Keep the new run's raw results in `logs/`.
 
 Camera acceptance compares live synchronized images, camera info, detections and overlays over seeded, repeated and empty launches. Verify the absent-stream timeout and rerun verify_workcell.py in a fresh camera-disabled stack. See docs/MILESTONE_03_VERIFICATION.md.
+
+For Milestone 4, score all four matched frames per seed, report both distinct blocks and total observations, and retain failed motion attempts alongside any fresh retry. See docs/MILESTONE_04_VERIFICATION.md.

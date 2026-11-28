@@ -1,0 +1,824 @@
+{
+  "date": "2026-11-28",
+  "local_implementation": "b3a1d44359c4249199a332873ebab8da3b4368f9",
+  "published_baseline": "a919871d9f64a24b00c3803b688449dc3ee6ded1",
+  "pytest": {
+    "before": 68,
+    "after": 87
+  },
+  "render": "Ubuntu-24.04 WSLg llvmpipe; seed 25 GUI, remaining measurements server-only",
+  "optical_frame": "overhead_rgb_optical",
+  "K": [
+    756.8711090087891,
+    0.0,
+    320.0,
+    0.0,
+    756.8712043762207,
+    240.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "D": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "distortion_model": "plumb_bob",
+  "base_from_optical": [
+    [
+      0,
+      -1,
+      0,
+      0.87
+    ],
+    [
+      -1,
+      0,
+      0,
+      -0.29
+    ],
+    [
+      0,
+      0,
+      -1,
+      0.96
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "calibration": {
+    "raw_frame": "logs/m4/calibration/raw.png",
+    "identification": "magenta component centroids ordered by observed area",
+    "landmarks": [
+      {
+        "name": "northwest",
+        "world": [
+          1.015,
+          -0.1,
+          0.301
+        ],
+        "predicted": [
+          101.78222957258038,
+          73.46536474271323
+        ],
+        "observed": [
+          101.5,
+          73.5
+        ],
+        "error_px": 0.2843468527805833
+      },
+      {
+        "name": "northeast",
+        "world": [
+          1.015,
+          -0.48,
+          0.301
+        ],
+        "predicted": [
+          538.217770427421,
+          73.46536474271323
+        ],
+        "observed": [
+          537.5,
+          73.0
+        ],
+        "error_px": 0.8554289743986121
+      },
+      {
+        "name": "southwest",
+        "world": [
+          0.725,
+          -0.1,
+          0.301
+        ],
+        "predicted": [
+          101.78222957258029,
+          406.53463525728705
+        ],
+        "observed": [
+          101.5,
+          406.0
+        ],
+        "error_px": 0.6045563579793404
+      },
+      {
+        "name": "southeast",
+        "world": [
+          0.725,
+          -0.48,
+          0.301
+        ],
+        "predicted": [
+          538.2177704274209,
+          406.5346352572869
+        ],
+        "observed": [
+          537.5,
+          406.0
+        ],
+        "error_px": 0.8950023714014123
+      },
+      {
+        "name": "middle",
+        "world": [
+          0.87,
+          -0.29,
+          0.301
+        ],
+        "predicted": [
+          320.00000000000057,
+          239.9999999999999
+        ],
+        "observed": [
+          319.5,
+          239.5
+        ],
+        "error_px": 0.7071067811868691
+      }
+    ]
+  },
+  "evaluation": {
+    "per_frame_error_units": [
+      "xy_mm",
+      "yaw_deg_modulo_180"
+    ],
+    "aggregate": {
+      "frames": 20,
+      "distinct_blocks": 15,
+      "object_observations": 60,
+      "max_xy_mm": 2.855113873594237,
+      "mean_xy_mm": 1.397142436763787,
+      "max_yaw_deg": 0.08308032651819985,
+      "mean_yaw_deg": 0.024254837630163215
+    },
+    "scenes": {
+      "25": {
+        "expected": [
+          "blue",
+          "green",
+          "red"
+        ],
+        "stamps_ns": [
+          7800000000,
+          8000000000,
+          8200000000,
+          8800000000
+        ],
+        "counts_by_frame": [
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          }
+        ],
+        "missing": [],
+        "duplicate": [],
+        "unexpected": [],
+        "rejected_from_2d": [],
+        "errors_by_color": {
+          "blue": [
+            [
+              1.8229,
+              0.0187
+            ],
+            [
+              1.8229,
+              0.0187
+            ],
+            [
+              1.8229,
+              0.0187
+            ],
+            [
+              1.8229,
+              0.0187
+            ]
+          ],
+          "green": [
+            [
+              2.2679,
+              0.0025
+            ],
+            [
+              2.2679,
+              0.0025
+            ],
+            [
+              2.2679,
+              0.0025
+            ],
+            [
+              2.2679,
+              0.0025
+            ]
+          ],
+          "red": [
+            [
+              1.5008,
+              0.0492
+            ],
+            [
+              1.5008,
+              0.0492
+            ],
+            [
+              1.5008,
+              0.0492
+            ],
+            [
+              1.5008,
+              0.0492
+            ]
+          ]
+        }
+      },
+      "26": {
+        "expected": [
+          "blue",
+          "green",
+          "red"
+        ],
+        "stamps_ns": [
+          8000000000,
+          8200000000,
+          8400000000,
+          8800000000
+        ],
+        "counts_by_frame": [
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          }
+        ],
+        "missing": [],
+        "duplicate": [],
+        "unexpected": [],
+        "rejected_from_2d": [],
+        "errors_by_color": {
+          "blue": [
+            [
+              0.6492,
+              0.0543
+            ],
+            [
+              0.6492,
+              0.0543
+            ],
+            [
+              0.6492,
+              0.0543
+            ],
+            [
+              0.6492,
+              0.0543
+            ]
+          ],
+          "green": [
+            [
+              0.8284,
+              0.0067
+            ],
+            [
+              0.8284,
+              0.0067
+            ],
+            [
+              0.8284,
+              0.0067
+            ],
+            [
+              0.8284,
+              0.0067
+            ]
+          ],
+          "red": [
+            [
+              1.5455,
+              0.0015
+            ],
+            [
+              1.5455,
+              0.0015
+            ],
+            [
+              1.5455,
+              0.0015
+            ],
+            [
+              1.5455,
+              0.0015
+            ]
+          ]
+        }
+      },
+      "28": {
+        "expected": [
+          "blue",
+          "green",
+          "red"
+        ],
+        "stamps_ns": [
+          8000000000,
+          8200000000,
+          8400000000,
+          8600000000
+        ],
+        "counts_by_frame": [
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          }
+        ],
+        "missing": [],
+        "duplicate": [],
+        "unexpected": [],
+        "rejected_from_2d": [],
+        "errors_by_color": {
+          "blue": [
+            [
+              1.3688,
+              0.0058
+            ],
+            [
+              1.3688,
+              0.0058
+            ],
+            [
+              1.3688,
+              0.0058
+            ],
+            [
+              1.3688,
+              0.0058
+            ]
+          ],
+          "green": [
+            [
+              0.5926,
+              0.029
+            ],
+            [
+              0.5926,
+              0.029
+            ],
+            [
+              0.5926,
+              0.029
+            ],
+            [
+              0.5926,
+              0.029
+            ]
+          ],
+          "red": [
+            [
+              2.8551,
+              0.0219
+            ],
+            [
+              2.8551,
+              0.0219
+            ],
+            [
+              2.8551,
+              0.0219
+            ],
+            [
+              2.8551,
+              0.0219
+            ]
+          ]
+        }
+      },
+      "29": {
+        "expected": [
+          "blue",
+          "green",
+          "red"
+        ],
+        "stamps_ns": [
+          7000000000,
+          7200000000,
+          7400000000,
+          7600000000
+        ],
+        "counts_by_frame": [
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          }
+        ],
+        "missing": [],
+        "duplicate": [],
+        "unexpected": [],
+        "rejected_from_2d": [],
+        "errors_by_color": {
+          "blue": [
+            [
+              1.7826,
+              0.0056
+            ],
+            [
+              1.7826,
+              0.0056
+            ],
+            [
+              1.7826,
+              0.0056
+            ],
+            [
+              1.7826,
+              0.0056
+            ]
+          ],
+          "green": [
+            [
+              1.2157,
+              0.0831
+            ],
+            [
+              1.2157,
+              0.0831
+            ],
+            [
+              1.2157,
+              0.0831
+            ],
+            [
+              1.2157,
+              0.0831
+            ]
+          ],
+          "red": [
+            [
+              0.7018,
+              0.0319
+            ],
+            [
+              0.7018,
+              0.0319
+            ],
+            [
+              0.7018,
+              0.0319
+            ],
+            [
+              0.7018,
+              0.0319
+            ]
+          ]
+        }
+      },
+      "33": {
+        "expected": [
+          "blue",
+          "green",
+          "red"
+        ],
+        "stamps_ns": [
+          7400000000,
+          7600000000,
+          7800000000,
+          8000000000
+        ],
+        "counts_by_frame": [
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          },
+          {
+            "red": 1,
+            "green": 1,
+            "blue": 1
+          }
+        ],
+        "missing": [],
+        "duplicate": [],
+        "unexpected": [],
+        "rejected_from_2d": [],
+        "errors_by_color": {
+          "blue": [
+            [
+              2.423,
+              0.0158
+            ],
+            [
+              2.423,
+              0.0158
+            ],
+            [
+              2.423,
+              0.0158
+            ],
+            [
+              2.423,
+              0.0158
+            ]
+          ],
+          "green": [
+            [
+              1.123,
+              0.0186
+            ],
+            [
+              1.123,
+              0.0186
+            ],
+            [
+              1.123,
+              0.0186
+            ],
+            [
+              1.123,
+              0.0186
+            ]
+          ],
+          "red": [
+            [
+              0.2799,
+              0.0192
+            ],
+            [
+              0.2799,
+              0.0192
+            ],
+            [
+              0.2799,
+              0.0192
+            ],
+            [
+              0.2799,
+              0.0192
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "empty": {
+    "expected": [],
+    "stamps_ns": [
+      7400000000,
+      7600000000,
+      7800000000,
+      8000000000
+    ],
+    "counts_by_frame": [
+      {},
+      {},
+      {},
+      {}
+    ],
+    "missing": [],
+    "duplicate": [],
+    "unexpected": [],
+    "rejected_from_2d": [],
+    "errors_by_color": {}
+  },
+  "clipped_seed3": {
+    "expected": [
+      "green",
+      "red"
+    ],
+    "stamps_ns": [
+      11000000000,
+      11200000000,
+      11400000000,
+      11600000000
+    ],
+    "counts_by_frame": [
+      {
+        "red": 1,
+        "green": 1
+      },
+      {
+        "red": 1,
+        "green": 1
+      },
+      {
+        "red": 1,
+        "green": 1
+      },
+      {
+        "red": 1,
+        "green": 1
+      }
+    ],
+    "missing": [],
+    "duplicate": [],
+    "unexpected": [],
+    "rejected_from_2d": [],
+    "errors_by_color": {
+      "green": [
+        [
+          0.3174,
+          0.039
+        ],
+        [
+          0.3174,
+          0.039
+        ],
+        [
+          0.3174,
+          0.039
+        ],
+        [
+          0.3174,
+          0.039
+        ]
+      ],
+      "red": [
+        [
+          1.3956,
+          0.0315
+        ],
+        [
+          1.3956,
+          0.0315
+        ],
+        [
+          1.3956,
+          0.0315
+        ],
+        [
+          1.3956,
+          0.0315
+        ]
+      ]
+    },
+    "blue_roi_edge_pixels": [
+      17,
+      17,
+      17,
+      17
+    ]
+  },
+  "absent": {
+    "status": "FAIL",
+    "seed": 7,
+    "expected": [
+      "blue",
+      "green",
+      "red"
+    ],
+    "frames": [],
+    "reason": "No four advancing matched frames by wall deadline"
+  },
+  "camera7": {
+    "frame": "overhead_rgb_optical",
+    "stamps_ns": [
+      5400000000,
+      6000000000,
+      6200000000,
+      6400000000
+    ],
+    "labels": [
+      "blue",
+      "green",
+      "red"
+    ]
+  },
+  "motion": {
+    "first_attempt": "Safe A executed. ValidateSolution rejected the safe B candidate at points 91\u201393 (wrist_3_link / visionpick_fixture). Verifier exited FAIL before execution of safe B.",
+    "fresh_retry": "PASS",
+    "fixture_check": {
+      "utc": "2026-11-28T10:01:06.374552+00:00",
+      "sim_ns": 7331000000,
+      "event": "negative_test",
+      "target": [
+        0.0,
+        -0.8,
+        0.0,
+        -1.57,
+        0.0,
+        0.0
+      ],
+      "with_fixture": {
+        "valid": false,
+        "contacts": [
+          {
+            "body_1": "forearm_link",
+            "body_2": "visionpick_fixture",
+            "depth": 0.03867898487859689
+          },
+          {
+            "body_1": "wrist_1_link",
+            "body_2": "visionpick_fixture",
+            "depth": 0.029531575608426897
+          },
+          {
+            "body_1": "wrist_2_link",
+            "body_2": "visionpick_fixture",
+            "depth": 0.09347320712508544
+          },
+          {
+            "body_1": "wrist_3_link",
+            "body_2": "visionpick_fixture",
+            "depth": 0.09894974400296574
+          }
+        ]
+      },
+      "without_fixture": {
+        "valid": true,
+        "contacts": []
+      },
+      "fixture_restored": true,
+      "control_plan_executed": false
+    },
+    "executions": [
+      {
+        "label": "safe_a",
+        "max_tracking_error_rad": 9.857376581656752e-10
+      },
+      {
+        "label": "safe_b",
+        "max_tracking_error_rad": 2.3531876447435707e-10
+      },
+      {
+        "label": "home",
+        "max_tracking_error_rad": 1.2747618971693797e-09
+      }
+    ]
+  }
+}
