@@ -8,6 +8,8 @@ Five calibration landmarks gave a maximum residual of **0.8951 px** (rounded up)
 
 The first camera-disabled motion regression rejected a candidate safe B path because of fixture contact. A fresh run passed the negative control and all three measured executions. The GUI demonstration ran under WSLg. See [verification and reproduction commands](MILESTONE_04_VERIFICATION.md) and [per-frame numeric evidence](evidence/milestone04-results.json).
 
+A second November 28 run used WSLg server-only mode on all five evaluation seeds, including seed 25. The TF echo resolved, both controllers were active, and the MoveIt and scaled-controller trajectory actions were present. All 60 expected observations passed again. The first seed 7 camera launch timed out during ROS service setup before SCENE_READY. A fresh launch passed the camera check. Empty, clipped, absent-stream and fresh camera-disabled motion checks also passed. Numeric results are under `server_only_recheck` in the evidence file.
+
 ## Published Milestone 3 camera checkpoint
 
 Remote main at `a919871d9f64a24b00c3803b688449dc3ee6ded1` includes its direct parent, the tested implementation `f42de9a67624c8353a3238e27795befa104d22b6`. RGB, per-frame camera info, detections and overlays passed in WSLg GUI and server-only runs. Seeds 7, 11 and 19 yielded all nine expected blocks. Rebooting seed 7 reproduced the raw frame. Empty and absent-stream checks passed. Maximum annotation discrepancies were 1.24 pixels and 1.25 degrees. The suite passed 68 tests. See [commands and measurements](MILESTONE_03_VERIFICATION.md).

@@ -760,7 +760,7 @@
     ]
   },
   "motion": {
-    "first_attempt": "Safe A executed. ValidateSolution rejected the safe B candidate at points 91\u201393 (wrist_3_link / visionpick_fixture). Verifier exited FAIL before execution of safe B.",
+    "first_attempt": "Safe A executed. ValidateSolution rejected the safe B candidate at points 91–93 (wrist_3_link / visionpick_fixture). Verifier exited FAIL before execution of safe B.",
     "fresh_retry": "PASS",
     "fixture_check": {
       "utc": "2026-11-28T10:01:06.374552+00:00",
@@ -819,6 +819,142 @@
         "label": "home",
         "max_tracking_error_rad": 1.2747618971693797e-09
       }
+    ]
+  },
+  "server_only_recheck": {
+    "date": "2026-11-28",
+    "mode": "WSLg server-only, fresh launch per scene",
+    "scenes": {
+      "25": {
+        "stamp_ns": [
+          7400000000,
+          7600000000,
+          8000000000,
+          8200000000
+        ],
+        "max_by_color_xy_mm_yaw_deg": {
+          "red": [
+            1.50077,
+            0.04923
+          ],
+          "green": [
+            2.26793,
+            0.00254
+          ],
+          "blue": [
+            1.82293,
+            0.01873
+          ]
+        }
+      },
+      "26": {
+        "stamp_ns": [
+          8200000000,
+          8400000000,
+          8800000000,
+          9000000000
+        ],
+        "max_by_color_xy_mm_yaw_deg": {
+          "red": [
+            1.54545,
+            0.00145
+          ],
+          "green": [
+            0.8284,
+            0.0067
+          ],
+          "blue": [
+            0.64916,
+            0.05434
+          ]
+        }
+      },
+      "28": {
+        "stamp_ns": [
+          10600000000,
+          10800000000,
+          11000000000,
+          11200000000
+        ],
+        "max_by_color_xy_mm_yaw_deg": {
+          "red": [
+            2.85511,
+            0.0219
+          ],
+          "green": [
+            0.59259,
+            0.02896
+          ],
+          "blue": [
+            1.3688,
+            0.0058
+          ]
+        }
+      },
+      "29": {
+        "stamp_ns": [
+          7200000000,
+          7400000000,
+          7600000000,
+          7800000000
+        ],
+        "max_by_color_xy_mm_yaw_deg": {
+          "red": [
+            0.70184,
+            0.03192
+          ],
+          "green": [
+            1.21572,
+            0.08308
+          ],
+          "blue": [
+            1.78257,
+            0.00559
+          ]
+        }
+      },
+      "33": {
+        "stamp_ns": [
+          7800000000,
+          8000000000,
+          8200000000,
+          8400000000
+        ],
+        "max_by_color_xy_mm_yaw_deg": {
+          "red": [
+            0.27988,
+            0.01916
+          ],
+          "green": [
+            1.12298,
+            0.01865
+          ],
+          "blue": [
+            2.423,
+            0.01578
+          ]
+        }
+      }
+    },
+    "distinct_blocks": 15,
+    "frames": 20,
+    "object_observations": 60,
+    "max_xy_mm": 2.855113873594237,
+    "max_yaw_deg": 0.08308032651819985,
+    "clipped_blue_roi_edge_pixels": [
+      17,
+      17,
+      17,
+      17
+    ],
+    "empty_frames": 4,
+    "absent_result": "No four advancing matched frames by wall deadline",
+    "camera7_frames": 4,
+    "fixture_check": true,
+    "executions": [
+      "safe_a",
+      "safe_b",
+      "home"
     ]
   }
 }
