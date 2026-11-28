@@ -1,6 +1,8 @@
 """Compose installed Jazzy UR control and MoveIt launches, exactly once each."""
 from pathlib import Path
 import sys
+import json
+import math
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, ExecuteProcess, RegisterEventHandler
@@ -19,17 +21,34 @@ def generate_launch_description():
     world = ROOT / "logs/workcell.sdf"
     world.parent.mkdir(exist_ok=True)
     def configure(context):
+        localize = LaunchConfiguration("localize").perform(context) == "true"
+        calibration = LaunchConfiguration("calibration").perform(context) == "true"
         if LaunchConfiguration("camera").perform(context) == "false":
+            if localize or calibration:
+                raise ValueError("Enable camera:=true for localization or calibration")
             world.write_text(world_xml(load_config()))
             return []
         from camera_scene import generate
         world.write_text(generate(int(LaunchConfiguration("seed").perform(context)),
-                                  LaunchConfiguration("empty").perform(context) == "true"))
-        return [
+                                  LaunchConfiguration("empty").perform(context) == "true", calibration))
+        config=json.loads((ROOT/'config/camera.json').read_text())
+        mount=config['mount']
+        def fixed(parent, child, xyz, rpy):
+            values=dict(zip(('x','y','z','roll','pitch','yaw'), [*xyz,*rpy]))
+            args=[item for key,value in values.items() for item in ('--'+key,str(value))]
+            return Node(package='tf2_ros', executable='static_transform_publisher',
+                        name=child+'_publisher', arguments=args+['--frame-id',parent,'--child-frame-id',child])
+        nodes = [
+            fixed('world',mount,config['position'],config['mount_rpy']),
+            fixed(mount,mount+'_optical',[0,0,0],[-math.pi/2,0,-math.pi/2]),
             Node(package="ros_gz_bridge", executable="parameter_bridge", parameters=[
                 {"config_file": str(ROOT/"config/camera_bridge.yaml"), "use_sim_time": True}]),
             ExecuteProcess(cmd=["python3", str(ROOT/"scripts/detect_blocks.py")], output="screen"),
         ]
+        if localize:
+            nodes.append(ExecuteProcess(cmd=["python3", str(ROOT/"scripts/localize_blocks.py"),
+                                             "--ros-args","-p","use_sim_time:=true"],output="screen"))
+        return nodes
     def include(package, filename, arguments):
         path = Path(get_package_share_directory(package)) / "launch" / filename
         return IncludeLaunchDescription(PythonLaunchDescriptionSource(str(path)), launch_arguments=arguments.items())
@@ -42,6 +61,8 @@ def generate_launch_description():
         DeclareLaunchArgument("gui", default_value="true"),
         DeclareLaunchArgument("camera", default_value="false", choices=["true","false"]),
         DeclareLaunchArgument("empty", default_value="false", choices=["true","false"]),
+        DeclareLaunchArgument("calibration", default_value="false", choices=["true","false"]),
+        DeclareLaunchArgument("localize", default_value="false", choices=["true","false"]),
         DeclareLaunchArgument("seed", default_value="7"),
         OpaqueFunction(function=configure),
         include("ur_simulation_gz", "ur_sim_control.launch.py", {

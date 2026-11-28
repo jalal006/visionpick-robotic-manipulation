@@ -32,7 +32,7 @@ def layout(config, seed, empty=False):
     return blocks
 
 
-def generate(seed, empty):
+def generate(seed, empty, calibration=False):
     config = json.loads((ROOT/'config/camera.json').read_text())
     workcell = load_config()
     root = ET.fromstring(world_xml(workcell))
@@ -44,9 +44,9 @@ def generate(seed, empty):
         ET.SubElement(model,'static').text='true'
         ET.SubElement(model,'pose').text=' '.join(map(str,pose))
         return ET.SubElement(model,'link',name='body')
-    camera=body('overhead', [*config['position'],0,math.pi/2,0])
+    camera=body('overhead', [*config['position'],*config['mount_rpy']])
     sensor=ET.SubElement(camera,'sensor',name='rgb',type='camera')
-    for tag,value in [('topic','/visionpick/rgb'),('update_rate',config['rate']),('always_on','true'),('gz_frame_id','overhead_rgb')]:
+    for tag,value in [('topic','/visionpick/rgb'),('update_rate',config['rate']),('always_on','true'),('gz_frame_id',config['mount']+'_optical')]:
         ET.SubElement(sensor,tag).text=str(value)
     lens=ET.SubElement(sensor,'camera')
     ET.SubElement(lens,'horizontal_fov').text=str(config['horizontal_fov'])
@@ -54,9 +54,21 @@ def generate(seed, empty):
     image=ET.SubElement(lens,'image')
     for key in ('width','height'):
         ET.SubElement(image,key).text=str(config[key])
-    blocks=layout(config,seed,empty)
+    blocks=layout(config,seed,empty or calibration)
     table=next(o for o in workcell['objects'] if o['id']=='visionpick_table')
     z=table['pose'][2]+(table['dimensions'][2]+config['block_size'][2])/2
+    if calibration:
+        marks=json.loads((ROOT/'config/calibration_marks.json').read_text())
+        for name, mark in marks.items():
+            x, y, top = mark["point"]
+            side = mark["side_m"]
+            link=body(name,[x,y,top-.0005,0,0,0])
+            visual=ET.SubElement(link,'visual',name='mark')
+            box=ET.SubElement(ET.SubElement(visual,'geometry'),'box')
+            ET.SubElement(box,'size').text=f"{side} {side} 0.001"
+            material=ET.SubElement(visual,'material')
+            for tag in ('ambient','diffuse','emissive'):
+                ET.SubElement(material,tag).text='1 0 1 1'
     for b in blocks:
         link=body('block_'+b['color'],[b['x'],b['y'],z,0,0,b['yaw']])
         visual=ET.SubElement(link,'visual',name='block')
