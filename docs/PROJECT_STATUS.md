@@ -1,8 +1,8 @@
 # VisionPick project status
 
-## November 28 · Milestone 4 verified locally
+## November 28 · Milestone 4 published
 
-Tested implementation `b3a1d44359c4249199a332873ebab8da3b4368f9`. Published baseline `a919871d9f64a24b00c3803b688449dc3ee6ded1`. Owner testing and explicit push approval are the next checkpoint. Milestone 5 introduces the simulated gripper.
+Tested implementation `b3a1d44359c4249199a332873ebab8da3b4368f9`. Previous published baseline `a919871d9f64a24b00c3803b688449dc3ee6ded1`. The published checkpoint includes the repeat server-only verification recorded in `802af29`. Milestone 5 introduces the simulated gripper.
 
 Five calibration landmarks gave a maximum residual of **0.8951 px** (rounded up). Seeds 25, 26, 28, 29 and 33 yielded **15/15 distinct blocks, 20/20 frames and 60/60 expected object observations**, with zero missing, duplicate, rejected or unexpected objects. Worst XY error was **2.856 mm** (rounded up), worst long-axis error **0.084°** (rounded up). The clipped-blue and empty runs each passed four advancing frames. The absent-stream check exited at the requested deadline. The existing seed 7 camera check passed and all 87 pytest cases passed in Jazzy.
 

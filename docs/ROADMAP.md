@@ -1,6 +1,6 @@
 # VisionPick roadmap
 
-Milestones 1–3 are published. Milestone 4 is local pending owner verification.
+Milestones 1–4 are published. The next checkpoint is simulated grasp and place.
 
 1. **Simulation foundation — COMPLETE:** official UR5e, Jazzy, Harmonic,
    controllers, measured A/B/home motion, MoveIt and RViz execution.
@@ -9,7 +9,7 @@ Milestones 1–3 are published. Milestone 4 is local pending owner verification.
    rejection with a successful planning-only control case. Gripper research only.
 3. **Rendered camera and image-space perception:** opt-in RGB, seeded rectangles,
    pixel centers and orientations. See [verification](MILESTONE_03_VERIFICATION.md).
-4. **Camera geometry — verified locally:** rendered landmark calibration and acquisition-time block localization in robot-base coordinates. See [verification](MILESTONE_04_VERIFICATION.md).
+4. **Camera geometry — published:** rendered landmark calibration and acquisition-time block localization in robot-base coordinates. See [verification](MILESTONE_04_VERIFICATION.md).
 5. **Gripper and grasp/place — PLANNED:** validate a simulated two-finger gripper,
    objects, contact or an explicitly validated attachment constraint, approach,
    retreat, collision-aware transport, release and placement checks.

@@ -1,25 +1,26 @@
 # VisionPick — Autonomous Camera-Guided Robotic Manipulation
 
-A simulation-only robotics portfolio project: a UR5e will eventually locate randomly
-placed and rotated colored blocks using a rendered overhead camera, estimate grasp poses, plan
-collision-aware movements, sort objects, verify placement, recover from failures,
-and benchmark at least 30 seeded randomized scenes.
+VisionPick uses a rendered Gazebo camera to locate colored blocks on a simulated UR5e worktable. OpenCV detects each block in the image, and ROS 2 TF2 converts its center and long-axis orientation into the robot base frame at image acquisition time. The arm stays parked during localization.
 
-**Milestone 2 update, 2026-11-14:** a static worktable and fixture now share one
-geometry configuration between Gazebo and MoveIt. **Milestone 2 is COMPLETE:** real
-collision-aware execution, measured settling, blocked-goal rejection and fresh
-headless/GUI launches passed. See [Milestone 2 verification](docs/MILESTONE_02_VERIFICATION.md).
+**Milestone 4 results.** Five seeded scenes produced all 15 expected blocks in four frames each (60 observations). The largest XY error was 2.86 mm and the largest yaw error was 0.084° modulo 180°. Five rendered calibration landmarks agreed with their projected locations to within 0.90 pixels. [Per-frame measurements](docs/evidence/milestone04-results.json)
 
-**Preserved checkpoint, 2026-11-08: Milestone 1 verified locally.** Real Gazebo joint motion,
-A/B/home feedback verification, automatic MoveIt planning/execution, and one actual
-RViz MotionPlanning **Plan & Execute** operation have passed. The checkpoint is
-published on [GitHub](https://github.com/jalal006/visionpick-robotic-manipulation). Read
-[latest verification](docs/MILESTONE_01_RECHECK_2026-11-08.md) and
-[limitations](docs/ENVIRONMENT.md) before presenting this work.
+The next milestone adds a simulated gripper and grasp-and-place execution. Later milestones cover sorting, failure handling and a benchmark across at least 30 scenes.
 
 ## Run Milestone 4 localization
 
-The overhead camera now reports stamped block positions and long-axis orientations in the UR5e base frame. See the [two-terminal test and measured accuracy](docs/MILESTONE_04_VERIFICATION.md).
+In two Ubuntu terminals, enter the project checkout and source `scripts/common.sh`. Start the workcell in the first terminal.
+
+```bash
+bash scripts/launch_workcell.sh camera:=true localize:=true seed:=25
+```
+
+After `SCENE_READY`, run the verifier in the second terminal. Expect `PASS` with red, green and blue poses in `base_link`. Press Ctrl+C in the first terminal to shut down the workcell.
+
+```bash
+python3 scripts/verify_localization.py --seed 25 --output logs/my-m4-25
+```
+
+[WSL setup, calibration and full verification procedure](docs/MILESTONE_04_VERIFICATION.md)
 
 ## Run the Milestone 3 camera
 
@@ -169,10 +170,10 @@ For the RViz procedure and passive evidence recorder, see
 
 | Milestone | Intended outcome | State |
 |---|---|---|
-| 1 | Reproducible UR5e + Gazebo + MoveIt, measured A/B/home | Locally verified |
-| 2 | Table, fixture, collision-aware execution and blocked-goal rejection | Locally verified |
+| 1 | Reproducible UR5e + Gazebo + MoveIt, measured A/B/home | Published |
+| 2 | Table, fixture, collision-aware execution and blocked-goal rejection | Published |
 | 3 | Rendered RGB and colored-block detections in pixels | Published |
-| 4 | Calibration and TF2 robot-base localization | Locally verified |
+| 4 | Calibration and TF2 robot-base localization | Published |
 | 5 | Simulated gripper, objects, collision-aware grasp and place | Planned |
 | 6 | Multi-object sorting, placement verification and safe failures | Planned |
 | 7 | Benchmark on at least 30 seeded scenes | Planned |
