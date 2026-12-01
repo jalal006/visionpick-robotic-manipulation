@@ -1,5 +1,19 @@
 # Environment audits
 
+## Running the current workcell
+
+Use the Ubuntu-24.04 Linux checkout at `/home/ahadd/visionpick_ws`. Run
+`bash scripts/setup_dependencies.sh` to install missing apt packages, then
+`source scripts/common.sh` in each terminal. The project runs its scripts
+directly against ROS 2 Jazzy and Gazebo Harmonic.
+
+The camera uses `ros-jazzy-ros-gz-bridge`, `ros-jazzy-cv-bridge`,
+`ros-jazzy-vision-msgs` and `python3-opencv`. Localization also uses
+`ros-jazzy-tf2-ros-py` and `python3-scipy`. The Milestone 4 camera checks
+used WSLg with both GUI and server-only launches. The latter still used the
+WSLg display for rendering. Display-free EGL remains unverified.
+[Verified versions and reproduction commands](MILESTONE_04_VERIFICATION.md)
+
 ## Milestone 2 audit — 2026-11-14 (Europe/Prague)
 
 The canonical Ubuntu-24.04 workspace is `/home/ahadd/visionpick_ws`, user `ahadd`.

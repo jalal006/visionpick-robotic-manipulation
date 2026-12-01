@@ -5,7 +5,7 @@ description: Run VisionPick’s simulation acceptance checks and distinguish liv
 
 # Simulation validation
 
-Use the two-terminal workcell procedure in `AGENTS.md`. `python3 -m pytest -q` exercises pure logic and saved evidence, including `tests/test_workcell_report.py`. A fresh integration result requires a new verifier run after `SCENE_READY`.
+Use the two-terminal workcell procedure in `AGENTS.md`. `python3 -m pytest -q` exercises geometry, acquisition-time TF2 lookup with a local buffer, and saved evidence, including `tests/test_workcell_report.py`. A fresh integration result requires a new verifier run after `SCENE_READY`.
 
 Read the run in sequence: the negative control demonstrates fixture-dependent rejection, then safe A, safe B and home each produce an `executed` event. Check final `PASS` and exit status. Look for advancing simulated timestamps, measured excursion and settled tracking error within 0.02 rad; Milestone 2 requires multiple fresh settled samples spanning at least 0.2 simulated seconds. Contact silence alone cannot establish collision-free execution. Planner point counts and wall times can vary.
 

@@ -12,7 +12,7 @@ A second November 28 run used WSLg server-only mode on all five evaluation seeds
 
 ## Published Milestone 3 camera checkpoint
 
-Remote main at `a919871d9f64a24b00c3803b688449dc3ee6ded1` includes its direct parent, the tested implementation `f42de9a67624c8353a3238e27795befa104d22b6`. RGB, per-frame camera info, detections and overlays passed in WSLg GUI and server-only runs. Seeds 7, 11 and 19 yielded all nine expected blocks. Rebooting seed 7 reproduced the raw frame. Empty and absent-stream checks passed. Maximum annotation discrepancies were 1.24 pixels and 1.25 degrees. The suite passed 68 tests. See [commands and measurements](MILESTONE_03_VERIFICATION.md).
+The Milestone 3 publication commit `a919871d9f64a24b00c3803b688449dc3ee6ded1` includes its direct parent, the tested implementation `f42de9a67624c8353a3238e27795befa104d22b6`. RGB, per-frame camera info, detections and overlays passed in WSLg GUI and server-only runs. Seeds 7, 11 and 19 yielded all nine expected blocks. Rebooting seed 7 reproduced the raw frame. Empty and absent-stream checks passed. Maximum annotation discrepancies were 1.24 pixels and 1.25 degrees. The suite passed 68 tests. See [commands and measurements](MILESTONE_03_VERIFICATION.md).
 
 ## Historical November 14 checkpoint
 

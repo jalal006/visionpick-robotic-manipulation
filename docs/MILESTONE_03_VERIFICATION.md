@@ -32,8 +32,10 @@ a missing stream. Use separate output folders to retain each run.
 The camera at (0.87, -0.29, 0.96) m faces down. In the rendered image increasing
 world Y goes left and increasing world X goes up. Comparing the seed manifest
 to the visible colors checks handedness independently of the detector. The
-neutral sensor frame is overhead_rgb. No metric camera calibration or TF estimate
-is published. The scene uses static visual blocks, matte colors, a bounded seeded
+Milestone 3 run used the frame `overhead_rgb` and reported detections in pixels.
+The current camera publishes its images and calibration in `overhead_rgb_optical`.
+With `localize:=true`, the localizer also publishes metric block poses in `base_link`.
+[Milestone 4 verification](MILESTONE_04_VERIFICATION.md). The scene uses static visual blocks, matte colors, a bounded seeded
 sampler and circumscribed-circle clearance around rotated rectangles. The
 detector's only runtime inputs are the RGB topic and config/detector.json.
 It thresholds HSV within a 12-pixel inset, opens masks with a 3×3 kernel, checks

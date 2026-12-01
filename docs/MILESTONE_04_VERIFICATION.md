@@ -32,7 +32,7 @@ Press Ctrl+C in tab 2 to stop the continuous TF echo, then Ctrl+C in tab 1 to st
 
 ## Repeat acceptance locally
 
-Use a fresh launch for each row. Run the verifier from the second sourced terminal. For localization add `--output logs/my-m4-CASE`, replacing CASE with a distinct name. Compact measurements from the implementation run are in [the evidence file](evidence/milestone04-results.json).
+Start a fresh launch for each seed and scene. Run the listed verifier in the second sourced terminal. For the absent-stream case, stop the seed 7 launch first. Replace N in both commands with the same numeric seed. Compact measurements from the implementation run are in [the evidence file](evidence/milestone04-results.json).
 
 | Case | Arguments to scripts/launch_workcell.sh | Verifier in tab 2 |
 |---|---|---|

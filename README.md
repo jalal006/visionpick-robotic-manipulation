@@ -86,11 +86,11 @@ Milestone 1 commands below remain available and also pass in the workcell from h
 Open **Windows PowerShell** from the Start menu and run:
 
 ```powershell
-wsl -d Ubuntu-24.04 --cd '~'
+wsl -d Ubuntu-24.04 -u ahadd --cd /home/ahadd/visionpick_ws
 ```
 
 The plain **Ubuntu** app opens a separate distribution with a different home
-directory. From inside that app, enter `wsl.exe -d Ubuntu-24.04 --cd '~'`
+directory. From inside that app, enter `wsl.exe -d Ubuntu-24.04 -u ahadd --cd /home/ahadd/visionpick_ws`
 first. Confirm `echo "$WSL_DISTRO_NAME"` prints `Ubuntu-24.04`.
 Do not paste PowerShell's `wsl` command into Bash; use `wsl.exe` there.
 
@@ -102,14 +102,14 @@ a review snapshot:
 ```bash
 cd ~/visionpick_ws
 bash scripts/setup_dependencies.sh
+source scripts/common.sh
 bash scripts/check_environment.sh
 python3 -m pytest -q
-source scripts/common.sh
 bash scripts/launch_simulation.sh
 ```
 
 Leave the simulation terminal open. Open a **second Windows PowerShell** window,
-run `wsl -d Ubuntu-24.04 --cd '~'`, then paste this complete block:
+run `wsl -d Ubuntu-24.04 -u ahadd --cd /home/ahadd/visionpick_ws`, then paste this complete block:
 
 ```bash
 cd ~/visionpick_ws
@@ -185,7 +185,7 @@ Details: [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md),
 ## Evidence, limitations and publication
 
 Compact observed numeric evidence is tracked in
-[the evidence JSON](docs/evidence/milestone01-results.json).
+[the milestone evidence directory](docs/evidence/).
 Raw logs, screenshots, caches and videos are ignored. The measured tiny direct
 controller errors reflect ideal simulated position control, not real-robot accuracy.
 

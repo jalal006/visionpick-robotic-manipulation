@@ -158,12 +158,16 @@ Follow the complete two-terminal instructions in README.md. Main commands:
 source scripts/common.sh
 python3 -m pytest -q
 bash scripts/launch_workcell.sh
-# Second terminal, same distribution/user/workspace:
+```
+
+After `SCENE_READY`, use a second terminal in the same distribution and workspace.
+
+```bash
 source scripts/common.sh
 python3 scripts/verify_workcell.py
 ```
 
-Wait for SCENE_READY, then watch the measured robot during execution. Do not manually
+Watch the measured robot during execution. Do not manually
 execute other goals during the negative-control test. Reports and raw logs default
 to ignored logs/. Stop the launcher with Ctrl+C; relaunch to reset the world.
 

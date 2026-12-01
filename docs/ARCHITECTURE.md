@@ -63,8 +63,8 @@ flowchart LR
     World --> Gazebo[Gazebo UR5e and static workcell]
     Scene --> Plan[MoveGroup plan_only]
     Plan --> Checks[Limits and sampled collision checks]
-    Checks --> Execute[ExecuteTrajectory]
-    Execute --> Controller[Existing scaled trajectory controller]
+    Checks --> Execute[MoveIt ExecuteTrajectory]
+    Execute -->|FollowJointTrajectory| Controller[Scaled joint trajectory controller]
     Controller --> Gazebo
     Gazebo --> Feedback[Joint feedback and TF]
     Feedback --> Verify[Settling and measured-state checks]
@@ -114,7 +114,7 @@ flowchart LR
     Plugin --> Gazebo[Gazebo Harmonic UR5e]
     Gazebo --> Plugin
     Plugin --> JS[joint_state_broadcaster]
-    JS --> Feedback[/joint_states]
+    JS --> Feedback["/joint_states"]
     Feedback --> Client
     Feedback --> MoveIt
     Feedback --> RSP[robot_state_publisher]

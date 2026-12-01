@@ -27,7 +27,7 @@ November 8 at 00:xx in Europe/Prague. No timestamps were rewritten.
 - Live MoveIt acceleration settings: 5 rad/s² on all six joints.
 - No unexpected controller crash during these movement sequences.
 
-Full commands: [PROJECT_STATUS.md](PROJECT_STATUS.md). Both official launch files
+The [Milestone 1 run instructions](../README.md#run-milestone-1) give the launcher and motion-verification commands. Both official launch files
 were re-inspected with --show-args; only the combined MoveIt launch was started.
 
 ## Actual measured movement
