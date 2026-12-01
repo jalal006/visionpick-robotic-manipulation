@@ -1,5 +1,47 @@
 # VisionPick architecture
 
+## Milestones 3 and 4 · From rendered pixels to a robot-base pose
+
+The arm stays parked while the overhead camera observes the worktable. Enabling
+`camera:=true` adds the Gazebo RGB sensor, a one-way ROS bridge and the OpenCV
+detector. Adding `localize:=true` starts the node that estimates metric block poses.
+
+```mermaid
+flowchart LR
+    Camera[Gazebo overhead camera] --> Bridge[ros_gz_bridge]
+    Bridge -->|Raw RGB image| Detector[detect_blocks.py]
+    Detector -->|Oriented 2D boxes| Localizer[localize_blocks.py]
+    Bridge -->|CameraInfo| Localizer
+    TF[TF2 at image acquisition] --> Localizer
+    Localizer -->|Detection3DArray in base_link| Poses[Stamped block poses]
+```
+
+**Image-space detection.** The bridge publishes raw RGB on
+`/visionpick/camera/image_raw` and calibration on `/visionpick/camera/camera_info`.
+For each detected color, OpenCV fits an oriented rectangle to the block pixels.
+The detector publishes these boxes on `/visionpick/detections` with the source
+image header. It also publishes an annotated image for inspection.
+
+**Frames and timing.** The Gazebo sensor and the static TF chain
+`world → overhead_rgb → overhead_rgb_optical` use the mount pose from
+`config/camera.json`. The localizer pairs detections and CameraInfo by exact,
+nonzero acquisition stamp and optical frame, then requests the transform into
+`base_link` at that stamp. It buffers up to 16 acquisitions while waiting for
+inputs or TF, expires pending entries after one second of wall time, and clears
+pending state when simulated time moves backward.
+
+**Metric pose.** Using the live camera intrinsics and distortion coefficients,
+the localizer back-projects the box center and two long-axis endpoints. Their
+rays intersect the configured block-top plane at 0.320 m. The two endpoints
+give the long-axis yaw, which is equivalent under a 180° rotation. The output
+on `/visionpick/localization/detections_3d` gives each block's color, dimensions
+and geometric center at 0.310 m, stamped in `base_link` at image acquisition.
+
+A valid empty detection produces a stamped empty array. An invalid or ambiguous
+frame is discarded. The evaluation verifier compares the poses against the seeded
+scene layout. The running localizer relies on camera observations, TF and the
+configured table and block dimensions. [Calibration and verification procedure](MILESTONE_04_VERIFICATION.md)
+
 ## Milestone 2 workcell
 
 `config/workcell.json` defines the axis-aligned boxes once. The local workcell
