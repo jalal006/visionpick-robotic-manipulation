@@ -1,0 +1,152 @@
+import math
+from pathlib import Path
+import sys
+import numpy as np
+import pytest
+from scipy.spatial.transform import Rotation
+from vision_msgs.msg import Detection3D, Detection3DArray, ObjectHypothesisWithPose
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from manipulation_scene import TASK, workcell
+from pick_geometry import StableTarget, wrist_goal
+from verify_pick_place import evaluate
+
+SIZE=[.066,.032,.02]
+
+
+def observation(stamp,yaw=.4):
+    result=Detection3DArray()
+    result.header.frame_id='base_link'
+    result.header.stamp.sec,result.header.stamp.nanosec=divmod(stamp,10**9)
+    obj=Detection3D(header=result.header)
+    obj.bbox.size.x,obj.bbox.size.y,obj.bbox.size.z=SIZE
+    p=obj.bbox.center.position
+    p.x,p.y,p.z=.715,-.215,.31
+    q=obj.bbox.center.orientation
+    q.w,q.z=math.cos(yaw/2),math.sin(yaw/2)
+    hit=ObjectHypothesisWithPose()
+    hit.hypothesis.class_id='red'
+    obj.results=[hit]
+    result.detections=[obj]
+    return result
+
+
+@pytest.mark.parametrize('bad',['empty','duplicate','stale','zero','frame','dims','orientation','nan','rewind'])
+def test_fresh_stable_target_and_rejection(bad):
+    target=StableTarget(SIZE,TASK['pick_bounds'])
+    now=10**9
+    for i in range(4):
+        now+=200_000_000
+        target.observe(observation(now,.4+(i%2)*math.pi),now)
+    assert target.get(now)
+    assert not target.get(now+10**9)
+    now+=200_000_000
+    msg=observation(now)
+    obj=msg.detections[0]
+    if bad=='empty': msg.detections=[]
+    if bad=='duplicate': msg.detections.append(obj)
+    if bad=='stale': now+=10**9
+    if bad=='zero': msg.header.stamp.sec=msg.header.stamp.nanosec=0
+    if bad=='frame': msg.header.frame_id='world'
+    if bad=='dims': obj.bbox.size.z=.05
+    if bad=='orientation': obj.bbox.center.orientation.x=.7
+    if bad=='nan': obj.bbox.center.position.z=float('nan')
+    if bad=='rewind': now=1
+    target.observe(msg,now)
+    assert target.get(now) is None
+
+
+def test_tcp_transform_with_rotated_mount():
+    rel=Rotation.from_euler('y',.3)
+    offset=np.array([.01,0,.116])
+    tcp=[.72,-.21,.31]
+    wrist,quat=wrist_goal(tcp,.72,offset,rel)
+    rot=Rotation.from_quat(quat)
+    assert wrist+rot.apply(offset)==pytest.approx(tcp)
+    assert (rot*rel).apply([0,0,1])==pytest.approx([0,0,-1])
+    assert (rot*rel).apply([1,0,0])==pytest.approx([math.cos(.72),math.sin(.72),0])
+
+
+def test_tray_extents():
+    boxes=workcell()['objects']
+    assert len(boxes)==7
+    assert len({b['id'] for b in boxes})==7
+    floor=next(b for b in boxes if b['id']=='visionpick_tray_floor')
+    assert floor['pose'][2]+floor['dimensions'][2]/2==pytest.approx(.306)
+
+
+def trial():
+    names=['acquired','grasp','lift','carry','release','retreat','cycle_complete']
+    events=[dict(event='settled' if k in ('lift','carry','retreat') else k,label=k,
+                 sim_ns=i*10**9) for i,k in enumerate(names,1)]
+    samples=[]
+    for i in range(91):
+        t=i/10
+        x,y,z=.72,-.21,.31
+        if t>=2:
+            z+=.09*min(1,t-2)
+        if t>=3:
+            u=min(1,t-3)
+            x-=.20*u
+            y-=.10*u
+        if t>=4:
+            z-=.084*min(1,t-4)
+        mid=[x,y,z+.03+(.09*min(1,t-5) if t>=5 else 0)]
+        samples.append(dict(t=i*10**8,block=[x,y,z],mid=mid,block_q=[0,0,0,1],pad_q=[1,0,0,0]))
+    return samples,events
+
+
+def test_independent_lift_release_and_rest():
+    rows,events=trial()
+    assert evaluate(rows,events,SIZE)['lift_m']==pytest.approx(.09)
+
+
+@pytest.mark.parametrize('failure',['slip','no_lift','wall','follow','missing_event'])
+def test_evaluator_rejects(failure):
+    rows,events=trial()
+    if failure=='slip': rows[35]['mid'][0]+=.025
+    if failure=='no_lift': rows[35]['block'][2]=.31
+    if failure=='wall': rows[-1]['block'][0]+=.08
+    if failure=='follow': rows[55]['block'][2]+=.04
+    if failure=='missing_event': events.pop(2)
+    with pytest.raises((ValueError,KeyError)): evaluate(rows,events,SIZE)
+
+
+def test_scene_readback_checks_membership_and_transform():
+    from types import SimpleNamespace
+    from pick_place import Cycle, PAYLOAD, pose_at
+    from moveit_msgs.msg import PlanningScene, AttachedCollisionObject
+    from moveit_msgs.msg import CollisionObject
+    state=PlanningScene()
+    node=SimpleNamespace(size=SIZE,scene=lambda:state,event=lambda *a,**kw:None)
+    desired=Cycle.object(node,'grasp_tcp',pose_at([0,0,0],[1,0,0,0]))
+    with pytest.raises(RuntimeError): Cycle.check_payload(node,True,desired)
+    state.robot_state.attached_collision_objects=[AttachedCollisionObject(link_name='grasp_tcp',object=desired)]
+    Cycle.check_payload(node,True,desired)
+    state.world.collision_objects=[CollisionObject(id=PAYLOAD)]
+    with pytest.raises(RuntimeError): Cycle.check_payload(node,True,desired)
+    state.world.collision_objects=[]
+    state.robot_state.attached_collision_objects[0].link_name='tool0'
+    with pytest.raises(RuntimeError): Cycle.check_payload(node,True,desired)
+
+
+def test_rejected_plan_never_reaches_execution_client():
+    from types import SimpleNamespace
+    from pick_place import Cycle
+    attempts=[]
+    def reject(label,target):
+        attempts.append(label)
+        raise RuntimeError('fixture collision')
+    node=SimpleNamespace(fresh=lambda:[0.]*6,ik=lambda *args:[0.]*6,plan=reject,event=lambda *a,**kw:None)
+    with pytest.raises(RuntimeError,match='fixture collision'):
+        Cycle.segment(node,'pregrasp',[.72,-.21,.40],.5,True)
+    assert attempts==['pregrasp','pregrasp']
+
+
+def test_clock_rewind_between_perception_callbacks():
+    target=StableTarget(SIZE,TASK['pick_bounds'])
+    for stamp in range(1_000_000_000,1_800_000_000,200_000_000):
+        target.observe(observation(stamp),stamp+100_000_000)
+    assert target.get(stamp+150_000_000)
+    assert target.get(stamp+120_000_000) is None
+    assert target.get(stamp+200_000_000) is None

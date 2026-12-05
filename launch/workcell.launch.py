@@ -21,16 +21,20 @@ def generate_launch_description():
     world = ROOT / "logs/workcell.sdf"
     world.parent.mkdir(exist_ok=True)
     def configure(context):
+        manipulate = LaunchConfiguration("manipulate").perform(context) == "true"
         localize = LaunchConfiguration("localize").perform(context) == "true"
         calibration = LaunchConfiguration("calibration").perform(context) == "true"
+        camera = LaunchConfiguration("camera").perform(context) == "true"
+        if manipulate and (not camera or not localize or calibration):
+            raise ValueError("Manipulation requires camera and localization in a normal scene")
         if LaunchConfiguration("camera").perform(context) == "false":
             if localize or calibration:
                 raise ValueError("Enable camera:=true for localization or calibration")
             world.write_text(world_xml(load_config()))
-            return []
+            return stack(False)
         from camera_scene import generate
         world.write_text(generate(int(LaunchConfiguration("seed").perform(context)),
-                                  LaunchConfiguration("empty").perform(context) == "true", calibration))
+                                  LaunchConfiguration("empty").perform(context) == "true", calibration, manipulate))
         config=json.loads((ROOT/'config/camera.json').read_text())
         mount=config['mount']
         def fixed(parent, child, xyz, rpy):
@@ -48,28 +52,37 @@ def generate_launch_description():
         if localize:
             nodes.append(ExecuteProcess(cmd=["python3", str(ROOT/"scripts/localize_blocks.py"),
                                              "--ros-args","-p","use_sim_time:=true"],output="screen"))
-        return nodes
+        return nodes + stack(manipulate)
     def include(package, filename, arguments):
         path = Path(get_package_share_directory(package)) / "launch" / filename
         return IncludeLaunchDescription(PythonLaunchDescriptionSource(str(path)), launch_arguments=arguments.items())
-    setup = ExecuteProcess(cmd=["python3", str(ROOT / "scripts/workcell_scene.py")], output="screen")
-    def checked_setup(event, context):
-        if event.returncode != 0:
-            raise RuntimeError('Workcell scene setup failed; see WORKCELL SCENE FAILED above')
-        return []
+    def stack(manipulate):
+        control = {"ur_type":"ur5e", "world_file":str(world), "launch_rviz":"false",
+                   "gazebo_gui":LaunchConfiguration("gui")}
+        extra = []
+        if manipulate:
+            from manipulation_scene import controller_file, robot_description
+            controllers = controller_file()
+            control.update(description_file=robot_description(controllers), controllers_file=controllers)
+            extra.append(Node(package="controller_manager", executable="spawner",
+                              arguments=["jaw_controller","-c","/controller_manager",
+                                         "--controller-manager-timeout","90"]))
+        setup = ExecuteProcess(cmd=["python3", str(ROOT / "scripts/workcell_scene.py"), *(["--manipulate"] if manipulate else [])], output="screen")
+        def checked_setup(event, context):
+            if event.returncode != 0:
+                raise RuntimeError('Workcell scene setup failed; see WORKCELL SCENE FAILED above')
+            return []
+        return [include("ur_simulation_gz", "ur_sim_control.launch.py", control),
+                include("ur_moveit_config", "ur_moveit.launch.py", {
+                    "ur_type":"ur5e","use_sim_time":"true","launch_rviz":LaunchConfiguration("gui")}),
+                *extra, RegisterEventHandler(OnProcessExit(target_action=setup,on_exit=checked_setup)), setup]
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="true"),
         DeclareLaunchArgument("camera", default_value="false", choices=["true","false"]),
         DeclareLaunchArgument("empty", default_value="false", choices=["true","false"]),
         DeclareLaunchArgument("calibration", default_value="false", choices=["true","false"]),
+        DeclareLaunchArgument("manipulate", default_value="false", choices=["true","false"]),
         DeclareLaunchArgument("localize", default_value="false", choices=["true","false"]),
         DeclareLaunchArgument("seed", default_value="7"),
         OpaqueFunction(function=configure),
-        include("ur_simulation_gz", "ur_sim_control.launch.py", {
-            "ur_type": "ur5e", "world_file": str(world), "launch_rviz": "false",
-            "gazebo_gui": LaunchConfiguration("gui")}),
-        include("ur_moveit_config", "ur_moveit.launch.py", {
-            "ur_type": "ur5e", "use_sim_time": "true", "launch_rviz": LaunchConfiguration("gui")}),
-        RegisterEventHandler(OnProcessExit(target_action=setup, on_exit=checked_setup)),
-        setup,
     ])

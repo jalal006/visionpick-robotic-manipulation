@@ -1,0 +1,14 @@
+{
+  "seeds": [25, 26, 33],
+  "pick_bounds": [0.705, 0.730, -0.245, -0.190],
+  "tray_center": [0.52, -0.31],
+  "tray_inner": [0.14, 0.12],
+  "wall_thickness": 0.008,
+  "wall_height": 0.025,
+  "floor_thickness": 0.006,
+  "lift_height": 0.09,
+  "min_verified_lift": 0.055,
+  "retention_tolerance": 0.008,
+  "placement_tolerance": 0.018,
+  "stable_seconds": 0.6
+}

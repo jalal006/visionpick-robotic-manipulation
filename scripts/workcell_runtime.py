@@ -181,7 +181,9 @@ class WorkcellClient(Verifier):
         while True:
             response = self.service(ListControllers, '/controller_manager/list_controllers', ListControllers.Request())
             active = [c for c in response.controller if c.state == 'active']
-            if any('JointStateBroadcaster' in c.type for c in active) and any('JointTrajectoryController' in c.type for c in active):
+            if any('JointStateBroadcaster' in c.type for c in active) and any(
+                    'JointTrajectoryController' in c.type and
+                    (not self.args.controller or c.name == self.args.controller) for c in active):
                 break
             if time.monotonic() >= deadline:
                 raise RuntimeError('Controllers did not activate')

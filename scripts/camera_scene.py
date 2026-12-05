@@ -32,9 +32,12 @@ def layout(config, seed, empty=False):
     return blocks
 
 
-def generate(seed, empty, calibration=False):
+def generate(seed, empty, calibration=False, manipulate=False):
     config = json.loads((ROOT/'config/camera.json').read_text())
     workcell = load_config()
+    if manipulate:
+        from manipulation_scene import TASK, workcell as task_workcell
+        workcell = task_workcell()
     root = ET.fromstring(world_xml(workcell))
     world = root.find('world')
     plugin = ET.SubElement(world,'plugin',filename='gz-sim-sensors-system',name='gz::sim::systems::Sensors')
@@ -55,6 +58,11 @@ def generate(seed, empty, calibration=False):
     for key in ('width','height'):
         ET.SubElement(image,key).text=str(config[key])
     blocks=layout(config,seed,empty or calibration)
+    if manipulate:
+        rng = random.Random(seed)
+        xmin,xmax,ymin,ymax = TASK["pick_bounds"]
+        blocks = [] if empty else [dict(color="red", x=rng.uniform(xmin,xmax),
+                                        y=rng.uniform(ymin,ymax), yaw=rng.uniform(-1.3,1.3))]
     table=next(o for o in workcell['objects'] if o['id']=='visionpick_table')
     z=table['pose'][2]+(table['dimensions'][2]+config['block_size'][2])/2
     if calibration:
@@ -71,6 +79,24 @@ def generate(seed, empty, calibration=False):
                 ET.SubElement(material,tag).text='1 0 1 1'
     for b in blocks:
         link=body('block_'+b['color'],[b['x'],b['y'],z,0,0,b['yaw']])
+        if manipulate:
+            model = world.find("model[@name='block_"+b['color']+"']")
+            model.find("static").text = "false"
+            dims = config["block_size"]
+            mass = 0.045
+            inertial = ET.SubElement(link,"inertial")
+            ET.SubElement(inertial,"mass").text = str(mass)
+            tensor = ET.SubElement(inertial,"inertia")
+            for axis,a,c in zip(("ixx","iyy","izz"),(1,0,0),(2,2,1)):
+                ET.SubElement(tensor,axis).text = str(mass*(dims[a]**2+dims[c]**2)/12)
+            collision=ET.SubElement(link,"collision",name="block_collision")
+            box=ET.SubElement(ET.SubElement(collision,"geometry"),"box")
+            ET.SubElement(box,"size").text = " ".join(map(str,dims))
+            ode=ET.SubElement(ET.SubElement(ET.SubElement(collision,"surface"),"friction"),"ode")
+            for tag in ("mu","mu2"): ET.SubElement(ode,tag).text="1.2"
+            sensor=ET.SubElement(link,"sensor",name="payload_contacts",type="contact")
+            ET.SubElement(ET.SubElement(sensor,"contact"),"collision").text="block_collision"
+            ET.SubElement(sensor,"always_on").text="true"
         visual=ET.SubElement(link,'visual',name='block')
         box=ET.SubElement(ET.SubElement(visual,'geometry'),'box')
         ET.SubElement(box,'size').text=' '.join(map(str,config['block_size']))

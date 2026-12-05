@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Install and read back the canonical planning scene. No robot motion."""
+import argparse
 import fcntl
 import rclpy
 from workcell_logic import ROOT, load_config
@@ -7,6 +8,9 @@ from workcell_runtime import WorkcellClient, GazeboScene
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manipulate", action="store_true")
+    args = parser.parse_args()
     (ROOT/'logs').mkdir(exist_ok=True)
     with (ROOT/'logs/motion.lock').open('w') as lock, (ROOT/'logs/workcell-scene.jsonl').open('w') as log:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -14,7 +18,12 @@ def main():
         node = None
         try:
             config = load_config()
+            if args.manipulate:
+                from manipulation_scene import workcell
+                config = workcell()
             node = WorkcellClient(config, log, setup=True)
+            if args.manipulate:
+                node.args.controller = "scaled_joint_trajectory_controller"
             node.prepare()
             gazebo = GazeboScene(config)
             node.event('gazebo_geometry', objects=gazebo.read())
