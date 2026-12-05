@@ -64,6 +64,12 @@ def generate_launch_description():
             from manipulation_scene import controller_file, robot_description
             controllers = controller_file()
             control.update(description_file=robot_description(controllers), controllers_file=controllers)
+            contact_topic = "/world/visionpick_workcell/model/block_red/link/body/sensor/payload_contacts/contact"
+            extra.append(Node(package="ros_gz_bridge", executable="parameter_bridge",
+                              name="payload_contact_bridge",
+                              arguments=[contact_topic+"@ros_gz_interfaces/msg/Contacts[gz.msgs.Contacts"],
+                              remappings=[(contact_topic, "/visionpick/payload_contacts")],
+                              parameters=[{"use_sim_time": True}]))
             extra.append(Node(package="controller_manager", executable="spawner",
                               arguments=["jaw_controller","-c","/controller_manager",
                                          "--controller-manager-timeout","90"]))

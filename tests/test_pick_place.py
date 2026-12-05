@@ -150,3 +150,19 @@ def test_clock_rewind_between_perception_callbacks():
     assert target.get(stamp+150_000_000)
     assert target.get(stamp+120_000_000) is None
     assert target.get(stamp+200_000_000) is None
+
+
+def test_bilateral_contact_requires_both_pad_pairs_in_one_payload_sample():
+    from types import SimpleNamespace
+    from ros_gz_interfaces.msg import Contact, Contacts
+    from pick_place import Cycle
+    state = SimpleNamespace(bilateral_stamp=0)
+    msg = Contacts()
+    msg.header.stamp.sec = 1
+    for side in ('left', 'right'):
+        pair = Contact()
+        pair.collision1.name = 'block_red::body::block_collision'
+        pair.collision2.name = f'ur::{side}_pad::{side}_pad_collision'
+        msg.contacts.append(pair)
+        Cycle.on_contact(state, msg)
+        assert state.bilateral_stamp == (0 if side == 'left' else 10**9)

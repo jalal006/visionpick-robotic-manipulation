@@ -10,7 +10,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 import rclpy
 from rclpy.action import ActionClient
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from geometry_msgs.msg import Pose, PoseStamped
 from moveit_msgs.action import ExecuteTrajectory
 from moveit_msgs.msg import AttachedCollisionObject, CollisionObject, AllowedCollisionEntry
@@ -18,8 +18,7 @@ from moveit_msgs.srv import ApplyPlanningScene, GetPositionIK, GetStateValidity,
 from moveit_msgs.msg import PlanningSceneComponents
 from shape_msgs.msg import SolidPrimitive
 from vision_msgs.msg import Detection3DArray
-from gz.transport13 import Node as GzNode
-from gz.msgs10.contacts_pb2 import Contacts
+from ros_gz_interfaces.msg import Contacts
 
 from workcell_logic import ROOT
 from workcell_runtime import GazeboScene, xyz, quaternion
@@ -49,17 +48,31 @@ class Cycle(WorkcellVerifier):
             lambda msg:self.targets.observe(msg,self.get_clock().now().nanoseconds),qos_profile_sensor_data)
         self.jaws=Jaws(self)
         self.executor_client=ActionClient(self,ExecuteTrajectory,'/execute_trajectory')
-        self.contacts={}
-        self.transport=GzNode()
-        topic='/world/visionpick_workcell/model/block_red/link/body/sensor/payload_contacts/contact'
-        def contact(msg):
-            for pair in msg.contact:
-                names=pair.collision1.name+' '+pair.collision2.name
-                for pad in PADS:
-                    if pad in names and 'block_red' in names: self.contacts[pad]=time.monotonic()
-        if not self.transport.subscribe(Contacts,topic,contact):
-            raise RuntimeError('Missing payload contact subscription')
+        self.contact_stamp = 0
+        self.bilateral_stamp = 0
+        self.bilateral_received = 0.
+        self.contact_sub = self.create_subscription(
+            Contacts, '/visionpick/payload_contacts', self.on_contact,
+            QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.holding=False
+
+    def on_contact(self, msg):
+        stamp = msg.header.stamp.sec * 10**9 + msg.header.stamp.nanosec
+        self.contact_stamp = stamp
+        block = 'block_red::body::block_collision'
+        others = set()
+        for pair in msg.contacts:
+            names = (pair.collision1.name, pair.collision2.name)
+            if block in names:
+                others.update(names)
+        if all(f'ur::{pad}::{pad}_collision' in others for pad in PADS):
+            self.bilateral_stamp = stamp
+            self.bilateral_received = time.monotonic()
+
+    def fresh_bilateral(self):
+        age = self.get_clock().now().nanoseconds - self.bilateral_stamp
+        return (self.bilateral_stamp > 0 and 0 <= age < 400_000_000 and
+                time.monotonic() - self.bilateral_received < .4)
 
     def scene(self):
         req=GetPlanningScene.Request()
@@ -239,26 +252,29 @@ class Cycle(WorkcellVerifier):
             self.event('injected_unreachable',target=[3.,0.,1.])
             self.segment('injected_unreachable',[3.,0.,1.],yaw,True)
             raise RuntimeError('Unexpected unreachable target success')
+        self.wait(lambda: self.contact_stamp > 0 and 0 <= self.get_clock().now().nanoseconds - self.contact_stamp < 400_000_000,
+                  4, 'No fresh payload contact stream before approach')
         self.event('jaws_open',**self.jaws.command(.024))
         lift=TASK['lift_height']
         yaw=self.segment('approach',[.47,-.32,.56],yaw,True)
         yaw=self.segment('pregrasp',[x,y,z+lift],yaw,True)
         self.segment('descend',[x,y,z],yaw)
         with self.allow_contact(PADS+['visionpick_table']):
-            self.contacts.clear()
+            self.bilateral_stamp = 0
             close=self.jaws.command(.004,contact=True)
             self.event('jaws_closed',**close)
-            self.wait(lambda:all(time.monotonic()-self.contacts.get(p,0)<.4 for p in PADS),3,
+            self.wait(self.fresh_bilateral,3,
                       'Missing simultaneous bilateral block contact')
             if not .026<close['opening']<.039: raise RuntimeError('Measured contact aperture outside grasp gate')
             self.holding=True
-            self.event('grasp',mode='contact',pad_contact_age_s={p:time.monotonic()-self.contacts[p] for p in PADS},**close)
+            self.event('grasp',mode='contact',contact_stamp_ns=self.bilateral_stamp,
+                       pad_contact_age_s={p:time.monotonic()-self.bilateral_received for p in PADS},**close)
             att=AttachedCollisionObject(link_name='grasp_tcp',touch_links=PADS)
             att.object=self.object('grasp_tcp',pose_at([0,0,0],[1,0,0,0]))
             self.update(attached=[att])
             self.check_payload(True,att.object)
             self.segment('lift',[x,y,z+lift],yaw)
-        if not all(time.monotonic()-self.contacts.get(p,0)<.5 for p in PADS):
+        if not self.fresh_bilateral():
             raise RuntimeError('Contact lost after lift')
         tx,ty=TASK['tray_center']
         place_z=z+TASK['floor_thickness']+.001
