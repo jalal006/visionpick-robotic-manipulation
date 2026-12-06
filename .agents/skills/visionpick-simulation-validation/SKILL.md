@@ -14,3 +14,5 @@ For a Milestone 1 regression from home, use `python3 scripts/verify_motion.py --
 Camera acceptance compares live synchronized images, camera info, detections and overlays over seeded, repeated and empty launches. Verify the absent-stream timeout and rerun verify_workcell.py in a fresh camera-disabled stack. See docs/MILESTONE_03_VERIFICATION.md.
 
 For Milestone 4, score all four matched frames per seed, report both distinct blocks and total observations, and retain failed motion attempts alongside any fresh retry. See docs/MILESTONE_04_VERIFICATION.md.
+
+For Milestone 5 use the observed single-cycle runner on fresh seeds 25, 26 and 33. Require measured jaw feedback, contact acquisition, lift, carry retention, release, retreat and a passing independent Gazebo placement verdict. Check the empty and injected unreachable cases for zero arm execution requests. See docs/MILESTONE_05_VERIFICATION.md.

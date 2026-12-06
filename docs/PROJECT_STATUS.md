@@ -1,5 +1,13 @@
 # VisionPick project status
 
+## December 5–6 · Milestone 5 local verification
+
+Local branch `milestone-5`, tested implementation `2a59914e4ca4f5f53b3d1e055e4ce0916de87c45`. Remote main was `e5f8c8235e8e675ae7c28c18171bb3a3390cbbaf` at verification. A dynamic block was picked from a camera-derived pose, carried using measured bilateral simulated contact and released inside the tray in each of the three declared scenes. The separate observer checked lift, retention, separation and final footprint. Empty and injected unreachable targets produced zero arm execution requests.
+
+Run `python3 -m pytest -q`, then use a fresh manipulation launch and `bash scripts/run_pick_place.sh` for each seed. All 108 pytest cases passed in Ubuntu 24.04 with three protobuf deprecation warnings. Fresh M4 localization scored all 60 observations over five seeds. The largest XY and yaw errors were 2.855 mm and 0.083°. Five rendered landmarks had a maximum residual of 0.895 px. Camera seeds 7, 11 and 19 passed, with identical raw PNG hashes on the two fresh seed 7 launches. The first clipped launch timed out during scene setup. A fresh launch passed. The valid empty and clipped scenes passed, and both absent-stream verifiers timed out as expected. A fresh camera-disabled workcell passed fixture rejection and measured safe A, safe B and home. The original M1 launch passed the interface audit and direct, MoveIt and return-home motions.
+
+Fresh bilateral contact can fail even with plausible jaw aperture. The client stops before lift in that case. In a controller-only seed 26 run, fresh bilateral evidence was unavailable after lift. The client stopped before carry and held the jaws closed. A separate seed 25 cycle ran to completion with the evaluator absent. The verification report retains failed and interrupted attempts. Owner testing and explicit approval are pending before publication. Multi-object sorting and expanded failure handling belong to Milestone 6. [Commands, limits, outcomes and demo](MILESTONE_05_VERIFICATION.md)
+
 ## November 28 · Milestone 4 published
 
 Tested implementation `b3a1d44359c4249199a332873ebab8da3b4368f9`. Previous published baseline `a919871d9f64a24b00c3803b688449dc3ee6ded1`. The published checkpoint includes the repeat server-only verification recorded in `802af29`. Milestone 5 introduces the simulated gripper.

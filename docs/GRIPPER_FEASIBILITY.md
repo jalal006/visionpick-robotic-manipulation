@@ -1,7 +1,8 @@
 # Gripper feasibility — research only, 2026-11-14
 
-Nothing was installed, integrated or grasp-tested. VisionPick still has a bare
-tool flange. These are future candidates, not verified VisionPick capabilities.
+This comparison records the Milestone 2 research. Milestone 5 uses a project-owned primitive parallel-jaw tool on DART with the installed joint trajectory controller. [Actuation and contact-grasp results](MILESTONE_05_VERIFICATION.md)
+
+At the Milestone 2 checkpoint, VisionPick had a bare tool flange. The options below were candidates for later integration and grasp testing.
 
 | Candidate | Evidence and risk |
 |---|---|
@@ -19,4 +20,4 @@ and matching MoveIt attached-object state. The official
 [Harmonic DetachableJoint system](https://gazebosim.org/api/sim/8/detachablejoints.html)
 supports detach/reattach but requires tree topology and documents DART/contact
 limitations, including reattachment while touching. It is not an automatic grasp
-solution. No fallback was implemented this milestone.
+solution. Milestones 2 and 5 both omit this fallback.

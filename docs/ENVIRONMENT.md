@@ -203,3 +203,7 @@ sharing; they may include local machine paths.
 
 The installed apt versions above, rather than a moving ros2 branch, define the
 tested baseline. No upstream repository was cloned into this workspace.
+
+## Milestone 5 tool and capture
+
+Ubuntu 24.04 uses the installed Jazzy `joint_trajectory_controller/JointTrajectoryController` and `gz_ros2_control/GazeboSimSystem` for two independently actuated slides. The one-way contact bridge uses the installed `ros_gz_interfaces/msg/Contacts` message on `/visionpick/payload_contacts`. The project supplies primitive Xacro geometry and controller configuration. The existing Python environment supplies Gazebo Transport, SciPy, NumPy, OpenCV, ROS and MoveIt interfaces. No additional apt installation or colcon build was needed for this milestone. Optional GUI recording used WSLg, X11 capture and FFmpeg. Server-only camera checks still used the WSLg graphics environment. [Tested package versions](evidence/milestone05-results.json)

@@ -1,0 +1,1242 @@
+{
+  "milestone": 5,
+  "tested_implementation": "2a59914e4ca4f5f53b3d1e055e4ce0916de87c45",
+  "published_baseline": "e5f8c8235e8e675ae7c28c18171bb3a3390cbbaf",
+  "mode": "contact between simulated pads and dynamic block; DART, position control",
+  "calibration": "Milestone 4 optical frame and image-stamped lookup",
+  "packages": {
+    "python3-opencv:amd64": "4.6.0+dfsg-13.1ubuntu1",
+    "ros-jazzy-cv-bridge": "4.1.0-1noble.20260911.143610",
+    "ros-jazzy-gz-ros2-control": "1.2.20-1noble.20261006.040504",
+    "ros-jazzy-joint-trajectory-controller": "4.42.1-1noble.20260924.190511",
+    "ros-jazzy-moveit": "2.12.4-1noble.20260921.025955",
+    "ros-jazzy-ros-gz-bridge": "1.0.24-1noble.20260920.234644",
+    "ros-jazzy-rviz2": "14.1.24-1noble.20260915.204213",
+    "ros-jazzy-tf2-ros-py": "0.36.23-1noble.20260915.174232",
+    "ros-jazzy-ur-simulation-gz": "2.5.0-1noble.20261006.043651",
+    "ros-jazzy-controller-manager": "4.48.1-1noble.20261006.035021",
+    "ros-jazzy-gripper-controllers": "4.42.1-1noble.20260924.190425"
+  },
+  "declared_criteria": {
+    "seeds": [
+      25,
+      26,
+      33
+    ],
+    "pick_bounds": [
+      0.705,
+      0.73,
+      -0.245,
+      -0.19
+    ],
+    "tray_center": [
+      0.52,
+      -0.31
+    ],
+    "tray_inner": [
+      0.14,
+      0.12
+    ],
+    "wall_thickness": 0.008,
+    "wall_height": 0.025,
+    "floor_thickness": 0.006,
+    "lift_height": 0.09,
+    "min_verified_lift": 0.055,
+    "retention_tolerance": 0.008,
+    "placement_tolerance": 0.018,
+    "stable_seconds": 0.6
+  },
+  "positive_runs": {
+    "25": {
+      "run": "bridge-25",
+      "log_path": "logs/pick-place-O0bIt1",
+      "independent_measurements": {
+        "status": "PASS",
+        "lift_m": 0.09002987546800684,
+        "relative_drift_m": 3.5176714411841e-05,
+        "relative_rotation_rad": 0.003932077413829287,
+        "initial": [
+          0.7144240575597596,
+          -0.19402663207505236,
+          0.3099994331291802
+        ],
+        "final": [
+          0.5234354789706468,
+          -0.3120560709476117,
+          0.31599995746824583
+        ],
+        "retreat_m": 0.08982704273831532,
+        "elapsed_sim_s": 59.92,
+        "stability_s": 1.006,
+        "samples": 1429
+      },
+      "camera": {
+        "stamp_ns": 11400000000,
+        "point": [
+          0.7167936164970541,
+          -0.1951796838876741,
+          0.31
+        ],
+        "yaw": 0.8930881370473238,
+        "destination": [
+          0.52,
+          -0.31
+        ]
+      },
+      "grasp": {
+        "command": 0.004,
+        "measured": [
+          0.011827676543039577,
+          0.004098859014940706
+        ],
+        "opening": 0.03192653555798028,
+        "stamp_ns": 54234000000,
+        "mode": "contact",
+        "pad_contact_age_s": {
+          "left_pad": 0.0009906430000228283,
+          "right_pad": 0.0009913859998960106
+        }
+      },
+      "bilateral_contact_stamp_ns": 54243000000,
+      "release": {
+        "command": 0.024,
+        "measured": [
+          0.023903023930068806,
+          0.023848533125756084
+        ],
+        "opening": 0.06375155705582489,
+        "stamp_ns": 68222000000
+      },
+      "planning_scene_transitions": [
+        {
+          "attached": false,
+          "frame": "world",
+          "position": [
+            0.7167936164970541,
+            -0.1951796838876741,
+            0.31
+          ]
+        },
+        {
+          "attached": true,
+          "frame": "grasp_tcp",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "attached": false,
+          "frame": "world",
+          "position": [
+            0.52,
+            -0.31,
+            0.317
+          ]
+        }
+      ],
+      "motion": [
+        {
+          "label": "approach",
+          "stamp_ns": 45026000000,
+          "tcp": [
+            0.47033343686048573,
+            -0.31962018834498457,
+            0.5601892413141798
+          ],
+          "measured_joints": [
+            -0.8335513801920096,
+            -1.2880780342691103,
+            0.7378947825090095,
+            -1.0216375451393847,
+            -1.57063892645917,
+            2.98402110143092
+          ],
+          "planned_checks": 734
+        },
+        {
+          "label": "pregrasp",
+          "stamp_ns": 49240000000,
+          "tcp": [
+            0.7165775644703504,
+            -0.1959093398654613,
+            0.4006443423331341
+          ],
+          "measured_joints": [
+            -0.447127369654469,
+            -0.9253694885465709,
+            0.6301301517731965,
+            -1.276739251158984,
+            -1.5713451857575567,
+            3.372447264483074
+          ],
+          "planned_checks": 89
+        },
+        {
+          "label": "descend",
+          "stamp_ns": 53177000000,
+          "tcp": [
+            0.7169708988751209,
+            -0.19512940890872024,
+            0.3106280529912244
+          ],
+          "measured_joints": [
+            -0.44599705120951444,
+            -0.9734708906160564,
+            0.9423652587721857,
+            -1.5409145064665706,
+            -1.5711265385136164,
+            3.3735489390921707
+          ],
+          "planned_checks": 74
+        },
+        {
+          "label": "lift",
+          "stamp_ns": 58182000000,
+          "tcp": [
+            0.7168136511421291,
+            -0.19552170470002922,
+            0.40052787854659044
+          ],
+          "measured_joints": [
+            -0.446917994889164,
+            -0.925335591255881,
+            0.6304150070754416,
+            -1.2771757522033673,
+            -1.569960331454021,
+            3.3723163873573934
+          ],
+          "planned_checks": 74
+        },
+        {
+          "label": "carry",
+          "stamp_ns": 64059000000,
+          "tcp": [
+            0.5200033850665564,
+            -0.3098606583623487,
+            0.4069036506166177
+          ],
+          "measured_joints": [
+            -0.7595607480839682,
+            -1.3295153916919704,
+            1.2084215341418956,
+            -1.4490773026933628,
+            -1.5704068158926068,
+            3.060363287320994
+          ],
+          "planned_checks": 125
+        },
+        {
+          "label": "place",
+          "stamp_ns": 67199000000,
+          "tcp": [
+            0.5199036970427091,
+            -0.31085575781839236,
+            0.31676850141374036
+          ],
+          "measured_joints": [
+            -0.7605463746771157,
+            -1.3299760582491074,
+            1.4395128017531964,
+            -1.6804061424278787,
+            -1.5713703225857174,
+            3.059476125965205
+          ],
+          "planned_checks": 59
+        },
+        {
+          "label": "retreat",
+          "stamp_ns": 71351000000,
+          "tcp": [
+            0.5203121641241488,
+            -0.3096543788341782,
+            0.40658723621025217
+          ],
+          "measured_joints": [
+            -0.7588785371123354,
+            -1.329142561775689,
+            1.2087475571638953,
+            -1.4497116965106356,
+            -1.570595535296988,
+            3.059278763724439
+          ],
+          "planned_checks": 57
+        }
+      ],
+      "rejected_candidates": []
+    },
+    "26": {
+      "run": "bridge-26",
+      "log_path": "logs/pick-place-YLVWTn",
+      "independent_measurements": {
+        "status": "PASS",
+        "lift_m": 0.08953776310350897,
+        "relative_drift_m": 4.4120337767312896e-05,
+        "relative_rotation_rad": 0.0004914588936551697,
+        "initial": [
+          0.723682281655582,
+          -0.23384860522097498,
+          0.3099994331291802
+        ],
+        "final": [
+          0.5162992875665856,
+          -0.3112577470582203,
+          0.31599995573666406
+        ],
+        "retreat_m": 0.09023618396601685,
+        "elapsed_sim_s": 51.357000000000006,
+        "stability_s": 1.095,
+        "samples": 1237
+      },
+      "camera": {
+        "stamp_ns": 14800000000,
+        "point": [
+          0.7258019451160154,
+          -0.2341040298429679,
+          0.31
+        ],
+        "yaw": 2.3750601272401517,
+        "destination": [
+          0.52,
+          -0.31
+        ]
+      },
+      "grasp": {
+        "command": 0.004,
+        "measured": [
+          0.007552776545916884,
+          0.0084125547553233
+        ],
+        "opening": 0.031965331301240185,
+        "stamp_ns": 47300000000,
+        "mode": "contact",
+        "pad_contact_age_s": {
+          "left_pad": 5.8501000012256554e-05,
+          "right_pad": 5.9033000070485286e-05
+        }
+      },
+      "bilateral_contact_stamp_ns": 47302000000,
+      "release": {
+        "command": 0.024,
+        "measured": [
+          0.02396441062438817,
+          0.023978644578034947
+        ],
+        "opening": 0.06394305520242312,
+        "stamp_ns": 62924000000
+      },
+      "planning_scene_transitions": [
+        {
+          "attached": false,
+          "frame": "world",
+          "position": [
+            0.7258019451160154,
+            -0.2341040298429679,
+            0.31
+          ]
+        },
+        {
+          "attached": true,
+          "frame": "grasp_tcp",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "attached": false,
+          "frame": "world",
+          "position": [
+            0.52,
+            -0.31,
+            0.317
+          ]
+        }
+      ],
+      "motion": [
+        {
+          "label": "approach",
+          "stamp_ns": 37138000000,
+          "tcp": [
+            0.4699134623801623,
+            -0.3197312487128956,
+            0.5606909470064166
+          ],
+          "measured_joints": [
+            -0.834332029012221,
+            -1.288485642513654,
+            0.7370978127697313,
+            -1.0209414150459426,
+            -1.570426626235268,
+            1.5027896846147368
+          ],
+          "planned_checks": 480
+        },
+        {
+          "label": "pregrasp",
+          "stamp_ns": 41839000000,
+          "tcp": [
+            0.7257626154493969,
+            -0.23461332234090415,
+            0.40078397643537944
+          ],
+          "measured_joints": [
+            -0.4886006421628805,
+            -0.8411318656334225,
+            0.48458182086864715,
+            -1.2161968262172425,
+            -1.569845993661027,
+            1.8494688749992323
+          ],
+          "planned_checks": 99
+        },
+        {
+          "label": "descend",
+          "stamp_ns": 46255000000,
+          "tcp": [
+            0.7256489652449091,
+            -0.23420197677514587,
+            0.3109944469914244
+          ],
+          "measured_joints": [
+            -0.4879975237115572,
+            -0.9136610436172807,
+            0.8434699387239135,
+            -1.5015700508799799,
+            -1.57050880170812,
+            1.849929256006224
+          ],
+          "planned_checks": 83
+        },
+        {
+          "label": "lift",
+          "stamp_ns": 51628000000,
+          "tcp": [
+            0.7256111996950044,
+            -0.23377425406538865,
+            0.4005267818192637
+          ],
+          "measured_joints": [
+            -0.4876954709237333,
+            -0.8411908086348351,
+            0.4848591480301014,
+            -1.2144773178991008,
+            -1.569890125103018,
+            1.8491363762003454
+          ],
+          "planned_checks": 83
+        },
+        {
+          "label": "carry",
+          "stamp_ns": 58652000000,
+          "tcp": [
+            0.520232224747683,
+            -0.30999501295654575,
+            0.40767227047734567
+          ],
+          "measured_joints": [
+            -0.759560191231855,
+            -1.3300809840270826,
+            1.2078121388481142,
+            -1.4504443460116285,
+            -1.5701293341336058,
+            1.576843015188275
+          ],
+          "planned_checks": 152
+        },
+        {
+          "label": "place",
+          "stamp_ns": 61872000000,
+          "tcp": [
+            0.520484603273195,
+            -0.30974379930583407,
+            0.31716192799230025
+          ],
+          "measured_joints": [
+            -0.7589752849933116,
+            -1.3308879706743064,
+            1.4399127541077494,
+            -1.6809114798658789,
+            -1.5700810125406919,
+            1.5773041486547952
+          ],
+          "planned_checks": 59
+        },
+        {
+          "label": "retreat",
+          "stamp_ns": 66193000000,
+          "tcp": [
+            0.5199425234789284,
+            -0.3100067491689463,
+            0.4073969464752541
+          ],
+          "measured_joints": [
+            -0.7596226814857341,
+            -1.330161204469738,
+            1.208381236021518,
+            -1.4500024166342482,
+            -1.5709229291159084,
+            1.5770346784921534
+          ],
+          "planned_checks": 59
+        }
+      ],
+      "rejected_candidates": []
+    },
+    "33": {
+      "run": "bridge-33",
+      "log_path": "logs/pick-place-pWWobj",
+      "independent_measurements": {
+        "status": "PASS",
+        "lift_m": 0.09092836985851005,
+        "relative_drift_m": 0.0004116784423084075,
+        "relative_rotation_rad": 0.006951638052909041,
+        "initial": [
+          0.7192582105784218,
+          -0.2102271852431672,
+          0.3099994331291802
+        ],
+        "final": [
+          0.517761479423386,
+          -0.30938338536037774,
+          0.3159999743880026
+        ],
+        "retreat_m": 0.09014884662076912,
+        "elapsed_sim_s": 71.259,
+        "stability_s": 1.014,
+        "samples": 1656
+      },
+      "camera": {
+        "stamp_ns": 10200000000,
+        "point": [
+          0.7214405483474323,
+          -0.21122389312351506,
+          0.31
+        ],
+        "yaw": 0.8243395668779576,
+        "destination": [
+          0.52,
+          -0.31
+        ]
+      },
+      "grasp": {
+        "command": 0.004,
+        "measured": [
+          0.008010150667170996,
+          0.007987462184580523
+        ],
+        "opening": 0.03199761285175152,
+        "stamp_ns": 63200000000,
+        "mode": "contact",
+        "pad_contact_age_s": {
+          "left_pad": 0.00013513099997908284,
+          "right_pad": 0.00013597599991044262
+        }
+      },
+      "bilateral_contact_stamp_ns": 63208000000,
+      "release": {
+        "command": 0.024,
+        "measured": [
+          0.023734434145613985,
+          0.023791038215663272
+        ],
+        "opening": 0.06352547236127726,
+        "stamp_ns": 78214000000
+      },
+      "planning_scene_transitions": [
+        {
+          "attached": false,
+          "frame": "world",
+          "position": [
+            0.7214405483474323,
+            -0.21122389312351506,
+            0.31
+          ]
+        },
+        {
+          "attached": true,
+          "frame": "grasp_tcp",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "attached": false,
+          "frame": "world",
+          "position": [
+            0.52,
+            -0.31,
+            0.317
+          ]
+        }
+      ],
+      "motion": [
+        {
+          "label": "approach",
+          "stamp_ns": 53615000000,
+          "tcp": [
+            0.4698732195654149,
+            -0.3198298537655469,
+            0.5603608582518956
+          ],
+          "measured_joints": [
+            -0.8341258381674632,
+            -1.2878293248435588,
+            0.736819353151883,
+            -1.0200572075758019,
+            -1.5714005453782844,
+            3.0530093666051528
+          ],
+          "planned_checks": 966
+        },
+        {
+          "label": "pregrasp",
+          "stamp_ns": 58018000000,
+          "tcp": [
+            0.7211610056251304,
+            -0.21186653898475183,
+            0.3998261075545493
+          ],
+          "measured_joints": [
+            -0.46384425098158244,
+            -0.8897189586121312,
+            0.5713592808804557,
+            -1.2522720964785394,
+            -1.5714490111212192,
+            3.4254335133653337
+          ],
+          "planned_checks": 90
+        },
+        {
+          "label": "descend",
+          "stamp_ns": 62078000000,
+          "tcp": [
+            0.7213798595458875,
+            -0.21172858205820022,
+            0.30946465005982077
+          ],
+          "measured_joints": [
+            -0.4636590526918325,
+            -0.9461511788733474,
+            0.9005556523454322,
+            -1.524605922696708,
+            -1.571058167784905,
+            3.424654369690633
+          ],
+          "planned_checks": 77
+        },
+        {
+          "label": "lift",
+          "stamp_ns": 67243000000,
+          "tcp": [
+            0.7216252637333769,
+            -0.21114390436447436,
+            0.4002058148232701
+          ],
+          "measured_joints": [
+            -0.46280288158858107,
+            -0.8890527057495837,
+            0.5694050811736334,
+            -1.2517706760042708,
+            -1.5710618866675956,
+            3.4241369768476035
+          ],
+          "planned_checks": 77
+        },
+        {
+          "label": "carry",
+          "stamp_ns": 73675000000,
+          "tcp": [
+            0.5198372501162598,
+            -0.3102795719607449,
+            0.406990490780103
+          ],
+          "measured_joints": [
+            -0.7600579549932422,
+            -1.3295681144895297,
+            1.2084149036531726,
+            -1.4496040408506634,
+            -1.5709844168882567,
+            3.129444066676457
+          ],
+          "planned_checks": 135
+        },
+        {
+          "label": "place",
+          "stamp_ns": 77203000000,
+          "tcp": [
+            0.5194314626099522,
+            -0.31044449291872017,
+            0.3174169396579938
+          ],
+          "measured_joints": [
+            -0.7605424895350861,
+            -1.3317902461833666,
+            1.4402249659549837,
+            -1.679660584218457,
+            -1.5715088571507336,
+            3.1277975125972186
+          ],
+          "planned_checks": 59
+        },
+        {
+          "label": "retreat",
+          "stamp_ns": 81486000000,
+          "tcp": [
+            0.5195597871239731,
+            -0.3101453789327303,
+            0.40756551759732074
+          ],
+          "measured_joints": [
+            -0.7600094451109465,
+            -1.3306052367032632,
+            1.2084683090858697,
+            -1.4494914792348188,
+            -1.571552749870074,
+            3.1293297920648087
+          ],
+          "planned_checks": 59
+        }
+      ],
+      "rejected_candidates": []
+    }
+  },
+  "negative_controls": {
+    "empty": {
+      "reason": "No stable fresh unique camera target",
+      "holding": false,
+      "execution_requests": 0,
+      "candidate_rejections": []
+    },
+    "empty-final": {
+      "reason": "No stable fresh unique camera target",
+      "holding": false,
+      "execution_requests": 0,
+      "candidate_rejections": []
+    },
+    "blocked3": {
+      "reason": "No collision-free IK for [3.0, 0.0, 1.0]: -31",
+      "holding": false,
+      "execution_requests": 0,
+      "candidate_rejections": [
+        "No collision-free IK for [3.0, 0.0, 1.0]: -31",
+        "No collision-free IK for [3.0, 0.0, 1.0]: -31"
+      ]
+    },
+    "bridge-blocked": {
+      "reason": "No collision-free IK for [3.0, 0.0, 1.0]: -31",
+      "holding": false,
+      "execution_requests": 0,
+      "candidate_rejections": [
+        "No collision-free IK for [3.0, 0.0, 1.0]: -31",
+        "No collision-free IK for [3.0, 0.0, 1.0]: -31"
+      ]
+    }
+  },
+  "regressions": {
+    "post-absent": {
+      "status": "FAIL",
+      "reason": "No four advancing matched frames by wall deadline",
+      "seed": 3,
+      "expected": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "frames": 0,
+      "observations": 0
+    },
+    "post-absent-camera": {
+      "status": "FAIL",
+      "reason": "Timed out waiting for four matched, advancing image stamps"
+    },
+    "post-calibration": {
+      "landmarks": 5,
+      "maximum_px": 0.8950023714014123
+    },
+    "post-camera7": {
+      "status": "PASS",
+      "observed_hz": 3.75
+    },
+    "post-clipped": {
+      "status": "PASS",
+      "seed": 3,
+      "expected": [
+        "green",
+        "red"
+      ],
+      "frames": 4,
+      "observations": 8,
+      "max_xy_mm": 1.3956284804430024,
+      "max_yaw_deg": 0.03899259718468784
+    },
+    "post-empty-image": {
+      "status": "PASS",
+      "observed_hz": 5.0
+    },
+    "post-empty-localization": {
+      "status": "PASS",
+      "seed": 25,
+      "expected": [],
+      "frames": 4,
+      "observations": 0
+    },
+    "post-m3-11": {
+      "status": "PASS",
+      "observed_hz": 5.0
+    },
+    "post-m3-19": {
+      "status": "PASS",
+      "observed_hz": 5.0
+    },
+    "post-m3-7": {
+      "status": "PASS",
+      "observed_hz": 5.0
+    },
+    "post-seed25": {
+      "status": "PASS",
+      "seed": 25,
+      "expected": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "frames": 4,
+      "observations": 12,
+      "max_xy_mm": 2.2679314289392227,
+      "max_yaw_deg": 0.04923405692744609
+    },
+    "post-seed26": {
+      "status": "PASS",
+      "seed": 26,
+      "expected": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "frames": 4,
+      "observations": 12,
+      "max_xy_mm": 1.5454534313088324,
+      "max_yaw_deg": 0.05434123830920612
+    },
+    "post-seed28": {
+      "status": "PASS",
+      "seed": 28,
+      "expected": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "frames": 4,
+      "observations": 12,
+      "max_xy_mm": 2.855113873594237,
+      "max_yaw_deg": 0.02895637638584958
+    },
+    "post-seed29": {
+      "status": "PASS",
+      "seed": 29,
+      "expected": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "frames": 4,
+      "observations": 12,
+      "max_xy_mm": 1.7825716976879242,
+      "max_yaw_deg": 0.08308032651819985
+    },
+    "post-seed33": {
+      "status": "PASS",
+      "seed": 33,
+      "expected": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "frames": 4,
+      "observations": 12,
+      "max_xy_mm": 2.422997419452823,
+      "max_yaw_deg": 0.019158362389717354
+    },
+    "seed7_repeat_raw_png_sha256": "992fef34dccc090ab962623ee35cc598d37fcbb2b56d5e5e57be7600deb7c8be",
+    "baseline-motion": {
+      "passed": true,
+      "executions": [
+        {
+          "label": "safe_a",
+          "max_error_rad": 2.389585196382882e-10,
+          "checks": 110
+        },
+        {
+          "label": "safe_b",
+          "max_error_rad": 3.01406324378084e-10,
+          "checks": 799
+        },
+        {
+          "label": "home",
+          "max_error_rad": 1.4438305972357991e-09,
+          "checks": 128
+        }
+      ]
+    },
+    "post-motion": {
+      "passed": true,
+      "executions": [
+        {
+          "label": "safe_a",
+          "max_error_rad": 2.401223109238515e-10,
+          "checks": 110
+        },
+        {
+          "label": "safe_b",
+          "max_error_rad": 4.0615419621276017e-10,
+          "checks": 351
+        },
+        {
+          "label": "home",
+          "max_error_rad": 1.5754975096890153e-09,
+          "checks": 128
+        }
+      ]
+    },
+    "baseline25": "PASS",
+    "baseline_pytest_passed": 87,
+    "dec5-m1": [
+      "direct",
+      "moveit",
+      "direct"
+    ]
+  },
+  "gui_run": {
+    "run": "demonstration",
+    "log_path": "logs/pick-place-M5tQ40",
+    "independent_measurements": {
+      "status": "PASS",
+      "lift_m": 0.08896435490470384,
+      "relative_drift_m": 2.3048674617892833e-05,
+      "relative_rotation_rad": 2.351639701219987e-05,
+      "initial": [
+        0.723682281655582,
+        -0.23384860522097498,
+        0.3099994331291802
+      ],
+      "final": [
+        0.51921840013278,
+        -0.3079215571428487,
+        0.31599990446676773
+      ],
+      "retreat_m": 0.088583150369421,
+      "elapsed_sim_s": 54.52,
+      "stability_s": 1.0130000000000001,
+      "samples": 1343
+    },
+    "camera": {
+      "stamp_ns": 20600000000,
+      "point": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31
+      ],
+      "yaw": 2.3750601272401517,
+      "destination": [
+        0.52,
+        -0.31
+      ]
+    },
+    "grasp": {
+      "command": 0.004,
+      "measured": [
+        0.008002082880477683,
+        0.007992187198533413
+      ],
+      "opening": 0.031994270079011095,
+      "stamp_ns": 57430000000,
+      "mode": "contact",
+      "pad_contact_age_s": {
+        "left_pad": 0.0018834219999916968,
+        "right_pad": 0.0018875460000344901
+      }
+    },
+    "bilateral_contact_stamp_ns": null,
+    "release": {
+      "command": 0.024,
+      "measured": [
+        0.023718359605108732,
+        0.02373922015294771
+      ],
+      "opening": 0.06345757975805644,
+      "stamp_ns": 71987000000
+    },
+    "planning_scene_transitions": [
+      {
+        "attached": false,
+        "frame": "world",
+        "position": [
+          0.7258019451160154,
+          -0.2341040298429679,
+          0.31
+        ]
+      },
+      {
+        "attached": true,
+        "frame": "grasp_tcp",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "attached": false,
+        "frame": "world",
+        "position": [
+          0.52,
+          -0.31,
+          0.317
+        ]
+      }
+    ],
+    "motion": [
+      {
+        "label": "approach",
+        "stamp_ns": 47555000000,
+        "tcp": [
+          0.47003770439080034,
+          -0.31969675811036447,
+          0.5605813674720985
+        ],
+        "measured_joints": [
+          -0.8341302706660066,
+          -1.2882101654349265,
+          0.7369716743063085,
+          -1.0208201788302402,
+          -1.5704093493413476,
+          -1.6385474566305953
+        ],
+        "planned_checks": 597
+      },
+      {
+        "label": "pregrasp",
+        "stamp_ns": 52203000000,
+        "tcp": [
+          0.725856705645145,
+          -0.23398479714591525,
+          0.40043594711006164
+        ],
+        "measured_joints": [
+          -0.48774771860397903,
+          -0.840702481835689,
+          0.48442573690858254,
+          -1.215211305424613,
+          -1.570037266339106,
+          -1.2922285070699078
+        ],
+        "planned_checks": 99
+      },
+      {
+        "label": "descend",
+        "stamp_ns": 56402000000,
+        "tcp": [
+          0.7259834202968107,
+          -0.23431896748630812,
+          0.31032095029492146
+        ],
+        "measured_joints": [
+          -0.4879564972935738,
+          -0.9127217577055687,
+          0.8436397235682802,
+          -1.5027233299785838,
+          -1.570403690694471,
+          -1.2918024023609014
+        ],
+        "planned_checks": 83
+      },
+      {
+        "label": "lift",
+        "stamp_ns": 61392000000,
+        "tcp": [
+          0.7259081529439512,
+          -0.2347079307193411,
+          0.3992698548713567
+        ],
+        "measured_joints": [
+          -0.48830053874957474,
+          -0.8397134849235249,
+          0.4854898907513393,
+          -1.2159548101320248,
+          -1.5709621810700722,
+          -1.2911626740950293
+        ],
+        "planned_checks": 83
+      },
+      {
+        "label": "carry",
+        "stamp_ns": 68008000000,
+        "tcp": [
+          0.519998490876902,
+          -0.3102861535875609,
+          0.4071325773562213
+        ],
+        "measured_joints": [
+          -0.7597586777810224,
+          -1.3296053278637365,
+          1.208314704029135,
+          -1.4503163294459684,
+          -1.5713112304294448,
+          -1.5633582443792535
+        ],
+        "planned_checks": 152
+      },
+      {
+        "label": "place",
+        "stamp_ns": 70981000000,
+        "tcp": [
+          0.5203004999477383,
+          -0.3098339902910526,
+          0.31790726505720773
+        ],
+        "measured_joints": [
+          -0.7589849288098061,
+          -1.3318750925919278,
+          1.439575190683544,
+          -1.6808799481948835,
+          -1.57094574559794,
+          -1.564296392697587
+        ],
+        "planned_checks": 59
+      },
+      {
+        "label": "retreat",
+        "stamp_ns": 75162000000,
+        "tcp": [
+          0.5197764779242569,
+          -0.310504963490553,
+          0.4064866682110402
+        ],
+        "measured_joints": [
+          -0.7604746592935046,
+          -1.3289002033158763,
+          1.208560327308573,
+          -1.4492196753405036,
+          -1.5707947801896407,
+          -1.5638713454022402
+        ],
+        "planned_checks": 59
+      }
+    ],
+    "rejected_candidates": [
+      {
+        "label": "approach",
+        "yaw": 2.3750601272401517,
+        "reason": "Expected a valid plan for approach: 99999"
+      }
+    ],
+    "implementation": "961213107de4d1ba15ac3b05e786ade824caafa0"
+  },
+  "prior_revision": "961213107de4d1ba15ac3b05e786ade824caafa0",
+  "regression_provenance": "M1 original launch, M2 camera-disabled, M4 five seeds and first M3 seed 7 ran before the manipulation-only contact bridge change. Additional camera, calibration and rejection checks ran on the final revision.",
+  "attempts": {
+    "baseline-camera7": "PASS",
+    "baseline-motion": "PASS",
+    "baseline-smoke": "PASS",
+    "baseline25": "PASS",
+    "blocked": "Failed: Payload readback pose or frame mismatch",
+    "blocked2": "VisionPick launch is already running",
+    "blocked3": "Expected refusal before execution",
+    "bridge-25": "PASS",
+    "bridge-26": "PASS",
+    "bridge-33": "PASS",
+    "bridge-blocked": "Expected refusal before execution",
+    "contact25a": "Failed: Expected a valid plan for pregrasp: 99999",
+    "contact25b": "Failed: MoveIt scene update failed",
+    "contact25c": "PASS",
+    "dec5-25-final": "Failed: Missing simultaneous bilateral block contact",
+    "dec5-25": "PASS",
+    "dec5-26": "PASS",
+    "dec5-33-diagnostic": "Failed: Missing simultaneous bilateral block contact",
+    "dec5-33": "Failed: Missing simultaneous bilateral block contact",
+    "dec5-m1": "PASS",
+    "demonstration": "PASS",
+    "empty-final": "Expected refusal before execution",
+    "empty": "[python3-14] WORKCELL SCENE FAILED: Ambiguous/missing active controller: []",
+    "empty2": "Expected refusal before execution",
+    "formal25": "Failed: Missing simultaneous bilateral block contact",
+    "formal26": "Interrupted after carry execution request, no verdict",
+    "jaws1": "PASS",
+    "observer-absent-25": "Controller completed without evaluator",
+    "observer-absent": "Failed: Contact lost after lift",
+    "post-calibration": "PASS",
+    "post-camera7": "PASS",
+    "post-clipped-recheck": "PASS",
+    "post-clipped": "[python3-13] WORKCELL SCENE FAILED: ROS response timeout",
+    "post-empty": "PASS",
+    "post-m3-11": "PASS",
+    "post-m3-19": "PASS",
+    "post-m3-7": "PASS",
+    "post-m4-25": "PASS",
+    "post-m4-26": "PASS",
+    "post-m4-28": "PASS",
+    "post-m4-29": "PASS",
+    "post-m4-33": "PASS",
+    "post-motion": "PASS"
+  },
+  "jaw_actuation": {
+    "status": "PASS",
+    "samples": [
+      {
+        "command": 0.024,
+        "measured": [
+          0.02400000000019868,
+          0.023999999999801323
+        ],
+        "opening": 0.064,
+        "stamp_ns": 11100000000
+      },
+      {
+        "command": 0.007,
+        "measured": [
+          0.007269191614143566,
+          0.007269191613746411
+        ],
+        "opening": 0.030538383227889977,
+        "stamp_ns": 12105000000
+      },
+      {
+        "command": 0.024,
+        "measured": [
+          0.023865527975263173,
+          0.023865527974869117
+        ],
+        "opening": 0.06373105595013229,
+        "stamp_ns": 13126000000
+      }
+    ],
+    "flange_to_tcp_m": 0.11600000000000002
+  },
+  "jaw_interfaces": {
+    "controller": "jaw_controller",
+    "type": "joint_trajectory_controller/JointTrajectoryController",
+    "arm": "scaled_joint_trajectory_controller",
+    "position_claims": [
+      "left_slide",
+      "right_slide"
+    ],
+    "action": "/jaw_controller/follow_joint_trajectory",
+    "servers": 1,
+    "audit": "logs/m5/jaws1.check"
+  },
+  "pytest": {
+    "passed": 108,
+    "warnings": 3
+  },
+  "local_demo": {
+    "file": "logs/m5/demo-short.mp4",
+    "duration_seconds": 16,
+    "seed": 26,
+    "source": "Gazebo WSLg window, frames excerpted from demonstration run"
+  }
+}

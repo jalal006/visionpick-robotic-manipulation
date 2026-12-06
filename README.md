@@ -1,10 +1,20 @@
 # VisionPick — Autonomous Camera-Guided Robotic Manipulation
 
-VisionPick uses a rendered Gazebo camera to locate colored blocks on a simulated UR5e worktable. OpenCV detects each block in the image, and ROS 2 TF2 converts its center and long-axis orientation into the robot base frame at image acquisition time. The arm stays parked during localization.
+VisionPick uses a rendered Gazebo camera to locate colored blocks on a simulated UR5e worktable. OpenCV detects each block in the image, and ROS 2 TF2 converts its center and long-axis orientation into the robot base frame at image acquisition time. In the localization-only launch the arm stays parked. The optional manipulation launch uses a camera observation to pick up one dynamic red block and place it in a fixed tray.
 
 **Milestone 4 results.** Five seeded scenes produced all 15 expected blocks in four frames each (60 observations). The largest XY error was 2.86 mm and the largest yaw error was 0.084° modulo 180°. Five rendered calibration landmarks agreed with their projected locations to within 0.90 pixels. [Per-frame measurements](docs/evidence/milestone04-results.json)
 
-The next milestone adds a simulated gripper and grasp-and-place execution. Later milestones cover sorting, failure handling and a benchmark across at least 30 scenes.
+## Run one camera-guided pick and place
+
+From two sourced Ubuntu terminals in the checkout, launch a fresh scene in the first terminal and wait for `SCENE_READY`.
+
+```bash
+bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true seed:=25
+```
+
+In the second terminal run `bash scripts/run_pick_place.sh`. The client grasps the block using simulated pad contact. An independent Gazebo observer measures lift, retention, release and placement inside the tray. Use `gui:=true` to watch the robot. Stop the launcher with Ctrl+C before changing seeds. [Owner test and measured results](docs/MILESTONE_05_VERIFICATION.md)
+
+Multi-object sorting, expanded failure coverage and the 30-scene benchmark are future work.
 
 ## Run Milestone 4 localization
 
@@ -174,7 +184,7 @@ For the RViz procedure and passive evidence recorder, see
 | 2 | Table, fixture, collision-aware execution and blocked-goal rejection | Published |
 | 3 | Rendered RGB and colored-block detections in pixels | Published |
 | 4 | Calibration and TF2 robot-base localization | Published |
-| 5 | Simulated gripper, objects, collision-aware grasp and place | Planned |
+| 5 | Single-block simulated contact grasp and placement | Local implementation · [verification](docs/MILESTONE_05_VERIFICATION.md) |
 | 6 | Multi-object sorting, placement verification and safe failures | Planned |
 | 7 | Benchmark on at least 30 seeded scenes | Planned |
 | 8 | Final demo, documentation and CI packaging | Planned |
@@ -197,5 +207,4 @@ No license has been selected on the owner's behalf. No LICENSE file is included;
 choose a license before inviting reuse. Upstream packages keep their own licenses.
 
 The public repository is [jalal006/visionpick-robotic-manipulation](https://github.com/jalal006/visionpick-robotic-manipulation).
-Publication was verified by matching the local commit to remote main.
-See [project status](docs/PROJECT_STATUS.md) for the known pushed implementation SHA.
+The Milestone 5 implementation and verification are local. [Project status and published checkpoints](docs/PROJECT_STATUS.md)

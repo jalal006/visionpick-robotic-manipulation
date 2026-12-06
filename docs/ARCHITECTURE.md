@@ -1,5 +1,32 @@
 # VisionPick architecture
 
+## Milestone 5 · From a camera observation to a measured placement
+
+```mermaid
+flowchart TD
+    RGB[Rendered overhead RGB] --> Detector[OpenCV detector]
+    Detector --> Localizer[Acquisition-stamped TF2 localization]
+    Localizer -->|Detection3DArray in base_link| Client[pick_place.py]
+    Client -->|IK and plan only| Planner[MoveIt and planning scene]
+    Planner -->|Trajectory| Check[Sample path validity and limits]
+    Check -->|Approved trajectory| Execute[ExecuteTrajectory]
+    Execute --> Arm[Scaled arm controller]
+    Client -->|FollowJointTrajectory| Jaws[Jaw controller]
+    Arm --> Sim[Gazebo UR5e and dynamic block]
+    Jaws --> Sim
+    Sim -->|Stamped bilateral pad contacts| Bridge[ros_gz_bridge]
+    Bridge -->|/visionpick/payload_contacts| Client
+    Sim -->|Joint feedback| Client
+    Client -->|Apply and read back payload geometry| Planner
+    Client -->|Cycle event log| Eval[verify_pick_place.py]
+    Sim -->|Independent block and pad poses| Eval
+    Eval --> Verdict[Placement verdict]
+```
+
+The manipulation launch extends the installed UR model with a palm, two prismatic slides and a fixed `grasp_tcp`. Both slides use one `/jaw_controller/follow_joint_trajectory` goal. The six-joint arm group plans to `tool0`. The client derives the wrist pose from live forward kinematics and the desired top-down TCP pose. Four consistent observations establish one pickup target. The target stays fixed after acquisition. Only the evaluator reads Gazebo dynamic pose ground truth.
+
+`config/manipulation.json` declares pickup bounds, seeds, tray geometry and evaluation tolerances. The client adds a camera-derived world collision box, requires fresh bilateral contact and measured aperture, attaches the box in MoveIt, and reads it back before lift. The block remains subject to DART contact and gravity. At release the client reopens the jaws and restores the world box from the commanded placement estimate. Only specific payload contact pairs are allowed during grasp and placement. Planning, execution, settling or scene failures stop the cycle. The observer measures the actual released block footprint and stability during retreat. [Run procedure and evidence](MILESTONE_05_VERIFICATION.md)
+
 ## Milestones 3 and 4 · From rendered pixels to a robot-base pose
 
 The arm stays parked while the overhead camera observes the worktable. Enabling
