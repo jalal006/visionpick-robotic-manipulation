@@ -274,8 +274,10 @@ class Cycle(WorkcellVerifier):
             self.update(attached=[att])
             self.check_payload(True,att.object)
             self.segment('lift',[x,y,z+lift],yaw)
-        if not self.fresh_bilateral():
-            raise RuntimeError('Contact lost after lift')
+        # Wait at the settled lift pose for a new bilateral sample before carry.
+        lift_stamp = self.get_clock().now().nanoseconds
+        self.wait(lambda: self.bilateral_stamp >= lift_stamp and self.fresh_bilateral(),
+                  2, 'No fresh bilateral contact at the settled lift pose')
         tx,ty=TASK['tray_center']
         place_z=z+TASK['floor_thickness']+.001
         self.segment('carry',[tx,ty,place_z+lift],yaw)
