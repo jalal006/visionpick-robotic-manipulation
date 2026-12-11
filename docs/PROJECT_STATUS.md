@@ -1,5 +1,11 @@
 # VisionPick project status
 
+## December 10–11 · Milestone 5 local recheck
+
+On local implementation `28862f0de8a091ba7ae2ac1372091090ab1a9f84`, a fresh observed cycle passed for each of seeds 25, 26 and 33. Minimum measured carry lift ranged from 89.32 to 90.16 mm. Larger pads and a bounded wait for fresh bilateral contact were introduced after two earlier seed 33 failures. One revised seed 26 approach was rejected for fixture collision before execution. A separate seed 26 GUI cycle exceeded the observer’s 12° rotational-slip limit. These runs remain in the verification record.
+
+The server-only owner command is `bash scripts/run_pick_place.sh` after a fresh manipulation launch reaches `SCENE_READY`. Both negative controls issued zero arm execution requests. All 108 pytest cases and fresh M1–M4 baselines passed. The baseline suite ran before the manipulation-only pad revision. Planning survey `d36c454` and the revised-tool survey both rejected the camera outer corner for lack of collision-free IK. GitHub main was `e5f8c8235e8e675ae7c28c18171bb3a3390cbbaf`. Personal testing and explicit publication approval are the next checkpoint. [Commands and measured outcomes](MILESTONE_05_VERIFICATION.md#december-1011-revised-gripper)
+
 ## December 5–6 · Milestone 5 local verification
 
 Local branch `milestone-5`, tested implementation `2a59914e4ca4f5f53b3d1e055e4ce0916de87c45`. Remote main was `e5f8c8235e8e675ae7c28c18171bb3a3390cbbaf` at verification. A dynamic block was picked from a camera-derived pose, carried using measured bilateral simulated contact and released inside the tray in each of the three declared scenes. The separate observer checked lift, retention, separation and final footprint. Empty and injected unreachable targets produced zero arm execution requests.

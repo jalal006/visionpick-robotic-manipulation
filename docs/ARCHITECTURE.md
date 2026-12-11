@@ -27,6 +27,8 @@ The manipulation launch extends the installed UR model with a palm, two prismati
 
 `config/manipulation.json` declares pickup bounds, seeds, tray geometry and evaluation tolerances. The client adds a camera-derived world collision box, requires fresh bilateral contact and measured aperture, attaches the box in MoveIt, and reads it back before lift. The block remains subject to DART contact and gravity. At release the client reopens the jaws and restores the world box from the commanded placement estimate. Only specific payload contact pairs are allowed during grasp and placement. Planning, execution, settling or scene failures stop the cycle. The observer measures the actual released block footprint and stability during retreat. [Run procedure and evidence](MILESTONE_05_VERIFICATION.md)
 
+After lift settles, the arm holds position for up to two wall seconds while the client waits for a new bilateral contact sample. Both pad/block pairs must appear in one message with a fresh simulation timestamp. A timeout ends the trial with the held state recorded. The standalone `check_pick_reachability.py` survey sends plan-only requests from the parked configuration using synthetic TCP targets and the live tool model. The observed picking cycle uses the camera target.
+
 ## Milestones 3 and 4 · From rendered pixels to a robot-base pose
 
 The arm stays parked while the overhead camera observes the worktable. Enabling

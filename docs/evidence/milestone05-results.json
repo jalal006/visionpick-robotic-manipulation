@@ -1238,5 +1238,1677 @@
     "duration_seconds": 16,
     "seed": 26,
     "source": "Gazebo WSLg window, frames excerpted from demonstration run"
+  },
+  "december_10_recheck": {
+    "date": "2026-12-10",
+    "tested_sha": "d36c4541c668b6fdac83f16de45335b904e9a0da",
+    "raw_log_prefix": "logs/m5/dec10",
+    "pytest": "108 passed, 3 warnings",
+    "regressions": {
+      "m4_seed25": {
+        "status": "PASS",
+        "acquisition_ns": [
+          5600000000,
+          5800000000,
+          6000000000,
+          6200000000
+        ],
+        "objects_per_frame": 3
+      },
+      "m2_measured": [
+        "safe_a",
+        "safe_b",
+        "home"
+      ],
+      "m3_seed7": "PASS",
+      "m1_smoke_modes": [
+        "direct",
+        "moveit",
+        "direct"
+      ]
+    },
+    "synthetic_parked_arm_probes": [
+      {
+        "label": "near_corner_pregrasp",
+        "tcp_m": [
+          0.705,
+          -0.19,
+          0.4
+        ],
+        "yaw_deg": 50,
+        "accepted": true,
+        "checked_states": 690
+      },
+      {
+        "label": "near_corner_pregrasp",
+        "tcp_m": [
+          0.705,
+          -0.19,
+          0.4
+        ],
+        "yaw_deg": 230,
+        "accepted": true,
+        "checked_states": 437
+      },
+      {
+        "label": "far_corner_pregrasp",
+        "tcp_m": [
+          0.73,
+          -0.245,
+          0.4
+        ],
+        "yaw_deg": 135,
+        "accepted": true,
+        "checked_states": 863
+      },
+      {
+        "label": "far_corner_pregrasp",
+        "tcp_m": [
+          0.73,
+          -0.245,
+          0.4
+        ],
+        "yaw_deg": 315,
+        "accepted": true,
+        "checked_states": 496
+      },
+      {
+        "label": "pickup_height",
+        "tcp_m": [
+          0.7175,
+          -0.2175,
+          0.31
+        ],
+        "yaw_deg": 50,
+        "accepted": false,
+        "reason": "Expected a valid plan for pickup_height: 99999"
+      },
+      {
+        "label": "pickup_height",
+        "tcp_m": [
+          0.7175,
+          -0.2175,
+          0.31
+        ],
+        "yaw_deg": 230,
+        "accepted": false,
+        "reason": "Expected a valid plan for pickup_height: 99999"
+      },
+      {
+        "label": "tray_clearance",
+        "tcp_m": [
+          0.52,
+          -0.31,
+          0.407
+        ],
+        "yaw_deg": 50,
+        "accepted": true,
+        "checked_states": 956
+      },
+      {
+        "label": "tray_clearance",
+        "tcp_m": [
+          0.52,
+          -0.31,
+          0.407
+        ],
+        "yaw_deg": 230,
+        "accepted": true,
+        "checked_states": 519
+      },
+      {
+        "label": "tray_release",
+        "tcp_m": [
+          0.52,
+          -0.31,
+          0.317
+        ],
+        "yaw_deg": 50,
+        "accepted": true,
+        "checked_states": 887
+      },
+      {
+        "label": "tray_release",
+        "tcp_m": [
+          0.52,
+          -0.31,
+          0.317
+        ],
+        "yaw_deg": 230,
+        "accepted": true,
+        "checked_states": 872
+      },
+      {
+        "label": "camera_outer_corner",
+        "tcp_m": [
+          1.05,
+          -0.45,
+          0.4
+        ],
+        "yaw_deg": 50,
+        "accepted": false,
+        "reason": "No collision-free IK for [1.05, -0.45, 0.4]: -31"
+      },
+      {
+        "label": "camera_outer_corner",
+        "tcp_m": [
+          1.05,
+          -0.45,
+          0.4
+        ],
+        "yaw_deg": 230,
+        "accepted": false,
+        "reason": "No collision-free IK for [1.05, -0.45, 0.4]: -31"
+      }
+    ],
+    "attempts": {
+      "dec10-pick-25": {
+        "raw_directory": "logs/pick-place-ZSnYte",
+        "verdict": {
+          "status": "PASS",
+          "lift_m": 0.09046623099447187,
+          "relative_drift_m": 1.2010025145699005e-05,
+          "relative_rotation_rad": 7.529019984332241e-05,
+          "initial": [
+            0.7144240575597596,
+            -0.19402663207505236,
+            0.3099994331291802
+          ],
+          "final": [
+            0.5167322085723977,
+            -0.30789068650074575,
+            0.3159999413456683
+          ],
+          "retreat_m": 0.08953370923719883,
+          "elapsed_sim_s": 43.097,
+          "stability_s": 1.0710000000000002,
+          "samples": 994
+        },
+        "acquisition": {
+          "utc": "2026-12-10T00:01:01.232143+00:00",
+          "sim_ns": 13064000000,
+          "event": "acquired",
+          "stamp_ns": 13000000000,
+          "point": [
+            0.7167936164970541,
+            -0.1951796838876741,
+            0.31
+          ],
+          "yaw": 0.8930881370473238,
+          "destination": [
+            0.52,
+            -0.31
+          ]
+        },
+        "exit": 0,
+        "grasp_through_settled_place_max_relative_drift_m": 1.222337404881122e-05,
+        "grasp": {
+          "utc": "2026-12-10T00:01:28.169950+00:00",
+          "sim_ns": 39665000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 39664000000,
+          "pad_contact_age_s": {
+            "left_pad": 0.0005229770000028111,
+            "right_pad": 0.000523344000043835
+          },
+          "command": 0.004,
+          "measured": [
+            0.00798416681244831,
+            0.008010442780260259
+          ],
+          "opening": 0.03199460959270857,
+          "stamp_ns": 39662000000
+        },
+        "release": {
+          "utc": "2026-12-10T00:01:44.749797+00:00",
+          "sim_ns": 53270000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.023983782250045882,
+            0.023972972709200745
+          ],
+          "opening": 0.06395675495924663,
+          "stamp_ns": 53269000000
+        },
+        "checked_segments": [
+          {
+            "label": "approach",
+            "point": [
+              0.47,
+              -0.32,
+              0.56
+            ],
+            "yaw": 4.0346807906371165,
+            "checks": 374,
+            "sim_ns": 17553000000
+          },
+          {
+            "label": "pregrasp",
+            "point": [
+              0.7167936164970541,
+              -0.1951796838876741,
+              0.4
+            ],
+            "yaw": 4.0346807906371165,
+            "checks": 89,
+            "sim_ns": 31480000000
+          },
+          {
+            "label": "descend",
+            "point": [
+              0.7167936164970541,
+              -0.1951796838876741,
+              0.31
+            ],
+            "yaw": 4.0346807906371165,
+            "checks": 74,
+            "sim_ns": 35793000000
+          },
+          {
+            "label": "lift",
+            "point": [
+              0.7167936164970541,
+              -0.1951796838876741,
+              0.4
+            ],
+            "yaw": 4.0346807906371165,
+            "checks": 74,
+            "sim_ns": 40491000000
+          },
+          {
+            "label": "carry",
+            "point": [
+              0.52,
+              -0.31,
+              0.40700000000000003
+            ],
+            "yaw": 4.0346807906371165,
+            "checks": 125,
+            "sim_ns": 44632000000
+          },
+          {
+            "label": "place",
+            "point": [
+              0.52,
+              -0.31,
+              0.317
+            ],
+            "yaw": 4.0346807906371165,
+            "checks": 57,
+            "sim_ns": 49906000000
+          },
+          {
+            "label": "retreat",
+            "point": [
+              0.52,
+              -0.31,
+              0.40700000000000003
+            ],
+            "yaw": 4.0346807906371165,
+            "checks": 57,
+            "sim_ns": 53803000000
+          }
+        ],
+        "final_projected_corners_xy_m": [
+          [
+            0.5085354757640796,
+            -0.3436372150558112
+          ],
+          [
+            0.508535456545775,
+            -0.3436371901583457
+          ],
+          [
+            0.48359005651460457,
+            -0.32359411004522154
+          ],
+          [
+            0.48359003729629996,
+            -0.32359408514775606
+          ],
+          [
+            0.5498743798484953,
+            -0.29218728785373543
+          ],
+          [
+            0.5498743606301907,
+            -0.29218726295626996
+          ],
+          [
+            0.5249289605990203,
+            -0.2721441828431458
+          ],
+          [
+            0.5249289413807157,
+            -0.2721441579456803
+          ]
+        ],
+        "minimum_post_retreat_wall_margin_m": 0.02214415794568031
+      },
+      "dec10-pick-26": {
+        "raw_directory": "logs/pick-place-P3vKIT",
+        "verdict": {
+          "status": "PASS",
+          "lift_m": 0.08906542540683532,
+          "relative_drift_m": 2.144361714136755e-05,
+          "relative_rotation_rad": 0.0003416496793982003,
+          "initial": [
+            0.723682281655582,
+            -0.23384860522097498,
+            0.3099994331291802
+          ],
+          "final": [
+            0.5156899793499962,
+            -0.31164641707513857,
+            0.3159998363517416
+          ],
+          "retreat_m": 0.0895057645216768,
+          "elapsed_sim_s": 62.446000000000005,
+          "stability_s": 1.0730000000000002,
+          "samples": 1414
+        },
+        "acquisition": {
+          "utc": "2026-12-10T00:02:37.785669+00:00",
+          "sim_ns": 16095000000,
+          "event": "acquired",
+          "stamp_ns": 16000000000,
+          "point": [
+            0.7258019451160154,
+            -0.2341040298429679,
+            0.31
+          ],
+          "yaw": 2.3750601272401517,
+          "destination": [
+            0.52,
+            -0.31
+          ]
+        },
+        "exit": 0,
+        "grasp_through_settled_place_max_relative_drift_m": 2.6410886936281932e-05,
+        "grasp": {
+          "utc": "2026-12-10T00:03:29.027681+00:00",
+          "sim_ns": 60424000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 60422000000,
+          "pad_contact_age_s": {
+            "left_pad": 0.0010396700000114834,
+            "right_pad": 0.0010405660000287753
+          },
+          "command": 0.004,
+          "measured": [
+            0.007837799223597232,
+            0.008154930373503396
+          ],
+          "opening": 0.03199272959710063,
+          "stamp_ns": 60418000000
+        },
+        "release": {
+          "utc": "2026-12-10T00:03:44.743751+00:00",
+          "sim_ns": 75609000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.023597699230252397,
+            0.023751338217989686
+          ],
+          "opening": 0.06334903744824208,
+          "stamp_ns": 75607000000
+        },
+        "checked_segments": [
+          {
+            "label": "approach",
+            "point": [
+              0.47,
+              -0.32,
+              0.56
+            ],
+            "yaw": 2.3750601272401517,
+            "checks": 778,
+            "sim_ns": 23561000000
+          },
+          {
+            "label": "pregrasp",
+            "point": [
+              0.7258019451160154,
+              -0.2341040298429679,
+              0.4
+            ],
+            "yaw": 2.3750601272401517,
+            "checks": 99,
+            "sim_ns": 51217000000
+          },
+          {
+            "label": "descend",
+            "point": [
+              0.7258019451160154,
+              -0.2341040298429679,
+              0.31
+            ],
+            "yaw": 2.3750601272401517,
+            "checks": 83,
+            "sim_ns": 56171000000
+          },
+          {
+            "label": "lift",
+            "point": [
+              0.7258019451160154,
+              -0.2341040298429679,
+              0.4
+            ],
+            "yaw": 2.3750601272401517,
+            "checks": 83,
+            "sim_ns": 61380000000
+          },
+          {
+            "label": "carry",
+            "point": [
+              0.52,
+              -0.31,
+              0.40700000000000003
+            ],
+            "yaw": 2.3750601272401517,
+            "checks": 152,
+            "sim_ns": 66100000000
+          },
+          {
+            "label": "place",
+            "point": [
+              0.52,
+              -0.31,
+              0.317
+            ],
+            "yaw": 2.3750601272401517,
+            "checks": 57,
+            "sim_ns": 72296000000
+          },
+          {
+            "label": "retreat",
+            "point": [
+              0.52,
+              -0.31,
+              0.40700000000000003
+            ],
+            "yaw": 2.3750601272401517,
+            "checks": 57,
+            "sim_ns": 76227000000
+          }
+        ],
+        "final_projected_corners_xy_m": [
+          [
+            0.48082714377027674,
+            -0.30026302841161945
+          ],
+          [
+            0.48082712422865687,
+            -0.30026298654389777
+          ],
+          [
+            0.5030358109482694,
+            -0.27722447155194513
+          ],
+          [
+            0.5030357914066496,
+            -0.27722442968422345
+          ],
+          [
+            0.5283441672933428,
+            -0.3460684044660537
+          ],
+          [
+            0.5283441477517229,
+            -0.346068362598332
+          ],
+          [
+            0.5505528344713354,
+            -0.32302984760637937
+          ],
+          [
+            0.5505528149297156,
+            -0.3230298057386577
+          ]
+        ],
+        "minimum_post_retreat_wall_margin_m": 0.023931595533946304
+      },
+      "dec10-pick-33-repeat": {
+        "raw_directory": "logs/pick-place-4JgkVy",
+        "verdict": {
+          "status": "FAIL",
+          "reason": "Contact lost after lift"
+        },
+        "acquisition": {
+          "utc": "2026-12-10T00:08:19.010075+00:00",
+          "sim_ns": 12091000000,
+          "event": "acquired",
+          "stamp_ns": 12000000000,
+          "point": [
+            0.7214405483474323,
+            -0.21122389312351506,
+            0.31
+          ],
+          "yaw": 0.8243395668779576,
+          "destination": [
+            0.52,
+            -0.31
+          ]
+        },
+        "exit": 1,
+        "last_event": {
+          "utc": "2026-12-10T00:09:25.625775+00:00",
+          "sim_ns": 71639000000,
+          "event": "FAIL",
+          "reason": "Contact lost after lift",
+          "holding": true
+        },
+        "last_observed_block_center_m": [
+          0.7235090933814686,
+          -0.21514967749396197,
+          0.39911675174359545
+        ],
+        "last_observed_block_up_z": 0.9999992704704321
+      },
+      "dec10-pick-33": {
+        "raw_directory": "logs/pick-place-17v6aE",
+        "verdict": {
+          "status": "FAIL",
+          "reason": "Block is outside the tray or unsettled"
+        },
+        "acquisition": {
+          "utc": "2026-12-10T00:04:36.585581+00:00",
+          "sim_ns": 13849000000,
+          "event": "acquired",
+          "stamp_ns": 13800000000,
+          "point": [
+            0.7214405483474323,
+            -0.21122389312351506,
+            0.31
+          ],
+          "yaw": 0.8243395668779576,
+          "destination": [
+            0.52,
+            -0.31
+          ]
+        },
+        "exit": 1,
+        "grasp_through_settled_place_max_relative_drift_m": 0.025625512095501315,
+        "last_event": {
+          "utc": "2026-12-10T00:05:46.740529+00:00",
+          "sim_ns": 76709000000,
+          "event": "cycle_complete"
+        },
+        "last_observed_block_center_m": [
+          0.5121387478442829,
+          -0.3221517325563258,
+          0.33899988156777566
+        ],
+        "last_observed_block_up_z": -1.6225556656590534e-06
+      }
+    },
+    "negative_controls": {
+      "empty": {
+        "client_exit": 1,
+        "reason": "No stable fresh unique camera target",
+        "execution_requests": 0
+      },
+      "blocked": {
+        "client_exit": 1,
+        "reason": "No collision-free IK for [3.0, 0.0, 1.0]: -31",
+        "execution_requests": 0
+      }
+    },
+    "packages": {
+      "ros-jazzy-moveit": {
+        "installed": "2.12.4-1noble.20260921.025955",
+        "apt_candidate": "2.12.4-1noble.20261105.193356"
+      },
+      "ros-jazzy-ur-simulation-gz": {
+        "installed": "2.5.0-1noble.20261006.043651",
+        "apt_candidate": "2.6.0-1noble.20261109.200532"
+      },
+      "ros-jazzy-gz-ros2-control": {
+        "installed": "1.2.20-1noble.20261006.040504",
+        "apt_candidate": "1.2.20-1noble.20261105.145510"
+      },
+      "python3-opencv": {
+        "installed": "4.6.0+dfsg-13.1ubuntu1",
+        "apt_candidate": "4.6.0+dfsg-13.1ubuntu1"
+      },
+      "ros-jazzy-cv-bridge": {
+        "installed": "4.1.0-1noble.20260911.143610",
+        "apt_candidate": "4.1.0-1noble.20261105.092050"
+      },
+      "ros-jazzy-joint-trajectory-controller": {
+        "installed": "4.42.1-1noble.20260924.190511",
+        "apt_candidate": "4.43.1-1noble.20261105.142658"
+      },
+      "ros-jazzy-ros-gz-bridge": {
+        "installed": "1.0.24-1noble.20260920.234644",
+        "apt_candidate": "1.0.25-1noble.20261105.093704"
+      },
+      "ros-jazzy-rviz2": {
+        "installed": "14.1.24-1noble.20260915.204213",
+        "apt_candidate": "14.1.24-1noble.20261105.153247"
+      },
+      "ros-jazzy-tf2-ros-py": {
+        "installed": "0.36.23-1noble.20260915.174232",
+        "apt_candidate": "0.36.23-1noble.20261105.092016"
+      },
+      "ros-jazzy-controller-manager": {
+        "installed": "4.48.1-1noble.20261006.035021",
+        "apt_candidate": "4.50.0-1noble.20261105.140731"
+      },
+      "ros-jazzy-gripper-controllers": {
+        "installed": "4.42.1-1noble.20260924.190425",
+        "apt_candidate": "4.43.1-1noble.20261105.143357"
+      }
+    },
+    "baseline_command_exit": {
+      "pytest": 0,
+      "seed25_localization": 0,
+      "workcell": 0,
+      "camera7": 0,
+      "m1_interfaces_and_smoke": 0,
+      "reachability_survey": 0
+    },
+    "revised_gripper": {
+      "tested_sha": "28862f0de8a091ba7ae2ac1372091090ab1a9f84",
+      "attempts": {
+        "25": {
+          "raw_directory": "logs/pick-place-3UVui3",
+          "verdict": {
+            "status": "PASS",
+            "lift_m": 0.09015760309149634,
+            "relative_drift_m": 1.2918271303498378e-05,
+            "relative_rotation_rad": 0.00014688170043927157,
+            "initial": [
+              0.7144240575597596,
+              -0.19402663207505236,
+              0.3099994331291802
+            ],
+            "final": [
+              0.518034878233234,
+              -0.30672605963680155,
+              0.3159999806739125
+            ],
+            "retreat_m": 0.08986971702880585,
+            "elapsed_sim_s": 51.019000000000005,
+            "stability_s": 1.022,
+            "samples": 1151
+          },
+          "acquisition": {
+            "utc": "2026-12-10T00:12:27.386433+00:00",
+            "sim_ns": 11052000000,
+            "event": "acquired",
+            "stamp_ns": 11000000000,
+            "point": [
+              0.7167936164970541,
+              -0.1951796838876741,
+              0.31
+            ],
+            "yaw": 0.8930881370473238,
+            "destination": [
+              0.52,
+              -0.31
+            ]
+          },
+          "exit": 0,
+          "grasp_through_settled_place_max_relative_drift_m": 1.308573176026003e-05,
+          "grasp": {
+            "utc": "2026-12-10T00:13:05.285645+00:00",
+            "sim_ns": 45525000000,
+            "event": "grasp",
+            "mode": "contact",
+            "contact_stamp_ns": 45525000000,
+            "pad_contact_age_s": {
+              "left_pad": 7.750099996428617e-05,
+              "right_pad": 7.80340000119395e-05
+            },
+            "command": 0.004,
+            "measured": [
+              0.00801348717640973,
+              0.007981083212260574
+            ],
+            "opening": 0.031994570388670304,
+            "stamp_ns": 45524000000
+          },
+          "release": {
+            "utc": "2026-12-10T00:13:21.886128+00:00",
+            "sim_ns": 59100000000,
+            "event": "release",
+            "command": 0.024,
+            "measured": [
+              0.02397019478538711,
+              0.023982114963027795
+            ],
+            "opening": 0.0639523097484149,
+            "stamp_ns": 59099000000
+          },
+          "checked_segments": [
+            {
+              "label": "approach",
+              "point": [
+                0.47,
+                -0.32,
+                0.56
+              ],
+              "yaw": 0.8930881370473238,
+              "checks": 584,
+              "sim_ns": 16636000000
+            },
+            {
+              "label": "pregrasp",
+              "point": [
+                0.7167936164970541,
+                -0.1951796838876741,
+                0.4
+              ],
+              "yaw": 0.8930881370473238,
+              "checks": 89,
+              "sim_ns": 37370000000
+            },
+            {
+              "label": "descend",
+              "point": [
+                0.7167936164970541,
+                -0.1951796838876741,
+                0.31
+              ],
+              "yaw": 0.8930881370473238,
+              "checks": 74,
+              "sim_ns": 41641000000
+            },
+            {
+              "label": "lift",
+              "point": [
+                0.7167936164970541,
+                -0.1951796838876741,
+                0.4
+              ],
+              "yaw": 0.8930881370473238,
+              "checks": 74,
+              "sim_ns": 46320000000
+            },
+            {
+              "label": "carry",
+              "point": [
+                0.52,
+                -0.31,
+                0.40700000000000003
+              ],
+              "yaw": 0.8930881370473238,
+              "checks": 125,
+              "sim_ns": 50350000000
+            },
+            {
+              "label": "place",
+              "point": [
+                0.52,
+                -0.31,
+                0.317
+              ],
+              "yaw": 0.8930881370473238,
+              "checks": 59,
+              "sim_ns": 55687000000
+            },
+            {
+              "label": "retreat",
+              "point": [
+                0.52,
+                -0.31,
+                0.40700000000000003
+              ],
+              "yaw": 0.8930881370473238,
+              "checks": 59,
+              "sim_ns": 59710000000
+            }
+          ],
+          "final_projected_corners_xy_m": [
+            [
+              0.5097659372196479,
+              -0.34245594481779024
+            ],
+            [
+              0.5097659335156614,
+              -0.3424559417066448
+            ],
+            [
+              0.4848610611146203,
+              -0.32236248453357924
+            ],
+            [
+              0.4848610574106337,
+              -0.32236248142243384
+            ],
+            [
+              0.5512086990558344,
+              -0.29108963785116926
+            ],
+            [
+              0.5512086953518477,
+              -0.29108963474002386
+            ],
+            [
+              0.5263038229508067,
+              -0.2709961775669583
+            ],
+            [
+              0.5263038192468201,
+              -0.27099617445581287
+            ]
+          ],
+          "minimum_post_retreat_wall_margin_m": 0.020996174455812866
+        },
+        "26-repeat": {
+          "raw_directory": "logs/pick-place-i601r7",
+          "verdict": {
+            "status": "PASS",
+            "lift_m": 0.08931622598463451,
+            "relative_drift_m": 0.0004030485791948171,
+            "relative_rotation_rad": 0.007515799466495381,
+            "initial": [
+              0.723682281655582,
+              -0.23384860522097498,
+              0.3099994331291802
+            ],
+            "final": [
+              0.5157671600346014,
+              -0.3117666152898758,
+              0.31599991318141996
+            ],
+            "retreat_m": 0.09084759328390354,
+            "elapsed_sim_s": 65.893,
+            "stability_s": 1.0690000000000002,
+            "samples": 1430
+          },
+          "acquisition": {
+            "utc": "2026-12-11T14:21:38.414371+00:00",
+            "sim_ns": 8837000000,
+            "event": "acquired",
+            "stamp_ns": 8800000000,
+            "point": [
+              0.7258019451160154,
+              -0.2341040298429679,
+              0.31
+            ],
+            "yaw": 2.3750601272401517,
+            "destination": [
+              0.52,
+              -0.31
+            ]
+          },
+          "exit": 0,
+          "grasp_through_settled_place_max_relative_drift_m": 0.0004030485791948171,
+          "grasp": {
+            "utc": "2026-12-11T14:22:26.817295+00:00",
+            "sim_ns": 56831000000,
+            "event": "grasp",
+            "mode": "contact",
+            "contact_stamp_ns": 56830000000,
+            "pad_contact_age_s": {
+              "left_pad": 0.0008336230000054456,
+              "right_pad": 0.0008341789999946059
+            },
+            "command": 0.004,
+            "measured": [
+              0.008500544401029727,
+              0.007467408981530729
+            ],
+            "opening": 0.031967953382560456,
+            "stamp_ns": 56828000000
+          },
+          "release": {
+            "utc": "2026-12-11T14:22:39.409875+00:00",
+            "sim_ns": 71538000000,
+            "event": "release",
+            "command": 0.024,
+            "measured": [
+              0.02387068107941969,
+              0.023784491383748312
+            ],
+            "opening": 0.063655172463168,
+            "stamp_ns": 71538000000
+          },
+          "checked_segments": [
+            {
+              "label": "approach",
+              "point": [
+                0.47,
+                -0.32,
+                0.56
+              ],
+              "yaw": 5.516652780829945,
+              "checks": 875,
+              "sim_ns": 17127000000
+            },
+            {
+              "label": "pregrasp",
+              "point": [
+                0.7258019451160154,
+                -0.2341040298429679,
+                0.4
+              ],
+              "yaw": 5.516652780829945,
+              "checks": 99,
+              "sim_ns": 47863000000
+            },
+            {
+              "label": "descend",
+              "point": [
+                0.7258019451160154,
+                -0.2341040298429679,
+                0.31
+              ],
+              "yaw": 5.516652780829945,
+              "checks": 83,
+              "sim_ns": 52632000000
+            },
+            {
+              "label": "lift",
+              "point": [
+                0.7258019451160154,
+                -0.2341040298429679,
+                0.4
+              ],
+              "yaw": 5.516652780829945,
+              "checks": 83,
+              "sim_ns": 57723000000
+            },
+            {
+              "label": "carry",
+              "point": [
+                0.52,
+                -0.31,
+                0.40700000000000003
+              ],
+              "yaw": 5.516652780829945,
+              "checks": 152,
+              "sim_ns": 62057000000
+            },
+            {
+              "label": "place",
+              "point": [
+                0.52,
+                -0.31,
+                0.317
+              ],
+              "yaw": 5.516652780829945,
+              "checks": 57,
+              "sim_ns": 68208000000
+            },
+            {
+              "label": "retreat",
+              "point": [
+                0.52,
+                -0.31,
+                0.40700000000000003
+              ],
+              "yaw": 5.516652780829945,
+              "checks": 59,
+              "sim_ns": 72395000000
+            }
+          ],
+          "final_projected_corners_xy_m": [
+            [
+              0.4809107562573451,
+              -0.3003635219181881
+            ],
+            [
+              0.4809107403054584,
+              -0.30036352005490946
+            ],
+            [
+              0.5031324294186467,
+              -0.27733750962964693
+            ],
+            [
+              0.50313241346676,
+              -0.2773375077663683
+            ],
+            [
+              0.5284019066024429,
+              -0.34619572281338334
+            ],
+            [
+              0.5284018906505562,
+              -0.3461957209501047
+            ],
+            [
+              0.5506235797637444,
+              -0.32316971052484217
+            ],
+            [
+              0.5506235638118577,
+              -0.3231697086615635
+            ]
+          ],
+          "minimum_post_retreat_wall_margin_m": 0.02380427718661665
+        },
+        "26": {
+          "raw_directory": "logs/pick-place-nYyxaV",
+          "verdict": {
+            "status": "FAIL",
+            "reason": "Expected a valid plan for approach: 99999"
+          },
+          "acquisition": {
+            "utc": "2026-12-10T00:14:05.091163+00:00",
+            "sim_ns": 8253000000,
+            "event": "acquired",
+            "stamp_ns": 8200000000,
+            "point": [
+              0.7258019451160154,
+              -0.2341040298429679,
+              0.31
+            ],
+            "yaw": 2.3750601272401517,
+            "destination": [
+              0.52,
+              -0.31
+            ]
+          },
+          "exit": 1,
+          "last_event": {
+            "utc": "2026-12-10T00:14:06.307682+00:00",
+            "sim_ns": 9445000000,
+            "event": "FAIL",
+            "reason": "Expected a valid plan for approach: 99999",
+            "holding": false
+          },
+          "last_observed_block_center_m": [
+            0.723682281655582,
+            -0.23384860522097498,
+            0.3099994331291802
+          ],
+          "last_observed_block_up_z": 1.0000000000000002
+        },
+        "33": {
+          "raw_directory": "logs/pick-place-kkTvIZ",
+          "verdict": {
+            "status": "PASS",
+            "lift_m": 0.08980532744602682,
+            "relative_drift_m": 2.5382228618310882e-05,
+            "relative_rotation_rad": 0.0035120757192571898,
+            "initial": [
+              0.7192582105784218,
+              -0.2102271852431672,
+              0.3099994331291802
+            ],
+            "final": [
+              0.5213922414235971,
+              -0.30892885735808,
+              0.31599996592089374
+            ],
+            "retreat_m": 0.0885879880854047,
+            "elapsed_sim_s": 59.277,
+            "stability_s": 1.12,
+            "samples": 1324
+          },
+          "acquisition": {
+            "utc": "2026-12-10T00:10:38.031048+00:00",
+            "sim_ns": 18052000000,
+            "event": "acquired",
+            "stamp_ns": 18000000000,
+            "point": [
+              0.7214405483474323,
+              -0.21122389312351506,
+              0.31
+            ],
+            "yaw": 0.8243395668779576,
+            "destination": [
+              0.52,
+              -0.31
+            ]
+          },
+          "exit": 0,
+          "grasp_through_settled_place_max_relative_drift_m": 2.5382228618310882e-05,
+          "grasp": {
+            "utc": "2026-12-10T00:11:23.463318+00:00",
+            "sim_ns": 60146000000,
+            "event": "grasp",
+            "mode": "contact",
+            "contact_stamp_ns": 60145000000,
+            "pad_contact_age_s": {
+              "left_pad": 0.00016699699995115225,
+              "right_pad": 0.0001676760000464128
+            },
+            "command": 0.004,
+            "measured": [
+              0.011814341320632244,
+              0.004124035670721018
+            ],
+            "opening": 0.03193837699135326,
+            "stamp_ns": 60144000000
+          },
+          "release": {
+            "utc": "2026-12-10T00:11:40.646906+00:00",
+            "sim_ns": 74317000000,
+            "event": "release",
+            "command": 0.024,
+            "measured": [
+              0.023978827111155857,
+              0.02397808481307861
+            ],
+            "opening": 0.06395691192423447,
+            "stamp_ns": 74316000000
+          },
+          "checked_segments": [
+            {
+              "label": "approach",
+              "point": [
+                0.47,
+                -0.32,
+                0.56
+              ],
+              "yaw": 0.8243395668779576,
+              "checks": 753,
+              "sim_ns": 25426000000
+            },
+            {
+              "label": "pregrasp",
+              "point": [
+                0.7214405483474323,
+                -0.21122389312351506,
+                0.4
+              ],
+              "yaw": 0.8243395668779576,
+              "checks": 90,
+              "sim_ns": 51979000000
+            },
+            {
+              "label": "descend",
+              "point": [
+                0.7214405483474323,
+                -0.21122389312351506,
+                0.31
+              ],
+              "yaw": 0.8243395668779576,
+              "checks": 77,
+              "sim_ns": 56121000000
+            },
+            {
+              "label": "lift",
+              "point": [
+                0.7214405483474323,
+                -0.21122389312351506,
+                0.4
+              ],
+              "yaw": 0.8243395668779576,
+              "checks": 77,
+              "sim_ns": 61065000000
+            },
+            {
+              "label": "carry",
+              "point": [
+                0.52,
+                -0.31,
+                0.40700000000000003
+              ],
+              "yaw": 0.8243395668779576,
+              "checks": 135,
+              "sim_ns": 65287000000
+            },
+            {
+              "label": "place",
+              "point": [
+                0.52,
+                -0.31,
+                0.317
+              ],
+              "yaw": 0.8243395668779576,
+              "checks": 59,
+              "sim_ns": 70928000000
+            },
+            {
+              "label": "retreat",
+              "point": [
+                0.52,
+                -0.31,
+                0.40700000000000003
+              ],
+              "yaw": 0.8243395668779576,
+              "checks": 57,
+              "sim_ns": 75010000000
+            }
+          ],
+          "final_projected_corners_xy_m": [
+            [
+              0.510710670127045,
+              -0.3440130925341647
+            ],
+            [
+              0.5107106674484928,
+              -0.34401310530725493
+            ],
+            [
+              0.4872311207585682,
+              -0.3222711799813751
+            ],
+            [
+              0.4872311180800161,
+              -0.32227119275446536
+            ],
+            [
+              0.5555533647671781,
+              -0.29558652196169466
+            ],
+            [
+              0.5555533620886259,
+              -0.2955865347347849
+            ],
+            [
+              0.5320738153987014,
+              -0.2738446094089051
+            ],
+            [
+              0.5320738127201492,
+              -0.27384462218199535
+            ]
+          ],
+          "minimum_post_retreat_wall_margin_m": 0.023844609408905093
+        }
+      },
+      "jaw_check": {
+        "status": "PASS",
+        "samples": [
+          {
+            "command": 0.024,
+            "measured": [
+              0.024000000000195764,
+              0.023999999999804237
+            ],
+            "opening": 0.064,
+            "stamp_ns": 8081000000
+          },
+          {
+            "command": 0.007,
+            "measured": [
+              0.007064715122196682,
+              0.007064715121804309
+            ],
+            "opening": 0.03012943024400099,
+            "stamp_ns": 9114000000
+          },
+          {
+            "command": 0.024,
+            "measured": [
+              0.02386272892225588,
+              0.023862728921861823
+            ],
+            "opening": 0.0637254578441177,
+            "stamp_ns": 10136000000
+          }
+        ],
+        "flange_to_tcp_m": 0.11600000000000002
+      },
+      "plan_only_survey": [
+        {
+          "label": "near_corner_pregrasp",
+          "tcp_m": [
+            0.705,
+            -0.19,
+            0.4
+          ],
+          "yaw_deg": 50,
+          "accepted": true,
+          "checked_states": 776
+        },
+        {
+          "label": "near_corner_pregrasp",
+          "tcp_m": [
+            0.705,
+            -0.19,
+            0.4
+          ],
+          "yaw_deg": 230,
+          "accepted": false,
+          "reason": "Expected a valid plan for near_corner_pregrasp: 99999"
+        },
+        {
+          "label": "far_corner_pregrasp",
+          "tcp_m": [
+            0.73,
+            -0.245,
+            0.4
+          ],
+          "yaw_deg": 135,
+          "accepted": true,
+          "checked_states": 476
+        },
+        {
+          "label": "far_corner_pregrasp",
+          "tcp_m": [
+            0.73,
+            -0.245,
+            0.4
+          ],
+          "yaw_deg": 315,
+          "accepted": true,
+          "checked_states": 854
+        },
+        {
+          "label": "pickup_height",
+          "tcp_m": [
+            0.7175,
+            -0.2175,
+            0.31
+          ],
+          "yaw_deg": 50,
+          "accepted": true,
+          "checked_states": 570
+        },
+        {
+          "label": "pickup_height",
+          "tcp_m": [
+            0.7175,
+            -0.2175,
+            0.31
+          ],
+          "yaw_deg": 230,
+          "accepted": true,
+          "checked_states": 1469
+        },
+        {
+          "label": "tray_clearance",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.407
+          ],
+          "yaw_deg": 50,
+          "accepted": false,
+          "reason": "Expected a valid plan for tray_clearance: 99999"
+        },
+        {
+          "label": "tray_clearance",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.407
+          ],
+          "yaw_deg": 230,
+          "accepted": true,
+          "checked_states": 509
+        },
+        {
+          "label": "tray_release",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.317
+          ],
+          "yaw_deg": 50,
+          "accepted": true,
+          "checked_states": 705
+        },
+        {
+          "label": "tray_release",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.317
+          ],
+          "yaw_deg": 230,
+          "accepted": false,
+          "reason": "Expected a valid plan for tray_release: 99999"
+        },
+        {
+          "label": "camera_outer_corner",
+          "tcp_m": [
+            1.05,
+            -0.45,
+            0.4
+          ],
+          "yaw_deg": 50,
+          "accepted": false,
+          "reason": "No collision-free IK for [1.05, -0.45, 0.4]: -31"
+        },
+        {
+          "label": "camera_outer_corner",
+          "tcp_m": [
+            1.05,
+            -0.45,
+            0.4
+          ],
+          "yaw_deg": 230,
+          "accepted": false,
+          "reason": "No collision-free IK for [1.05, -0.45, 0.4]: -31"
+        }
+      ],
+      "negative_controls": {
+        "empty": {
+          "exit": 1,
+          "reason": "No stable fresh unique camera target",
+          "execution_requests": 0
+        },
+        "blocked": {
+          "exit": 1,
+          "reason": "No collision-free IK for [3.0, 0.0, 1.0]: -31",
+          "execution_requests": 0
+        }
+      },
+      "pytest": "108 passed, 3 warnings",
+      "gui_seed26": {
+        "raw_directory": "logs/pick-place-aScoay",
+        "verdict": {
+          "status": "FAIL",
+          "reason": "Payload retention failed: lift=0.08381814338922922, drift=0.0072236178688473455, rotation=0.3615855426582921"
+        },
+        "acquisition": {
+          "utc": "2026-12-10T00:17:58.722048+00:00",
+          "sim_ns": 11649000000,
+          "event": "acquired",
+          "stamp_ns": 11600000000,
+          "point": [
+            0.7258019451160154,
+            -0.2341040298429679,
+            0.31
+          ],
+          "yaw": 2.3750601272401517,
+          "destination": [
+            0.52,
+            -0.31
+          ]
+        },
+        "exit": 1,
+        "grasp_through_settled_place_max_relative_drift_m": 0.0072236178688473455,
+        "last_event": {
+          "utc": "2026-12-10T00:19:21.108643+00:00",
+          "sim_ns": 68791000000,
+          "event": "cycle_complete"
+        },
+        "last_observed_block_center_m": [
+          0.5123487200357361,
+          -0.30596177670970404,
+          0.31599997764857446
+        ],
+        "last_observed_block_up_z": 0.9999999999999734
+      },
+      "gui_seed25_dec11": {
+        "raw_directory": "logs/pick-place-zIa5K2",
+        "verdict": {
+          "status": "PASS",
+          "lift_m": 0.09101869922621897,
+          "relative_drift_m": 2.9965988039489365e-05,
+          "relative_rotation_rad": 0.006177274963809277,
+          "initial": [
+            0.7144240575597596,
+            -0.19402663207505236,
+            0.3099994331291802
+          ],
+          "final": [
+            0.5177145877584194,
+            -0.309598480552018,
+            0.31599997623241805
+          ],
+          "retreat_m": 0.09041279474661583,
+          "elapsed_sim_s": 54.833000000000006,
+          "stability_s": 1.024,
+          "samples": 1361
+        },
+        "acquisition": {
+          "utc": "2026-12-11T14:23:34.518346+00:00",
+          "sim_ns": 14654000000,
+          "event": "acquired",
+          "stamp_ns": 14600000000,
+          "point": [
+            0.7167936164970541,
+            -0.1951796838876741,
+            0.31
+          ],
+          "yaw": 0.8930881370473238,
+          "destination": [
+            0.52,
+            -0.31
+          ]
+        },
+        "exit": 0,
+        "grasp_through_settled_place_max_relative_drift_m": 2.9965988039489365e-05,
+        "grasp": {
+          "utc": "2026-12-11T14:24:36.928015+00:00",
+          "sim_ns": 52243000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 52243000000,
+          "pad_contact_age_s": {
+            "left_pad": 0.00010786900000425703,
+            "right_pad": 0.00010861000001227694
+          },
+          "command": 0.004,
+          "measured": [
+            0.008463846933303218,
+            0.007458027002316214
+          ],
+          "opening": 0.03192187393561943,
+          "stamp_ns": 52239000000
+        },
+        "release": {
+          "utc": "2026-12-11T14:25:02.411513+00:00",
+          "sim_ns": 66324000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.02388340135452335,
+            0.023911446102710565
+          ],
+          "opening": 0.06379484745723392,
+          "stamp_ns": 66320000000
+        },
+        "checked_segments": [
+          {
+            "label": "approach",
+            "point": [
+              0.47,
+              -0.32,
+              0.56
+            ],
+            "yaw": 0.8930881370473238,
+            "checks": 599,
+            "sim_ns": 22350000000
+          },
+          {
+            "label": "pregrasp",
+            "point": [
+              0.7167936164970541,
+              -0.1951796838876741,
+              0.4
+            ],
+            "yaw": 0.8930881370473238,
+            "checks": 89,
+            "sim_ns": 43705000000
+          },
+          {
+            "label": "descend",
+            "point": [
+              0.7167936164970541,
+              -0.1951796838876741,
+              0.31
+            ],
+            "yaw": 0.8930881370473238,
+            "checks": 74,
+            "sim_ns": 48268000000
+          },
+          {
+            "label": "lift",
+            "point": [
+              0.7167936164970541,
+              -0.1951796838876741,
+              0.4
+            ],
+            "yaw": 0.8930881370473238,
+            "checks": 74,
+            "sim_ns": 53391000000
+          },
+          {
+            "label": "carry",
+            "point": [
+              0.52,
+              -0.31,
+              0.40700000000000003
+            ],
+            "yaw": 0.8930881370473238,
+            "checks": 125,
+            "sim_ns": 57460000000
+          },
+          {
+            "label": "place",
+            "point": [
+              0.52,
+              -0.31,
+              0.317
+            ],
+            "yaw": 0.8930881370473238,
+            "checks": 59,
+            "sim_ns": 62978000000
+          },
+          {
+            "label": "retreat",
+            "point": [
+              0.52,
+              -0.31,
+              0.40700000000000003
+            ],
+            "yaw": 0.8930881370473238,
+            "checks": 57,
+            "sim_ns": 67173000000
+          }
+        ],
+        "final_projected_corners_xy_m": [
+          [
+            0.5094285563189247,
+            -0.3453244023612485
+          ],
+          [
+            0.5094285538074691,
+            -0.34532440720519214
+          ],
+          [
+            0.48453329442435455,
+            -0.32521903155639237
+          ],
+          [
+            0.48453329191289896,
+            -0.325219036400336
+          ],
+          [
+            0.5508958836039398,
+            -0.2939779247037
+          ],
+          [
+            0.5508958810924842,
+            -0.2939779295476436
+          ],
+          [
+            0.5260006217093697,
+            -0.27387255389884385
+          ],
+          [
+            0.5260006191979141,
+            -0.2738725587427875
+          ]
+        ],
+        "minimum_post_retreat_wall_margin_m": 0.02387255389884385
+      }
+    }
   }
 }
