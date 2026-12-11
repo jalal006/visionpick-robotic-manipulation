@@ -1,10 +1,14 @@
 # VisionPick project status
 
+## December 11 · Milestone 5 published
+
+GitHub main includes the tested implementation `28862f0` and the verification record `a75c00b`. The next planned milestone is multi-object sorting and expanded failure handling. [Milestone 5 verification](MILESTONE_05_VERIFICATION.md)
+
 ## December 10–11 · Milestone 5 local recheck
 
 On local implementation `28862f0de8a091ba7ae2ac1372091090ab1a9f84`, a fresh observed cycle passed for each of seeds 25, 26 and 33. Minimum measured carry lift ranged from 89.32 to 90.16 mm. Larger pads and a bounded wait for fresh bilateral contact were introduced after two earlier seed 33 failures. One revised seed 26 approach was rejected for fixture collision before execution. A separate seed 26 GUI cycle exceeded the observer’s 12° rotational-slip limit. These runs remain in the verification record.
 
-The server-only owner command is `bash scripts/run_pick_place.sh` after a fresh manipulation launch reaches `SCENE_READY`. Both negative controls issued zero arm execution requests. All 108 pytest cases and fresh M1–M4 baselines passed. The baseline suite ran before the manipulation-only pad revision. Planning survey `d36c454` and the revised-tool survey both rejected the camera outer corner for lack of collision-free IK. GitHub main was `e5f8c8235e8e675ae7c28c18171bb3a3390cbbaf`. Personal testing and explicit publication approval are the next checkpoint. [Commands and measured outcomes](MILESTONE_05_VERIFICATION.md#december-1011-revised-gripper)
+The server-only owner command is `bash scripts/run_pick_place.sh` after a fresh manipulation launch reaches `SCENE_READY`. Both negative controls issued zero arm execution requests. All 108 pytest cases and fresh M1–M4 baselines passed. The baseline suite ran before the manipulation-only pad revision. Planning survey `d36c454` and the revised-tool survey both rejected the camera outer corner for lack of collision-free IK. GitHub main was `e5f8c8235e8e675ae7c28c18171bb3a3390cbbaf`. Publication was pending at the time of this recheck. [Commands and measured outcomes](MILESTONE_05_VERIFICATION.md#december-1011-revised-gripper)
 
 ## December 5–6 · Milestone 5 local verification
 
@@ -12,7 +16,7 @@ Local branch `milestone-5`, tested implementation `2a59914e4ca4f5f53b3d1e055e4ce
 
 Run `python3 -m pytest -q`, then use a fresh manipulation launch and `bash scripts/run_pick_place.sh` for each seed. All 108 pytest cases passed in Ubuntu 24.04 with three protobuf deprecation warnings. Fresh M4 localization scored all 60 observations over five seeds. The largest XY and yaw errors were 2.855 mm and 0.083°. Five rendered landmarks had a maximum residual of 0.895 px. Camera seeds 7, 11 and 19 passed, with identical raw PNG hashes on the two fresh seed 7 launches. The first clipped launch timed out during scene setup. A fresh launch passed. The valid empty and clipped scenes passed, and both absent-stream verifiers timed out as expected. A fresh camera-disabled workcell passed fixture rejection and measured safe A, safe B and home. The original M1 launch passed the interface audit and direct, MoveIt and return-home motions.
 
-Fresh bilateral contact can fail even with plausible jaw aperture. The client stops before lift in that case. In a controller-only seed 26 run, fresh bilateral evidence was unavailable after lift. The client stopped before carry and held the jaws closed. A separate seed 25 cycle ran to completion with the evaluator absent. The verification report retains failed and interrupted attempts. Owner testing and explicit approval are pending before publication. Multi-object sorting and expanded failure handling belong to Milestone 6. [Commands, limits, outcomes and demo](MILESTONE_05_VERIFICATION.md)
+Fresh bilateral contact can fail even with plausible jaw aperture. The client stops before lift in that case. In a controller-only seed 26 run, fresh bilateral evidence was unavailable after lift. The client stopped before carry and held the jaws closed. A separate seed 25 cycle ran to completion with the evaluator absent. The verification report retains failed and interrupted attempts. Publication was pending at this checkpoint. Multi-object sorting and expanded failure handling belong to Milestone 6. [Commands, limits, outcomes and demo](MILESTONE_05_VERIFICATION.md)
 
 ## November 28 · Milestone 4 published
 

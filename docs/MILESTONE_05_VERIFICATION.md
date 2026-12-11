@@ -13,7 +13,7 @@ source scripts/common.sh
 git branch --show-current
 ```
 
-The local milestone branch is `milestone-5`. Start **tab 1** with the following command. Change `gui:=false` to `gui:=true` for Gazebo and RViz.
+The published milestone is on `main`. Start **tab 1** with the following command. Change `gui:=false` to `gui:=true` for Gazebo and RViz.
 
 ```bash
 bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true seed:=25
@@ -151,4 +151,4 @@ A fresh WSLg GUI run on seed 25 passed on December 11. The observer measured 91.
 - [x] Live empty scene and bounded injected unreachable goal with zero arm execution requests.
 - [x] M1–M4 and Python regressions, WSLg GUI demonstration and server-only trials.
 - [x] Reviewed README, architecture, status, roadmap, dependencies, gripper research, source layout, all earlier milestone reports, AGENTS.md and existing skills against the local implementation.
-- [ ] Owner personal test and authorization to publish.
+- [x] Owner authorized publication to GitHub on December 11.
