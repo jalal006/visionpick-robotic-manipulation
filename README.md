@@ -2,6 +2,8 @@
 
 VisionPick uses a rendered Gazebo camera to locate colored blocks on a simulated UR5e worktable. OpenCV detects each block in the image, and ROS 2 TF2 converts its center and long-axis orientation into the robot base frame at image acquisition time. In the localization-only launch the arm stays parked. The optional manipulation launch uses a camera observation to pick up one dynamic red block and place it in a fixed tray.
 
+**Local seed 26 follow-up.** Six fresh observed placements passed on the revised pads, three per GUI setting. One additional launch timed out before scene readiness. [Follow-up results and replay](docs/MILESTONE_05_VERIFICATION.md#december-13--seed-26-repeatability)
+
 **Milestone 5 results.** An independent Gazebo observer verified a contact grasp, lift, carry and stable tray placement on seeds 25, 26 and 33. Minimum measured lift during carry ranged from 89.32 to 90.16 mm across the passing server-only runs. The report includes rejected plans and a GUI trial that exceeded the payload rotation limit. [Milestone 5 verification](docs/MILESTONE_05_VERIFICATION.md)
 
 **Milestone 4 results.** Five seeded scenes produced all 15 expected blocks in four frames each (60 observations). The largest XY error was 2.86 mm and the largest yaw error was 0.084° modulo 180°. Five rendered calibration landmarks agreed with their projected locations to within 0.90 pixels. [Per-frame measurements](docs/evidence/milestone04-results.json)

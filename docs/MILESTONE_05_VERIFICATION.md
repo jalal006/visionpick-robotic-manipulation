@@ -13,7 +13,7 @@ source scripts/common.sh
 git branch --show-current
 ```
 
-The published milestone is on `main`. Start **tab 1** with the following command. Change `gui:=false` to `gui:=true` for Gazebo and RViz.
+The published milestone is on `main`. For the December 13 follow-up use the local `m5-seed26` branch. Start **tab 1** with the following command. Change `gui:=false` to `gui:=true` for Gazebo and RViz.
 
 ```bash
 bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true seed:=25
@@ -89,7 +89,7 @@ ros2 action info /jaw_controller/follow_joint_trajectory
 timeout --signal=INT 4 ros2 run tf2_ros tf2_echo flange grasp_tcp
 ```
 
-Look for active arm and jaw controllers, both slide position commands claimed, one jaw action server and a transform translation of [0, 0, 0.116] m. The timeout deliberately stops the continuous TF display. The jaw check commands 24, 7 and 24 mm on each slide, giving nominal empty apertures of 64, 30 and 64 mm. During pickup the client commands 4 mm per slide and verifies a contact-limited aperture of 26–39 mm. The independent Gazebo observer starts first in the normal runner. To run the controller alone from a fresh non-empty scene, use `python3 scripts/pick_place.py --log "$(mktemp -d logs/solo-XXXXXX)/cycle.jsonl"`; expect `cycle_complete` and exit zero. The measured placement verdict requires the observed runner.
+Look for active arm and jaw controllers, both slide position commands claimed, one jaw action server and a transform translation of [0.116, 0, 0] m in flange coordinates. The timeout deliberately stops the continuous TF display. The jaw check commands 24, 7 and 24 mm on each slide, giving nominal empty apertures of 64, 30 and 64 mm. During pickup the client commands 4 mm per slide and verifies a contact-limited aperture of 26–39 mm. The independent Gazebo observer starts first in the normal runner. To run the controller alone from a fresh non-empty scene, use `python3 scripts/pick_place.py --log "$(mktemp -d logs/solo-XXXXXX)/cycle.jsonl"`; expect `cycle_complete` and exit zero. The measured placement verdict requires the observed runner.
 
 ## December 10 reachability and acceptance recheck
 
@@ -152,3 +152,45 @@ A fresh WSLg GUI run on seed 25 passed on December 11. The observer measured 91.
 - [x] M1–M4 and Python regressions, WSLg GUI demonstration and server-only trials.
 - [x] Reviewed README, architecture, status, roadmap, dependencies, gripper research, source layout, all earlier milestone reports, AGENTS.md and existing skills against the local implementation.
 - [x] Owner authorized publication to GitHub on December 11.
+
+
+## December 13 · Seed 26 repeatability
+
+Local implementation `9b30067c228817c2a96bea507e34e12ee2b2d560` on `m5-seed26` completed all eight observed cycles. Published main at verification was `b3b3125e24c1a05d27360e55ce90e7f7ee61f896`. Startup reliability remains open. The second server launch failed during scene setup with a ROS response timeout before SCENE_READY, with no cycle or pose samples. Server launch 4 supplied the third observation. The [attempt ledger](evidence/milestone05-seed26.json) includes the timeout, both development revisions, synthetic plan probes, negative controls and per-cycle raw directory names.
+
+### Diagnosis
+
+The historical approach failure and fresh GUI trial 2 acquired approximately (0.7258, −0.2341, 0.3100) m in base_link at yaw 2.375 rad. From the measured parked configuration near [0, −1.57, 0, −1.57, 0, 0], MoveIt rejected both historical staging candidates at (0.47, −0.32, 0.56) m with code 99999. The launch log showed pad/fixture intersection. In GUI trial 2 the first candidate failed. The equivalent 5.517 rad approach passed 531 sampled checks before execution. The approach now permits one more plan-only round after unsuccessful planning. The empty-scene reachability survey ran 12 synthetic candidates with zero execution requests.
+
+The historical GUI trial crossed 12° at 51.633 s simulated time, 0.612 s after lift request. The fresh server reproduction crossed at 61.058 s, 0.601 s after request. Maximum sampling gaps were 56 and 52 ms respectively. At crossing, the largest measured joint changes since descent were 0.044 and 0.042 rad. TCP height moved from about 310 to 400 mm. Both grasps reported about 32 mm aperture and bilateral contact within 2 ms of the grasp event. Fresh server jaw positions were nearly symmetric, while the passing GUI baseline had uneven travel. The GUI and jaw asymmetry alone do not account for slip.
+
+Relative rotation was predominantly around the closing axis. Adjacent collision halves still permitted 18.76° of slip. The final pads have two 8 mm wide contact surfaces centered 16 mm either side of the midpoint with a 4 mm recessed center. The original envelope, nominal box inertia, mass, friction, contact requirements and observer limits are retained. The change improves support against rotation in these sampled trials. All target selection still uses the rendered camera.
+
+### Observed trials
+
+Before runs use published main. Server1 and server2 use intermediate `ea75dc7`. Rails runs use the final revision. All rows use seed 26 except the two explicitly labeled comparison seeds. Drift and rotation are relative to the measured pads from grasp through carry. Margin is the closest projected corner to any inside wall after retreat. A positive margin alone does not establish a successful grasp.
+
+| Trial | Observer | Rotation ° | Drift mm | Min lift mm | Wall margin mm | Sim s |
+|---|---|---:|---:|---:|---:|---:|
+| before-server | FAIL | 24.318 | 8.663 | 83.721 | 22.676 | 63.591 |
+| before-gui | PASS | 0.198 | 0.529 | 89.763 | 24.831 | 81.644 |
+| server1 | FAIL | 18.762 | 3.022 | 88.390 | 20.534 | 62.278 |
+| server2 | PASS | 8.638 | 1.514 | 89.044 | 21.923 | 52.358 |
+| rails-server1 | PASS | 0.357 | 0.050 | 89.757 | 23.626 | 71.524 |
+| rails-server3 | PASS | 0.330 | 0.351 | 89.175 | 24.929 | 58.101 |
+| rails-gui1 | PASS | 0.334 | 0.480 | 88.411 | 23.675 | 56.073 |
+| rails-gui2 | PASS | 0.173 | 0.601 | 89.980 | 24.953 | 54.867 |
+| rails-gui3 | PASS | 0.006 | 0.023 | 89.324 | 23.664 | 54.568 |
+| rails-seed25 | PASS | 0.243 | 0.176 | 89.972 | 23.130 | 64.287 |
+| rails-seed33 | PASS | 0.379 | 0.240 | 90.135 | 23.560 | 46.467 |
+| rails-server4 | PASS | 0.027 | 0.086 | 89.569 | 23.782 | 51.990 |
+
+Both intermediate server cycles completed at the client. The first failed independently. Every final observed run reported `client_exit=0 observer_exit=0` and stable placement. These statuses are saved in `exit-status.txt` alongside the cycle log and observer samples. Both direct negative controls exited 1 with zero execution requests. The injected unreachable case used a synthetic [3, 0, 1] m target.
+
+### Replay
+
+Use the owner test above with seed 26 three times per GUI setting, then seeds 25 and 33 once each server-only. Shut down with Ctrl+C and wait for the launcher to exit after every trial. For the two negative controls use the documented direct client commands above with fresh seed 26 launches. The empty scene uses `empty:=true`. For the plan-only diagnostic use the same empty launch and run `python3 scripts/check_pick_reachability.py` instead of starting motion.
+
+Ubuntu 24.04.5, Python 3.12.3, Jazzy, Gazebo 8.15.0 and WSLg llvmpipe were used with four available CPUs and 15 GiB of RAM. Both jaw and scaled-arm trajectory actions had one server. Display-free EGL remains unverified. Local raw environment and command logs are under `logs/m5/r26/`.
+
+The follow-up passed 109 pytest tests, M1 GUI interface audit and smoke motions, M2 fixture rejection and measured A/B/home, M3 seed 7 and M4 seed 25. The consistency review covered README, architecture, status, roadmap, environment, gripper research, source layout, all prior reports, AGENTS.md and five existing skills. Personal replay and publication approval remain pending.

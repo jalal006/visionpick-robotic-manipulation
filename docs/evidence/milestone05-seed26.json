@@ -1,0 +1,1129 @@
+{
+  "tested_sha": "9b30067c228817c2a96bea507e34e12ee2b2d560",
+  "baseline": "b3b3125e24c1a05d27360e55ce90e7f7ee61f896",
+  "pytest": 109,
+  "baseline_exit": {
+    "m4": 0,
+    "m2": 0,
+    "m3": 0,
+    "m1": 0
+  },
+  "attempts": [
+    {
+      "attempt": "before-server",
+      "gui": false,
+      "seed": 26,
+      "exit": 1,
+      "directory": "logs/pick-place-L7KW4y",
+      "verdict": {
+        "status": "FAIL",
+        "reason": "Payload retention failed: lift=0.08372126936962071, drift=0.008663345617862146, rotation=0.4244264998976246"
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 59563000000,
+        "contact_stamp_ns": 59562000000,
+        "pad_contact_age_s": {
+          "left_pad": 0.0012221960000005083,
+          "right_pad": 0.0012226730000008956
+        },
+        "command": 0.004,
+        "measured": [
+          0.008014173687025516,
+          0.007982679597472137
+        ],
+        "opening": 0.03199685328449765,
+        "stamp_ns": 59561000000
+      },
+      "release_m": 0.06341315162719952,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [],
+      "peak_deg": 24.317847157643556,
+      "max_gap_ms": 52.0,
+      "first_12deg_s": 61.05800000000001,
+      "timing_s": {
+        "approach": 49.593,
+        "pregrasp": 54.208000000000006,
+        "descend": 58.415000000000006,
+        "grasp": 59.563,
+        "lift": 63.611000000000004,
+        "carry": 70.235,
+        "place": 73.19200000000001,
+        "retreat": 77.039,
+        "cycle_complete": 77.039
+      },
+      "margin_mm": 22.675611193009093,
+      "cycle_sim_s": 63.591,
+      "min_lift_mm": 83.72126936962071,
+      "peak_drift_mm": 8.663345617862147,
+      "revision": "b3b3125",
+      "approach_plans": [
+        {
+          "code": 1,
+          "points": 294
+        }
+      ],
+      "lift_request_ns": 60457000000,
+      "acquisition_ns": 13400000000,
+      "approach_yaw_rad": 2.3750601272401517
+    },
+    {
+      "attempt": "before-gui",
+      "gui": true,
+      "seed": 26,
+      "exit": 0,
+      "directory": "logs/pick-place-bgGod1",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.0897630894163029,
+        "relative_drift_m": 0.0005287027477364474,
+        "relative_rotation_rad": 0.003451779021656997,
+        "retreat_m": 0.08912367045189969,
+        "elapsed_sim_s": 81.644,
+        "stability_s": 1.0110000000000001,
+        "samples": 1929
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 80411000000,
+        "contact_stamp_ns": 80411000000,
+        "pad_contact_age_s": {
+          "left_pad": 0.00014476499998750114,
+          "right_pad": 0.00014691699999502816
+        },
+        "command": 0.004,
+        "measured": [
+          0.004279432872741715,
+          0.011676348689156714
+        ],
+        "opening": 0.03195578156189843,
+        "stamp_ns": 80410000000
+      },
+      "release_m": 0.06389645829507026,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [],
+      "peak_deg": 0.1977723697527423,
+      "max_gap_ms": 54.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 69.921,
+        "pregrasp": 75.062,
+        "descend": 79.379,
+        "grasp": 80.411,
+        "lift": 84.80900000000001,
+        "carry": 91.754,
+        "place": 95.07600000000001,
+        "retreat": 99.27600000000001,
+        "cycle_complete": 99.27600000000001
+      },
+      "margin_mm": 24.830754622125863,
+      "cycle_sim_s": 81.644,
+      "min_lift_mm": 89.7630894163029,
+      "peak_drift_mm": 0.5287027477364474,
+      "revision": "b3b3125",
+      "approach_plans": [
+        {
+          "code": 1,
+          "points": 392
+        }
+      ],
+      "lift_request_ns": 81669000000,
+      "acquisition_ns": 17600000000,
+      "approach_yaw_rad": 2.3750601272401517
+    },
+    {
+      "attempt": "probe",
+      "gui": false,
+      "seed": 26,
+      "exit": 0,
+      "planned": [
+        {
+          "label": "near_corner_pregrasp",
+          "tcp_m": [
+            0.705,
+            -0.19,
+            0.4
+          ],
+          "yaw_deg": 50,
+          "accepted": true,
+          "checked_states": 767
+        },
+        {
+          "label": "near_corner_pregrasp",
+          "tcp_m": [
+            0.705,
+            -0.19,
+            0.4
+          ],
+          "yaw_deg": 230,
+          "accepted": true,
+          "checked_states": 522
+        },
+        {
+          "label": "far_corner_pregrasp",
+          "tcp_m": [
+            0.73,
+            -0.245,
+            0.4
+          ],
+          "yaw_deg": 135,
+          "accepted": false,
+          "reason": "Expected a valid plan for far_corner_pregrasp: 99999"
+        },
+        {
+          "label": "far_corner_pregrasp",
+          "tcp_m": [
+            0.73,
+            -0.245,
+            0.4
+          ],
+          "yaw_deg": 315,
+          "accepted": false,
+          "reason": "Expected a valid plan for far_corner_pregrasp: 99999"
+        },
+        {
+          "label": "pickup_height",
+          "tcp_m": [
+            0.7175,
+            -0.2175,
+            0.31
+          ],
+          "yaw_deg": 50,
+          "accepted": true,
+          "checked_states": 788
+        },
+        {
+          "label": "pickup_height",
+          "tcp_m": [
+            0.7175,
+            -0.2175,
+            0.31
+          ],
+          "yaw_deg": 230,
+          "accepted": true,
+          "checked_states": 546
+        },
+        {
+          "label": "tray_clearance",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.407
+          ],
+          "yaw_deg": 50,
+          "accepted": true,
+          "checked_states": 710
+        },
+        {
+          "label": "tray_clearance",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.407
+          ],
+          "yaw_deg": 230,
+          "accepted": true,
+          "checked_states": 645
+        },
+        {
+          "label": "tray_release",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.317
+          ],
+          "yaw_deg": 50,
+          "accepted": true,
+          "checked_states": 1100
+        },
+        {
+          "label": "tray_release",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.317
+          ],
+          "yaw_deg": 230,
+          "accepted": true,
+          "checked_states": 829
+        },
+        {
+          "label": "camera_outer_corner",
+          "tcp_m": [
+            1.05,
+            -0.45,
+            0.4
+          ],
+          "yaw_deg": 50,
+          "accepted": false,
+          "reason": "No collision-free IK for [1.05, -0.45, 0.4]: -31"
+        },
+        {
+          "label": "camera_outer_corner",
+          "tcp_m": [
+            1.05,
+            -0.45,
+            0.4
+          ],
+          "yaw_deg": 230,
+          "accepted": false,
+          "reason": "No collision-free IK for [1.05, -0.45, 0.4]: -31"
+        }
+      ],
+      "execution_requests": 0,
+      "revision": "b3b3125"
+    },
+    {
+      "attempt": "server1",
+      "gui": false,
+      "seed": 26,
+      "exit": 1,
+      "directory": "logs/pick-place-AgbPE4",
+      "verdict": {
+        "status": "FAIL",
+        "reason": "Payload retention failed: lift=0.08839019696291672, drift=0.0030222198245544404, rotation=0.3274557684819888"
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 66149000000,
+        "contact_stamp_ns": 66149000000,
+        "pad_contact_age_s": {
+          "left_pad": 8.959799998820017e-05,
+          "right_pad": 9.02789999486231e-05
+        },
+        "command": 0.004,
+        "measured": [
+          0.0071820224369979115,
+          0.008707482799854876
+        ],
+        "opening": 0.031889505236852786,
+        "stamp_ns": 66148000000
+      },
+      "release_m": 0.06394822652006234,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [],
+      "peak_deg": 18.761833511230964,
+      "max_gap_ms": 54.0,
+      "first_12deg_s": 70.726,
+      "timing_s": {
+        "approach": 56.575,
+        "pregrasp": 61.054,
+        "descend": 65.093,
+        "grasp": 66.149,
+        "lift": 70.11,
+        "carry": 76.771,
+        "place": 79.762,
+        "retreat": 83.92,
+        "cycle_complete": 83.92
+      },
+      "margin_mm": 20.533870788065677,
+      "exits": "client_exit=0 observer_exit=1",
+      "cycle_sim_s": 62.278,
+      "min_lift_mm": 88.39019696291672,
+      "peak_drift_mm": 3.0222198245544405,
+      "revision": "ea75dc7",
+      "approach_plans": [
+        {
+          "code": 1,
+          "points": 281
+        }
+      ],
+      "lift_request_ns": 66963000000,
+      "acquisition_ns": 21600000000,
+      "approach_yaw_rad": 2.3750601272401517
+    },
+    {
+      "attempt": "server2",
+      "gui": false,
+      "seed": 26,
+      "exit": 0,
+      "directory": "logs/pick-place-gpK77J",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.0890440180689126,
+        "relative_drift_m": 0.0015142182372533393,
+        "relative_rotation_rad": 0.15076969920982064,
+        "retreat_m": 0.0906178455964729,
+        "elapsed_sim_s": 52.358000000000004,
+        "stability_s": 0.9680000000000001,
+        "samples": 1172
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 54080000000,
+        "contact_stamp_ns": 54080000000,
+        "pad_contact_age_s": {
+          "left_pad": 8.493299992551329e-05,
+          "right_pad": 8.572100000492355e-05
+        },
+        "command": 0.004,
+        "measured": [
+          0.007980029164357038,
+          0.008016850794396712
+        ],
+        "opening": 0.03199687995875375,
+        "stamp_ns": 54076000000
+      },
+      "release_m": 0.06392936427607206,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [
+        "Expected a valid plan for approach: 99999"
+      ],
+      "peak_deg": 8.638467443179625,
+      "max_gap_ms": 54.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 44.285000000000004,
+        "pregrasp": 48.798,
+        "descend": 53.011,
+        "grasp": 54.080000000000005,
+        "lift": 58.118,
+        "carry": 64.801,
+        "place": 67.866,
+        "retreat": 72.00200000000001,
+        "cycle_complete": 72.00200000000001
+      },
+      "margin_mm": 21.922704711835106,
+      "exits": "client_exit=0 observer_exit=0",
+      "cycle_sim_s": 52.358000000000004,
+      "min_lift_mm": 89.0440180689126,
+      "peak_drift_mm": 1.5142182372533393,
+      "revision": "ea75dc7",
+      "approach_plans": [
+        {
+          "code": 99999,
+          "points": 142
+        },
+        {
+          "code": 1,
+          "points": 194
+        }
+      ],
+      "lift_request_ns": 54967000000,
+      "acquisition_ns": 19600000000,
+      "approach_yaw_rad": 5.516652780829945
+    },
+    {
+      "attempt": "rails-server1",
+      "gui": false,
+      "seed": 26,
+      "exit": 0,
+      "directory": "logs/pick-place-T1UqDX",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.08975698956271727,
+        "relative_drift_m": 4.989928382128485e-05,
+        "relative_rotation_rad": 0.0062276205885103755,
+        "retreat_m": 0.08930050813138711,
+        "elapsed_sim_s": 71.524,
+        "stability_s": 1.022,
+        "samples": 1541
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 73854000000,
+        "contact_stamp_ns": 73854000000,
+        "pad_contact_age_s": {
+          "left_pad": 7.827000001725537e-05,
+          "right_pad": 7.896900001469476e-05
+        },
+        "command": 0.004,
+        "measured": [
+          0.007155016763618342,
+          0.008778503615453648
+        ],
+        "opening": 0.03193352037907199,
+        "stamp_ns": 73852000000
+      },
+      "release_m": 0.06395347801610263,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [],
+      "peak_deg": 0.35681637613042244,
+      "max_gap_ms": 54.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 64.058,
+        "pregrasp": 68.66600000000001,
+        "descend": 72.801,
+        "grasp": 73.854,
+        "lift": 77.81500000000001,
+        "carry": 84.46000000000001,
+        "place": 87.421,
+        "retreat": 91.352,
+        "cycle_complete": 91.352
+      },
+      "margin_mm": 23.625658003290752,
+      "exits": "client_exit=0 observer_exit=0",
+      "cycle_sim_s": 71.524,
+      "min_lift_mm": 89.75698956271727,
+      "peak_drift_mm": 0.049899283821284855,
+      "revision": "9b30067",
+      "approach_plans": [
+        {
+          "code": 1,
+          "points": 356
+        }
+      ],
+      "lift_request_ns": 74681000000,
+      "acquisition_ns": 19800000000,
+      "approach_yaw_rad": 2.3750601272401517
+    },
+    {
+      "attempt": "rails-server2",
+      "gui": false,
+      "seed": 26,
+      "exit": 1,
+      "failure": "ROS response timeout",
+      "revision": "9b30067"
+    },
+    {
+      "attempt": "rails-server3",
+      "gui": false,
+      "seed": 26,
+      "exit": 0,
+      "directory": "logs/pick-place-ZFHYrS",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.08917464298207828,
+        "relative_drift_m": 0.00035114029046458826,
+        "relative_rotation_rad": 0.005763015541637287,
+        "retreat_m": 0.09090226975400653,
+        "elapsed_sim_s": 58.101000000000006,
+        "stability_s": 1.0710000000000002,
+        "samples": 1278
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 58851000000,
+        "contact_stamp_ns": 58851000000,
+        "pad_contact_age_s": {
+          "left_pad": 5.8782000223800424e-05,
+          "right_pad": 5.92400001551141e-05
+        },
+        "command": 0.004,
+        "measured": [
+          0.006882609109915585,
+          0.009060341643475568
+        ],
+        "opening": 0.03194295075339115,
+        "stamp_ns": 58850000000
+      },
+      "release_m": 0.0633450193397679,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [],
+      "peak_deg": 0.3301964678041167,
+      "max_gap_ms": 53.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 48.676,
+        "pregrasp": 53.533,
+        "descend": 57.793000000000006,
+        "grasp": 58.851000000000006,
+        "lift": 62.842000000000006,
+        "carry": 69.411,
+        "place": 72.384,
+        "retreat": 76.549,
+        "cycle_complete": 76.549
+      },
+      "margin_mm": 24.928583890738654,
+      "exits": "client_exit=0 observer_exit=0",
+      "cycle_sim_s": 58.101000000000006,
+      "min_lift_mm": 89.17464298207828,
+      "peak_drift_mm": 0.3511402904645883,
+      "revision": "9b30067",
+      "approach_plans": [
+        {
+          "code": 1,
+          "points": 234
+        }
+      ],
+      "lift_request_ns": 59714000000,
+      "acquisition_ns": 18400000000,
+      "approach_yaw_rad": 2.3750601272401517
+    },
+    {
+      "attempt": "rails-gui1",
+      "gui": true,
+      "seed": 26,
+      "exit": 0,
+      "directory": "logs/pick-place-XDEese",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.08841065146450611,
+        "relative_drift_m": 0.00047973241838036396,
+        "relative_rotation_rad": 0.005822216665200017,
+        "retreat_m": 0.09019468560778517,
+        "elapsed_sim_s": 56.073,
+        "stability_s": 1.0390000000000001,
+        "samples": 1392
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 59791000000,
+        "contact_stamp_ns": 59791000000,
+        "pad_contact_age_s": {
+          "left_pad": 0.0003484890000891028,
+          "right_pad": 0.00034922500003631285
+        },
+        "command": 0.004,
+        "measured": [
+          0.006636299182090104,
+          0.009278189696881885
+        ],
+        "opening": 0.03191448887897199,
+        "stamp_ns": 59788000000
+      },
+      "release_m": 0.06346846307270024,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [],
+      "peak_deg": 0.33358844232669366,
+      "max_gap_ms": 49.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 49.312000000000005,
+        "pregrasp": 54.149,
+        "descend": 58.74,
+        "grasp": 59.791000000000004,
+        "lift": 63.956,
+        "carry": 70.83500000000001,
+        "place": 74.20700000000001,
+        "retreat": 78.506,
+        "cycle_complete": 78.506
+      },
+      "margin_mm": 23.67507844552852,
+      "exits": "client_exit=0 observer_exit=0",
+      "cycle_sim_s": 56.073,
+      "min_lift_mm": 88.4106514645061,
+      "peak_drift_mm": 0.47973241838036396,
+      "revision": "9b30067",
+      "approach_plans": [
+        {
+          "code": 1,
+          "points": 199
+        }
+      ],
+      "lift_request_ns": 60786000000,
+      "acquisition_ns": 22400000000,
+      "approach_yaw_rad": 2.3750601272401517
+    },
+    {
+      "attempt": "rails-gui2",
+      "gui": true,
+      "seed": 26,
+      "exit": 0,
+      "directory": "logs/pick-place-eCKCV4",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.08997955996894197,
+        "relative_drift_m": 0.0006012330688267252,
+        "relative_rotation_rad": 0.0030179934572018316,
+        "retreat_m": 0.08917119873885482,
+        "elapsed_sim_s": 54.867000000000004,
+        "stability_s": 1.0250000000000001,
+        "samples": 1335
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 52458000000,
+        "contact_stamp_ns": 52457000000,
+        "pad_contact_age_s": {
+          "left_pad": 0.004714693999858355,
+          "right_pad": 0.0047163419999378675
+        },
+        "command": 0.004,
+        "measured": [
+          0.010255762539042446,
+          0.005628772611733772
+        ],
+        "opening": 0.031884535150776216,
+        "stamp_ns": 52454000000
+      },
+      "release_m": 0.06382955607921025,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [
+        "Expected a valid plan for approach: 99999"
+      ],
+      "peak_deg": 0.1729182876957612,
+      "max_gap_ms": 54.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 41.937000000000005,
+        "pregrasp": 46.699000000000005,
+        "descend": 51.362,
+        "grasp": 52.458000000000006,
+        "lift": 56.721000000000004,
+        "carry": 63.85,
+        "place": 67.06,
+        "retreat": 71.555,
+        "cycle_complete": 71.555
+      },
+      "margin_mm": 24.953016826395057,
+      "exits": "client_exit=0 observer_exit=0",
+      "cycle_sim_s": 54.867000000000004,
+      "min_lift_mm": 89.97955996894197,
+      "peak_drift_mm": 0.6012330688267252,
+      "revision": "9b30067",
+      "approach_plans": [
+        {
+          "code": 99999,
+          "points": 260
+        },
+        {
+          "code": 1,
+          "points": 180
+        }
+      ],
+      "lift_request_ns": 53572000000,
+      "acquisition_ns": 16600000000,
+      "approach_yaw_rad": 5.516652780829945
+    },
+    {
+      "attempt": "rails-gui3",
+      "gui": true,
+      "seed": 26,
+      "exit": 0,
+      "directory": "logs/pick-place-Wf4rgw",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.08932415046249476,
+        "relative_drift_m": 2.3018695917460864e-05,
+        "relative_rotation_rad": 0.00010973374592413592,
+        "retreat_m": 0.09033363562104445,
+        "elapsed_sim_s": 54.568000000000005,
+        "stability_s": 0.9600000000000001,
+        "samples": 1300
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 51565000000,
+        "contact_stamp_ns": 51565000000,
+        "pad_contact_age_s": {
+          "left_pad": 0.00011743299978661526,
+          "right_pad": 0.00011813999981313827
+        },
+        "command": 0.004,
+        "measured": [
+          0.00798898205989048,
+          0.008007599352911192
+        ],
+        "opening": 0.03199658141280167,
+        "stamp_ns": 51562000000
+      },
+      "release_m": 0.06379260206299618,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [
+        "Expected a valid plan for approach: 99999"
+      ],
+      "peak_deg": 0.006287280511613888,
+      "max_gap_ms": 52.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 41.431000000000004,
+        "pregrasp": 46.150000000000006,
+        "descend": 50.534000000000006,
+        "grasp": 51.565000000000005,
+        "lift": 55.764,
+        "carry": 62.598000000000006,
+        "place": 66.05,
+        "retreat": 70.40700000000001,
+        "cycle_complete": 70.40700000000001
+      },
+      "margin_mm": 23.66446225265184,
+      "exits": "client_exit=0 observer_exit=0",
+      "cycle_sim_s": 54.56800000000001,
+      "min_lift_mm": 89.32415046249476,
+      "peak_drift_mm": 0.023018695917460863,
+      "revision": "9b30067",
+      "approach_plans": [
+        {
+          "code": 99999,
+          "points": 269
+        },
+        {
+          "code": 1,
+          "points": 184
+        }
+      ],
+      "lift_request_ns": 52631000000,
+      "acquisition_ns": 15800000000,
+      "approach_yaw_rad": 5.516652780829945
+    },
+    {
+      "attempt": "rails-seed25",
+      "gui": false,
+      "seed": 25,
+      "exit": 0,
+      "directory": "logs/pick-place-AqAdXS",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.0899719289811578,
+        "relative_drift_m": 0.00017572521471474636,
+        "relative_rotation_rad": 0.004249330556415311,
+        "retreat_m": 0.09037478819978567,
+        "elapsed_sim_s": 64.287,
+        "stability_s": 1.072,
+        "samples": 1429
+      },
+      "target": [
+        0.7167936164970541,
+        -0.1951796838876741,
+        0.31,
+        0.8930881370473238
+      ],
+      "grasp": {
+        "sim_ns": 64216000000,
+        "contact_stamp_ns": 64214000000,
+        "pad_contact_age_s": {
+          "left_pad": 0.0008588260000124137,
+          "right_pad": 0.000859424000054787
+        },
+        "command": 0.004,
+        "measured": [
+          0.011650790728733687,
+          0.004270182020291176
+        ],
+        "opening": 0.03192097274902486,
+        "stamp_ns": 64212000000
+      },
+      "release_m": 0.06394722403924531,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [],
+      "peak_deg": 0.24346870663857512,
+      "max_gap_ms": 55.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 55.484,
+        "pregrasp": 59.502,
+        "descend": 63.137,
+        "grasp": 64.21600000000001,
+        "lift": 67.962,
+        "carry": 73.63300000000001,
+        "place": 76.73400000000001,
+        "retreat": 80.933,
+        "cycle_complete": 80.933
+      },
+      "margin_mm": 23.129513841464387,
+      "exits": "client_exit=0 observer_exit=0",
+      "cycle_sim_s": 64.287,
+      "min_lift_mm": 89.9719289811578,
+      "peak_drift_mm": 0.17572521471474636,
+      "revision": "9b30067",
+      "approach_plans": [
+        {
+          "code": 1,
+          "points": 306
+        }
+      ],
+      "lift_request_ns": 65114000000,
+      "acquisition_ns": 16600000000,
+      "approach_yaw_rad": 0.8930881370473238
+    },
+    {
+      "attempt": "rails-seed33",
+      "gui": false,
+      "seed": 33,
+      "exit": 0,
+      "directory": "logs/pick-place-sECSuW",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.09013484828016444,
+        "relative_drift_m": 0.00024038637501633682,
+        "relative_rotation_rad": 0.006609813211409161,
+        "retreat_m": 0.09020525290118901,
+        "elapsed_sim_s": 46.467000000000006,
+        "stability_s": 1.1260000000000001,
+        "samples": 1095
+      },
+      "target": [
+        0.7214405483474323,
+        -0.21122389312351506,
+        0.31,
+        0.8243395668779576
+      ],
+      "grasp": {
+        "sim_ns": 48163000000,
+        "contact_stamp_ns": 48163000000,
+        "pad_contact_age_s": {
+          "left_pad": 5.751100002271414e-05,
+          "right_pad": 5.804900001749047e-05
+        },
+        "command": 0.004,
+        "measured": [
+          0.004081589010426397,
+          0.011876631549431896
+        ],
+        "opening": 0.031958220559858294,
+        "stamp_ns": 48160000000
+      },
+      "release_m": 0.06393612202330007,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [
+        "Expected a valid plan for approach: 99999"
+      ],
+      "peak_deg": 0.37871440038355786,
+      "max_gap_ms": 55.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 38.934000000000005,
+        "pregrasp": 43.164,
+        "descend": 47.094,
+        "grasp": 48.163000000000004,
+        "lift": 51.882000000000005,
+        "carry": 57.93600000000001,
+        "place": 60.975,
+        "retreat": 65.302,
+        "cycle_complete": 65.302
+      },
+      "margin_mm": 23.559977814694655,
+      "exits": "client_exit=0 observer_exit=0",
+      "cycle_sim_s": 46.467000000000006,
+      "min_lift_mm": 90.13484828016443,
+      "peak_drift_mm": 0.2403863750163368,
+      "revision": "9b30067",
+      "approach_plans": [
+        {
+          "code": 99999,
+          "points": 202
+        },
+        {
+          "code": 1,
+          "points": 155
+        }
+      ],
+      "lift_request_ns": 48918000000,
+      "acquisition_ns": 18800000000,
+      "approach_yaw_rad": 3.9659322204677507
+    },
+    {
+      "attempt": "empty-rails",
+      "gui": false,
+      "seed": 26,
+      "exit": 0,
+      "client_exit": 1,
+      "execution_requests": 0,
+      "reason": "No stable fresh unique camera target",
+      "revision": "9b30067"
+    },
+    {
+      "attempt": "blocked-rails",
+      "gui": false,
+      "seed": 26,
+      "exit": 0,
+      "client_exit": 1,
+      "execution_requests": 0,
+      "reason": "No collision-free IK for [3.0, 0.0, 1.0]: -31",
+      "revision": "9b30067"
+    },
+    {
+      "attempt": "rails-server4",
+      "gui": false,
+      "seed": 26,
+      "exit": 0,
+      "directory": "logs/pick-place-MCYBsT",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.08956919715182327,
+        "relative_drift_m": 8.616025225345883e-05,
+        "relative_rotation_rad": 0.0004741100075052416,
+        "retreat_m": 0.09074011960278264,
+        "elapsed_sim_s": 51.99,
+        "stability_s": 1.0710000000000002,
+        "samples": 1136
+      },
+      "target": [
+        0.7258019451160154,
+        -0.2341040298429679,
+        0.31,
+        2.3750601272401517
+      ],
+      "grasp": {
+        "sim_ns": 51448000000,
+        "contact_stamp_ns": 51447000000,
+        "pad_contact_age_s": {
+          "left_pad": 0.0006104799999775423,
+          "right_pad": 0.0006110060000992235
+        },
+        "command": 0.004,
+        "measured": [
+          0.008015819431256227,
+          0.007980891930925778
+        ],
+        "opening": 0.031996711362182004,
+        "stamp_ns": 51442000000
+      },
+      "release_m": 0.06372003934866012,
+      "requests": [
+        "approach",
+        "pregrasp",
+        "descend",
+        "lift",
+        "carry",
+        "place",
+        "retreat"
+      ],
+      "rejected": [],
+      "peak_deg": 0.02716450245496613,
+      "max_gap_ms": 55.0,
+      "first_12deg_s": null,
+      "timing_s": {
+        "approach": 41.631,
+        "pregrasp": 46.116,
+        "descend": 50.386,
+        "grasp": 51.448,
+        "lift": 55.662000000000006,
+        "carry": 62.277,
+        "place": 65.311,
+        "retreat": 69.43,
+        "cycle_complete": 69.43
+      },
+      "margin_mm": 23.782275433111955,
+      "exits": "client_exit=0 observer_exit=0",
+      "cycle_sim_s": 51.99000000000001,
+      "min_lift_mm": 89.56919715182326,
+      "peak_drift_mm": 0.08616025225345883,
+      "revision": "9b30067",
+      "approach_plans": [
+        {
+          "code": 1,
+          "points": 192
+        }
+      ],
+      "lift_request_ns": 52429000000,
+      "acquisition_ns": 17400000000,
+      "approach_yaw_rad": 2.3750601272401517
+    }
+  ]
+}
