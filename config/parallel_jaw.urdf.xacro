@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://wiki.ros.org/xacro" name="ur">
   <xacro:include filename="$(find ur_simulation_gz)/urdf/ur_gz.urdf.xacro"/>
-  <xacro:macro name="tool_box" params="name x y z mass">
+  <xacro:macro name="tool_box" params="name x y z mass split:=false">
     <link name="${name}">
       <inertial>
         <mass value="${mass}"/>
@@ -9,7 +9,20 @@
                  izz="${mass*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/>
       </inertial>
       <visual><geometry><box size="${x} ${y} ${z}"/></geometry></visual>
-      <collision><geometry><box size="${x} ${y} ${z}"/></geometry></collision>
+      <xacro:unless value="${split}">
+        <collision><geometry><box size="${x} ${y} ${z}"/></geometry></collision>
+      </xacro:unless>
+      <!-- Give the contact solver two longitudinal regions with the same outer envelope. -->
+      <xacro:if value="${split}">
+        <collision>
+          <origin xyz="${-x/4} 0 0"/>
+          <geometry><box size="${x/2} ${y} ${z}"/></geometry>
+        </collision>
+        <collision>
+          <origin xyz="${x/4} 0 0"/>
+          <geometry><box size="${x/2} ${y} ${z}"/></geometry>
+        </collision>
+      </xacro:if>
     </link>
   </xacro:macro>
   <xacro:tool_box name="jaw_palm" x="0.045" y="0.092" z="0.035" mass="0.18"/>
@@ -21,7 +34,7 @@
     <parent link="jaw_palm"/><child link="grasp_tcp"/><origin xyz="0 0 0.080"/>
   </joint>
   <xacro:macro name="finger" params="side sign">
-    <xacro:tool_box name="${side}_pad" x="0.040" y="0.008" z="0.065" mass="0.035"/>
+    <xacro:tool_box name="${side}_pad" x="0.040" y="0.008" z="0.065" mass="0.035" split="true"/>
     <joint name="${side}_slide" type="prismatic">
       <parent link="jaw_palm"/><child link="${side}_pad"/>
       <origin xyz="0 ${sign*0.012} 0.055"/><axis xyz="0 ${sign} 0"/>

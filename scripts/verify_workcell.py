@@ -18,6 +18,10 @@ from workcell_logic import ROOT, load_config, expected_boxes, validate_target, s
 from workcell_runtime import WorkcellClient, GazeboScene, collision_objects, xyz
 
 
+class PlanRejected(RuntimeError):
+    """MoveIt returned an unsuccessful planning result before execution."""
+
+
 class WorkcellVerifier(WorkcellClient):
     def __init__(self, config, log):
         self.records = []
@@ -60,7 +64,7 @@ class WorkcellVerifier(WorkcellClient):
                    planning_seconds=outcome.result.planning_time, wall_seconds=time.monotonic()-before)
         if expect_success:
             if outcome.status != 4 or code != 1 or not trajectory.joint_trajectory.points:
-                raise RuntimeError(f'Expected a valid plan for {label}: {code}')
+                raise PlanRejected(f'Expected a valid plan for {label}: {code}')
         elif outcome.status != 6 or code not in (-1, -12, 99999) or trajectory.joint_trajectory.points:
             raise RuntimeError(f'Unexpected blocked-plan result: status {outcome.status}, code {code}')
         if max(abs(a-b) for a,b in zip(start, self.fresh())) > .005:

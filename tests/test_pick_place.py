@@ -162,7 +162,25 @@ def test_bilateral_contact_requires_both_pad_pairs_in_one_payload_sample():
     for side in ('left', 'right'):
         pair = Contact()
         pair.collision1.name = 'block_red::body::block_collision'
-        pair.collision2.name = f'ur::{side}_pad::{side}_pad_collision'
+        pair.collision2.name = f'ur::{side}_pad::{side}_pad_collision_1'
         msg.contacts.append(pair)
         Cycle.on_contact(state, msg)
         assert state.bilateral_stamp == (0 if side == 'left' else 10**9)
+
+
+def test_approach_replanning_is_bounded_and_plan_only():
+    from types import SimpleNamespace
+    from pick_place import Cycle
+    from verify_workcell import PlanRejected
+
+    attempts = []
+
+    def reject(label, yaw):
+        attempts.append(yaw)
+        raise PlanRejected('invalid planning result')
+
+    node = SimpleNamespace(fresh=lambda: [0.] * 6, ik=lambda point, yaw: yaw,
+                           plan=reject, event=lambda *args, **kwargs: None)
+    with pytest.raises(PlanRejected):
+        Cycle.segment(node, 'approach', [.47, -.32, .56], .5, True)
+    assert attempts == [.5, .5 + math.pi] * 2

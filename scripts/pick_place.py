@@ -22,7 +22,7 @@ from ros_gz_interfaces.msg import Contacts
 
 from workcell_logic import ROOT
 from workcell_runtime import GazeboScene, xyz, quaternion
-from verify_workcell import WorkcellVerifier
+from verify_workcell import PlanRejected, WorkcellVerifier
 from verify_jaws import Jaws
 from manipulation_scene import TASK, workcell
 from pick_geometry import StableTarget, wrist_goal
@@ -65,7 +65,8 @@ class Cycle(WorkcellVerifier):
             names = (pair.collision1.name, pair.collision2.name)
             if block in names:
                 others.update(names)
-        if all(f'ur::{pad}::{pad}_collision' in others for pad in PADS):
+        # Gazebo numbers subsequent collision shapes on the same pad link.
+        if all(any(name.startswith(f'ur::{pad}::') for name in others) for pad in PADS):
             self.bilateral_stamp = stamp
             self.bilateral_received = time.monotonic()
 
@@ -174,7 +175,12 @@ class Cycle(WorkcellVerifier):
 
     def segment(self,label,point,yaw,alternate=False):
         start_q=self.fresh()
-        for candidate in ([yaw,yaw+math.pi] if alternate else [yaw]):
+        candidates = [yaw, yaw + math.pi] if alternate else [yaw]
+        # OMPL can return an invalid path for both wrist choices from parked.
+        # Allow one additional planning round only for an unsuccessful plan.
+        if label == 'approach' and alternate:
+            candidates *= 2
+        for index, candidate in enumerate(candidates):
             try:
                 target=self.ik(point,candidate)
                 traj=self.plan(label,target)
@@ -191,7 +197,10 @@ class Cycle(WorkcellVerifier):
                 break
             except (ValueError,RuntimeError) as exc:
                 self.event('candidate_rejected',label=label,yaw=candidate,reason=str(exc))
-                if not alternate or candidate!=yaw: raise
+                if index + 1 == len(candidates):
+                    raise
+                if index >= 1 and not isinstance(exc, PlanRejected):
+                    raise
         start=self.fresh()
         jt=traj.joint_trajectory
         first=jt.points[0].positions

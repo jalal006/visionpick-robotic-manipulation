@@ -15,5 +15,8 @@ done
 [[ -f "$dir/observer.ready" ]] || { echo "Observer did not receive Gazebo truth"; exit 1; }
 controller_status=0
 python3 scripts/pick_place.py --log "$dir/cycle.jsonl" || controller_status=$?
-wait "$observer" || exit 1
+observer_status=0
+wait "$observer" || observer_status=$?
+printf 'client_exit=%s observer_exit=%s\n' "$controller_status" "$observer_status" | tee "$dir/exit-status.txt"
+[[ "$observer_status" == 0 ]] || exit 1
 exit "$controller_status"
