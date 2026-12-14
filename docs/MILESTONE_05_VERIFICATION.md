@@ -193,4 +193,4 @@ Use the owner test above with seed 26 three times per GUI setting, then seeds 25
 
 Ubuntu 24.04.5, Python 3.12.3, Jazzy, Gazebo 8.15.0 and WSLg llvmpipe were used with four available CPUs and 15 GiB of RAM. Both jaw and scaled-arm trajectory actions had one server. Display-free EGL remains unverified. Local raw environment and command logs are under `logs/m5/r26/`.
 
-The follow-up passed 109 pytest tests, M1 GUI interface audit and smoke motions, M2 fixture rejection and measured A/B/home, M3 seed 7 and M4 seed 25. The consistency review covered README, architecture, status, roadmap, environment, gripper research, source layout, all prior reports, AGENTS.md and five existing skills. Personal replay and publication approval remain pending.
+The follow-up passed 109 pytest tests, M1 GUI interface audit and smoke motions, M2 fixture rejection and measured A/B/home, M3 seed 7 and M4 seed 25. The consistency review covered README, architecture, status, roadmap, environment, gripper research, source layout, all prior reports, AGENTS.md and five existing skills. The owner approved publication on December 14, 2026.

@@ -1,8 +1,8 @@
 # VisionPick project status
 
-## December 13 · Milestone 5 follow-up, local
+## December 14 · Milestone 5 follow-up published
 
-Revision `9b30067c228817c2a96bea507e34e12ee2b2d560` passed three observed seed 26 trials each with and without the GUI, server-only seeds 25 and 33, both negative controls, M1–M4 baselines and 109 pytest tests. One additional startup timed out before readiness. Startup reliability remains open. Replay with `bash scripts/run_pick_place.sh` after the jaw check in a fresh manipulation launch. Owner testing and push approval precede publication. [Commands and all attempts](MILESTONE_05_VERIFICATION.md#december-13--seed-26-repeatability)
+Revision `9b30067c228817c2a96bea507e34e12ee2b2d560` passed three observed seed 26 trials each with and without the GUI, server-only seeds 25 and 33, both negative controls, M1–M4 baselines and 109 pytest tests. One additional startup timed out before readiness. Startup reliability remains open. Replay with `bash scripts/run_pick_place.sh` after the jaw check in a fresh manipulation launch. The December 13 verification record is in `1d8031b`. [Commands and all attempts](MILESTONE_05_VERIFICATION.md#december-13--seed-26-repeatability)
 
 ## December 11 · Milestone 5 published
 

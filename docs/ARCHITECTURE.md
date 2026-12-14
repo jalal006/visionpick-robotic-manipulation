@@ -29,7 +29,7 @@ The manipulation launch extends the installed UR model with a palm, two prismati
 
 After lift settles, the arm holds position for up to two wall seconds while the client waits for a new bilateral contact sample. Both pad/block pairs must appear in one message with a fresh simulation timestamp. A timeout ends the trial with the held state recorded. The standalone `check_pick_reachability.py` survey sends plan-only requests from the parked configuration using synthetic TCP targets and the live tool model. The observed picking cycle uses the camera target.
 
-The local seed 26 follow-up models each pad as a backing with two separated contact surfaces. The contact subscriber identifies each pad by its scoped link name across its collision shapes. At the staging approach, unsuccessful MoveIt planning can trigger one additional round of equivalent yaw candidates, up to four planning attempts total. Each candidate passes the same checks before execution. The runner records both process exit codes in the trial directory.
+The seed 26 follow-up models each pad as a backing with two separated contact surfaces. The contact subscriber identifies each pad by its scoped link name across its collision shapes. At the staging approach, unsuccessful MoveIt planning can trigger one additional round of equivalent yaw candidates, up to four planning attempts total. Each candidate passes the same checks before execution. The runner records both process exit codes in the trial directory.
 
 ## Milestones 3 and 4 · From rendered pixels to a robot-base pose
 
