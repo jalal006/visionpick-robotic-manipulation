@@ -16,7 +16,6 @@ from gz.msgs10.contacts_pb2 import Contacts
 from gz.msgs10.clock_pb2 import Clock
 from gz.msgs10.sdf_generator_config_pb2 import SdfGeneratorConfig
 from gz.msgs10.stringmsg_pb2 import StringMsg
-from controller_manager_msgs.srv import ListControllers
 from geometry_msgs.msg import Pose
 from moveit_msgs.msg import CollisionObject, PlanningSceneComponents
 from moveit_msgs.srv import ApplyPlanningScene, GetPlanningScene, GetPositionFK, GetStateValidity
@@ -176,18 +175,6 @@ class WorkcellClient(Verifier):
         self.config = config
 
     def prepare(self):
-        # Services appear before controller activation during a fresh launch.
-        deadline = time.monotonic()+60
-        while True:
-            response = self.service(ListControllers, '/controller_manager/list_controllers', ListControllers.Request())
-            active = [c for c in response.controller if c.state == 'active']
-            if any('JointStateBroadcaster' in c.type for c in active) and any(
-                    'JointTrajectoryController' in c.type and
-                    (not self.args.controller or c.name == self.args.controller) for c in active):
-                break
-            if time.monotonic() >= deadline:
-                raise RuntimeError('Controllers did not activate')
-            time.sleep(.25)
         super().prepare()
         if set(self.joints) != set(self.config['joint_names']):
             raise RuntimeError('Configured and live joints differ')

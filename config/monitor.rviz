@@ -1,0 +1,45 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Enabled: true
+  Global Options:
+    Fixed Frame: world
+    Frame Rate: 30
+    Background Color: 42; 48; 57
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 22
+      Alpha: 0.35
+    - Class: moveit_rviz_plugin/PlanningScene
+      Name: VisionPick
+      Enabled: true
+      Planning Scene Topic: /monitored_planning_scene
+      Robot Description: robot_description
+      Scene Geometry:
+        Show Scene Geometry: true
+        Scene Alpha: 0.8
+      Scene Robot:
+        Robot Alpha: 1
+        Show Robot Visual: true
+        Show Robot Collision: false
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.45
+      Focal Point:
+        X: 0.4
+        Y: -0.15
+        Z: 0.45
+      Pitch: 0.53
+      Yaw: 5.2
+Window Geometry:
+  Width: 1100
+  Height: 740

@@ -85,8 +85,9 @@ def generate_launch_description():
                 raise RuntimeError('Workcell scene setup failed; see WORKCELL SCENE FAILED above')
             return []
         return [include("ur_simulation_gz", "ur_sim_control.launch.py", control),
-                include("ur_moveit_config", "ur_moveit.launch.py", {
-                    "ur_type":"ur5e","use_sim_time":"true","launch_rviz":LaunchConfiguration("gui")}),
+                IncludeLaunchDescription(
+                    PythonLaunchDescriptionSource(str(ROOT/'launch/visionpick_moveit.launch.py')),
+                    launch_arguments={'launch_rviz': LaunchConfiguration('gui')}.items()),
                 *extra, RegisterEventHandler(OnProcessExit(target_action=setup,on_exit=checked_setup)), setup]
     return LaunchDescription([
         DeclareLaunchArgument("gui", default_value="true"),

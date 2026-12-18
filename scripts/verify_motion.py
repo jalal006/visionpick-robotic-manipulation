@@ -100,9 +100,35 @@ class Verifier(Node):
             raise RuntimeError("Joint feedback and simulation clock disagree")
         return list(self.latest[2])
 
+    def active_controllers(self, timeout=60.):
+        """Retry only the idempotent discovery read, within one startup budget."""
+        name = self.args.manager + '/list_controllers'
+        deadline = time.monotonic() + timeout
+        client = self.create_client(ListControllers, name)
+        try:
+            while time.monotonic() < deadline:
+                if not client.wait_for_service(timeout_sec=min(1., deadline-time.monotonic())):
+                    continue
+                request = client.call_async(ListControllers.Request())
+                try:
+                    response = self.result(request, min(3., deadline-time.monotonic()))
+                except TimeoutError:
+                    request.cancel()
+                    self.event('controller_discovery_retry', service=name)
+                    continue
+                active = [c for c in response.controller if c.state == 'active']
+                if (any('JointStateBroadcaster' in c.type for c in active)
+                        and any('JointTrajectoryController' in c.type and
+                                (not self.args.controller or self.args.controller == c.name)
+                                for c in active)):
+                    return response
+                time.sleep(.25)
+            raise TimeoutError(f'No active arm and joint state broadcaster from {name} within {timeout}s')
+        finally:
+            self.destroy_client(client)
+
     def prepare(self):
-        response = self.service(ListControllers, self.args.manager + "/list_controllers",
-                                ListControllers.Request())
+        response = self.active_controllers()
         active = [c for c in response.controller if c.state == "active"]
         if not any("JointStateBroadcaster" in c.type for c in active):
             raise RuntimeError("No active joint state broadcaster")

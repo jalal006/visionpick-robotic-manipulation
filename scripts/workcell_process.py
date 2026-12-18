@@ -29,26 +29,59 @@ def signal_members(session, sig):
             pass
 
 
+def gazebo_running(session):
+    for pid, _ in members(session):
+        try:
+            if Path(f'/proc/{pid}/cmdline').read_bytes().startswith(b'gz sim '):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def stop_simulator(session):
+    # Both wrappers check the partition before taking ownership. The launch
+    # shell cannot forward SIGINT to the Gazebo server and GUI behind it.
+    if not gazebo_running(session):
+        return
+    try:
+        subprocess.run(['gz','service','-s','/server_control','--reqtype','gz.msgs.ServerControl',
+                        '--reptype','gz.msgs.Boolean','--timeout','2000','--req','stop: true'],
+                       timeout=5, check=True)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f'Gazebo stop service unavailable: {error}', flush=True)
+        return
+    deadline=time.monotonic()+6
+    while gazebo_running(session) and time.monotonic()<deadline:
+        time.sleep(.1)
+
+
 def main():
     root = Path(__file__).resolve().parents[1]
-    child = subprocess.Popen(['ros2', 'launch', str(root/'launch/workcell.launch.py'), *sys.argv[1:]],
+    args = sys.argv[1:]
+    if args[:1] == ['--simulation']:
+        launch = ['ur_simulation_gz', 'ur_sim_moveit.launch.py', 'ur_type:=ur5e',
+                  'moveit_launch_file:='+str(root/'launch/visionpick_moveit.launch.py'), *args[1:]]
+    else:
+        launch = [str(root/'launch/workcell.launch.py'), *args]
+    child = subprocess.Popen(['ros2', 'launch', *launch, 'sigterm_timeout:=12'],
                              start_new_session=True)
     stopping = False
     def stop(signum, frame):
         nonlocal stopping
         if not stopping:
             stopping = True
-            if child.poll() is None:
-                child.send_signal(signal.SIGINT)
     signal.signal(signal.SIGINT, stop)
     signal.signal(signal.SIGTERM, stop)
     try:
         while child.poll() is None and not stopping:
             time.sleep(.2)
     finally:
-        stop(None, None)
+        if child.poll() is None:
+            stop_simulator(child.pid)
+            child.send_signal(signal.SIGINT)
         try:
-            child.wait(timeout=15)
+            child.wait(timeout=21)
         except subprocess.TimeoutExpired:
             pass
         for sig in (signal.SIGTERM, signal.SIGKILL):

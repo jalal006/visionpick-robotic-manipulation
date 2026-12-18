@@ -12,7 +12,7 @@ if grep -Eq '(^|/)(controller_manager|move_group|robot_state_publisher)$' <<< "$
 fi
 # A Gazebo server without its ROS nodes is also a conflict in this partition.
 services=$(timeout 10 gz service -l)
-if grep -Eq '^/world/.*/(control|scene/info)$' <<< "$services"; then
+if grep -Eq '^/server_control$|^/world/.*/(control|scene/info)$' <<< "$services"; then
   echo "A Gazebo world already exists in GZ_PARTITION=$GZ_PARTITION; inspect it first." >&2
   exit 1
 fi
