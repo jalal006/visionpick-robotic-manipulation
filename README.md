@@ -2,7 +2,7 @@
 
 VisionPick uses a rendered Gazebo camera to locate colored blocks on a simulated UR5e worktable. OpenCV detects each block in the image, and ROS 2 TF2 converts its center and long-axis orientation into the robot base frame at image acquisition time. In the localization-only launch the arm stays parked. The optional manipulation launch uses a camera observation to pick up one dynamic red block and place it in a fixed tray. With sorting enabled the arm picks red first, returns to a camera-clear pose, then locates green again and delivers it to its own bin.
 
-**Milestone 6 · Local verification.** The observer confirmed four placements across two scenes, including one GUI run. Duplicate colors and an unreachable red block each stopped before arm execution. [Two-terminal commands and results](docs/MILESTONE_06_VERIFICATION.md)
+**Milestone 6 · Two-color sorting.** The observer confirmed four placements across two scenes, including one GUI run. Duplicate colors and an unreachable red block each stopped before arm execution. [Two-terminal commands and results](docs/MILESTONE_06_VERIFICATION.md)
 
 **Seed 26 follow-up.** Six fresh observed placements passed on the revised pads, three per GUI setting. One additional launch timed out before scene readiness. [Follow-up results and replay](docs/MILESTONE_05_VERIFICATION.md#december-13--seed-26-repeatability)
 
@@ -87,8 +87,7 @@ python3 scripts/verify_workcell.py
 ```
 
 Expected: `negative_test`, three `executed` records (safe A, safe B, home), then
-`PASS`. Watch the normal-colored robot during execution; orange is the RViz goal
-overlay. These movements are larger than the Milestone 1 smoke motions.
+`PASS`. RViz shows the measured robot and the collision scene by default. These movements are larger than the Milestone 1 smoke motions.
 Do not click Plan/Execute or run another motion client during verification:
 the negative control temporarily removes only the fixture from MoveIt, never
 executes that control plan, and restores the fixture before any motion.
@@ -156,10 +155,10 @@ The scripts use ROS domain **73** and Gazebo partition **visionpick_m1** by defa
 Use identical settings in every terminal. The launcher refuses an existing robot
 stack in that domain. Never also start the official control-only launch.
 
-The exact underlying command is:
+The wrapper supervises the official combined launch with a project MoveIt configuration. To open the original interactive RViz panel for a separate manual Plan & Execute session, run
 
 ```bash
-ros2 launch ur_simulation_gz ur_sim_moveit.launch.py ur_type:=ur5e
+bash scripts/launch_simulation.sh interactive:=true
 ```
 
 No colcon build is needed: official binary packages provide the robot and launch
@@ -202,7 +201,7 @@ For the RViz procedure and passive evidence recorder, see
 | 3 | Rendered RGB and colored-block detections in pixels | Published |
 | 4 | Calibration and TF2 robot-base localization | Published |
 | 5 | Single-block simulated contact grasp and placement | Published · [verification](docs/MILESTONE_05_VERIFICATION.md) |
-| 6 | Multi-object sorting, placement verification and safe failures | Local · [verification](docs/MILESTONE_06_VERIFICATION.md) |
+| 6 | Multi-object sorting, placement verification and safe failures | Published · [verification](docs/MILESTONE_06_VERIFICATION.md) |
 | 7 | Benchmark on at least 30 seeded scenes | Planned |
 | 8 | Final demo, documentation and CI packaging | Planned |
 
@@ -216,11 +215,10 @@ Compact observed numeric evidence is tracked in
 Raw logs, screenshots, caches and videos are ignored. The measured tiny direct
 controller errors reflect ideal simulated position control, not real-robot accuracy.
 
-Known upstream limitations include software rendering, shutdown failures, robot-name
-warnings and Gazebo mesh-collision warnings. Contact and grasp measurements apply only to simulation. Follow the shutdown guidance in the environment document.
+Use Ctrl+C in the launch terminal and wait for shutdown. Camera rendering still requires WSLg in the tested setup. Planning can reject candidates before execution. See the [startup and shutdown checks](docs/MILESTONE_06_VERIFICATION.md#reliability-follow-up). Contact and grasp measurements apply only to simulation. Follow the shutdown guidance in the environment document.
 
 No license has been selected on the owner's behalf. No LICENSE file is included;
 choose a license before inviting reuse. Upstream packages keep their own licenses.
 
 The public repository is [jalal006/visionpick-robotic-manipulation](https://github.com/jalal006/visionpick-robotic-manipulation).
-The default branch includes the Milestone 5 implementation and verification results. [Project status and published checkpoints](docs/PROJECT_STATUS.md)
+The default branch includes the Milestone 6 implementation and verification results. [Project status and published checkpoints](docs/PROJECT_STATUS.md)

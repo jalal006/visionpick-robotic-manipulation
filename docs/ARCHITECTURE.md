@@ -107,9 +107,11 @@ configured table and block dimensions. [Calibration and verification procedure](
 
 `config/workcell.json` defines the axis-aligned boxes once. The local workcell
 launch generates an ignored SDF world and includes the installed UR control launch
-with its supported `world_file` argument and the installed MoveIt launch once each.
-The original Milestone 1 launcher, installed UR files and controller configuration
-remain unchanged. No ACM collision exceptions are added.
+with its supported `world_file` argument and the project MoveIt launch once each.
+The M2 workcell adds no allowed collisions. Both launchers use the same private
+session supervisor and controller discovery routine. Only the read-only
+`/controller_manager/list_controllers` discovery request retries after a lost
+response, within a single 60-second budget.
 
 `workcell_scene.py` waits for controller activation, discovers the live SRDF arm
 group and planning frame, confirms the world-to-base transform, reads live Gazebo
@@ -161,12 +163,17 @@ the historical upstream destruction-time crash remains a limitation.
 
 ## Preserved Milestone 1 foundation
 
-The official `ur_simulation_gz/ur_sim_moveit.launch.py` includes Gazebo control and
-`ur_moveit_config`. No upstream configuration or installed file is modified.
+The official `ur_simulation_gz/ur_sim_moveit.launch.py` includes Gazebo control
+and takes `launch/visionpick_moveit.launch.py` via `moveit_launch_file`. Both
+launch paths use the installed `ur_moveit_config` model, limits and controller
+configuration. The UR5e instance and semantic model share the name `ur`.
+The project selects OMPL and simulated time. RViz monitors the live scene
+by default. Use `interactive:=true` for the vendor MotionPlanning display.
 
 ```mermaid
 flowchart LR
-    RViz[RViz MotionPlanning] --> MoveIt[MoveIt move_group]
+    MoveIt[MoveIt move_group] -->|/monitored_planning_scene| RViz[RViz PlanningScene]
+    Manual[Optional MotionPlanning panel] --> MoveIt
     Client[verify_motion.py] --> MoveIt
     Client --> Action[FollowJointTrajectory]
     MoveIt --> Action

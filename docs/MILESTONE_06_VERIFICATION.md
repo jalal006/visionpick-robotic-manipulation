@@ -1,6 +1,24 @@
 # Milestone 6 · Sorting red and green
 
-Local verification on December 18, 2026 used implementation `562f7cf1805737ccf14eb002e881e2561e549581` on `milestone-6`. The [attempt ledger](evidence/milestone06-results.json) preserves development failures, startup status, measured results, commands and exit codes. The two declared scenes provide targeted coverage. The benchmark has not started.
+Initial local verification on December 18, 2026 used implementation `562f7cf1805737ccf14eb002e881e2561e549581` on `milestone-6`. The [attempt ledger](evidence/milestone06-results.json) preserves development failures, startup status, measured results, commands and exit codes. The two declared scenes provide targeted coverage. The benchmark has not started.
+
+## Reliability follow-up
+
+The published implementation was tested at `fa7f8f39be8826031947ce6f3cb3b078c9413822`. [Full follow-up record](evidence/milestone06-reliability.json) includes the held-object stop on `8373bc8`, the GUI pass on that revision and every final run. The initial observations below remain historical.
+
+| Final check | Outcome |
+|---|---|
+| `python3 -m pytest -q` | 125 passed, three dependency deprecation warnings |
+| Server 61 and GUI 62 | Both exit codes zero per scene, four verified contact placements |
+| Ambiguous and unreachable | Expected exit 1 each, zero arm execution requests |
+| M5 seed 26 twice | Both observed cycles passed |
+| M4 seed 25 and M3 seed 7 | Both passed on first launch |
+| M2 and M1 | Fixture rejection, measured A/B/home, GUI interfaces and direct/MoveIt/return-home passed |
+| Shutdown | All ten launchers exited zero. Every launched child finished cleanly. Both locks released. |
+
+The four final placements had at least 88.487 mm lift, at most 0.994 mm drift and at most 0.345° relative rotation (rounded). Both observer verdicts reproduced from the samples through each scoring cutoff. The first server trial on the preceding revision stopped held before green carry. During the final server replay the bridge twice delivered green contact 1 ms ahead of the ROS clock. The client now waits up to 400 ms for a valid timestamp while enforcing the existing loss deadline. It never accepts a future or stale sample.
+
+During M3, ROS reported a lost controller-list response. The bounded read retry succeeded without restarting the scene. The M2 blocked goal and one M5 pad/fixture approach produced planner error messages. Neither rejected trajectory executed. The M5 alternate passed 536 state checks before execution, and a fresh repeat passed without a planner error. These results cover the tested scenes and default RViz monitor. The optional interactive panel was outside this final matrix. See [environment notes](ENVIRONMENT.md#project-launch-and-shutdown).
 
 ## Replay
 
@@ -65,7 +83,7 @@ Seed 61 settled clear at 91.040 s and used a green frame at 91.800 s. Seed 62 se
 - Initial main `ebc6aeb` passed 109 tests and a fresh M5 seed 26 cycle. The empty M5 plan-only survey probed two yaw choices at two heights for each candidate pickup and bin. Thirteen of 16 synthetic paths passed. Two MoveIt rejections and a sampled pad/tray collision produced no execution. The second bin was prospective during screening. Both actual bins were present and read back for sorting trials.
 - The first sorting trial stopped on incomplete perception. The diagnostic action-list command used an unsupported `--no-daemon` flag. A separate live subscription saw only red. Moving the spawn regions inward restored both detections. In the next trial green reached lift but the carry plan intersected the fixture with the forearm. The client stopped held, without executing that plan. The new green region reduces extension and the pickup IK guess favors the staging elbow branch. The duplicate case passed before and after that adjustment.
 - `python3 -m pytest -q` passed 121 tests including synthetic stale, duplicate, missing, mixed-contact, occupancy, wrong-bin and late-displacement cases. M5 seed 26 passed again with the original launcher and jaw/runner commands. M4 initially hit a ROS response timeout before readiness. A fresh seed 25 launch passed four frames with `python3 scripts/verify_localization.py --seed 25 --output logs/m6/localization`. M3 seed 7 passed `python3 scripts/verify_camera.py --output logs/m6/camera`. Camera-disabled `python3 scripts/verify_workcell.py` passed fixture rejection and A/B/home. The M1 GUI interface audit, direct, MoveIt and return-home commands passed. See the [README](../README.md) for preserved launch states.
-- Startup reliability remains open. During shutdown some MoveIt and RViz processes exited with −11 and Gazebo sometimes needed SIGTERM. After cleanup both locks were free and no project nodes or Gazebo world remained.
+- Startup reliability was open at this checkpoint. During shutdown some MoveIt and RViz processes exited with −11 and Gazebo sometimes needed SIGTERM. After cleanup both locks were free and no project nodes or Gazebo world remained.
 
 ## Runtime and review
 

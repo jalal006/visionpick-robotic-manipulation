@@ -21,7 +21,7 @@ bash scripts/check_ros_interfaces.sh
 python3 scripts/verify_workcell.py
 ```
 
-For server-only motion verification, launch with `gui:=false` and run only `verify_workcell.py` from the block above. The full interface script queries `/rviz2_moveit`, which the GUI launch starts.
+For server-only motion verification, launch with `gui:=false` and run only `verify_workcell.py` from the block above. The full interface script queries `/rviz2_moveit`, which the GUI launch starts. Default RViz monitors the scene. Reserve `interactive:=true` for separate manual planning.
 
 Expect a successful negative control, three measured executions (safe A, safe B, home), and a final `PASS` with exit code zero. Keep the verifier as the sole motion client throughout this run. Stop the launcher with Ctrl+C. After a failed run, inspect its logs before resetting the scene with a fresh launch. The README also documents the Milestone 1 direct-controller, MoveIt and return-home checks.
 

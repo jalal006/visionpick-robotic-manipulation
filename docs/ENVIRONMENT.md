@@ -16,6 +16,12 @@ WSLg display for rendering. Display-free EGL remains unverified.
 
 Sorting reuses the same Jazzy binaries and tool. The two one-way contact bridges add color suffixes to the Milestone 5 topic. No new package, build step or graphics change is required. [Milestone 6 versions and replay](MILESTONE_06_VERIFICATION.md)
 
+## Project launch and shutdown
+
+Both launchers hold the same lock, reject an occupied project partition and supervise a private Linux session. Ctrl+C requests Gazebo shutdown through `/server_control` while the owned simulator is running, then stops ROS launch. Escalation is restricted to that session. Wait for the shell prompt before relaunching.
+
+The Jazzy configuration uses the installed OMPL planner and keeps the installed MoveIt simple controller manager library loaded through executor destruction. The library setting applies only to `move_group`. The RGB camera provides explicit collision boxes, so its OctoMap depth updater is disabled. The default `config/monitor.rviz` view subscribes to `/monitored_planning_scene`. The vendor panel remains available with `interactive:=true` and may report an unavailable optional object recognition action. VisionPick uses its own RGB pipeline. The latest run record is in [M6 verification](MILESTONE_06_VERIFICATION.md#reliability-follow-up).
+
 ## Milestone 2 audit — 2026-11-14 (Europe/Prague)
 
 The canonical Ubuntu-24.04 workspace is `/home/ahadd/visionpick_ws`, user `ahadd`.

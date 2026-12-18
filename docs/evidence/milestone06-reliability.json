@@ -1,0 +1,498 @@
+{
+  "implementation": "fa7f8f39be8826031947ce6f3cb3b078c9413822",
+  "tests": 125,
+  "runs": [
+    {
+      "name": "server61",
+      "revision": "8373bc8",
+      "exit": 1,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=normal",
+      "check": "ros2 action list -t; python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort",
+      "ready": true,
+      "errors": [],
+      "started": 17,
+      "finished_cleanly": 17,
+      "discovery_retries": 0,
+      "directory": "logs/pick-place-mRDEYK",
+      "process_exits": "client_exit=1 observer_exit=1",
+      "verdict": {
+        "status": "FAIL",
+        "reason": "No fresh contact before carry"
+      }
+    },
+    {
+      "name": "gui62",
+      "revision": "8373bc8",
+      "exit": 0,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=true camera:=true localize:=true manipulate:=true sort:=true seed:=62 sort_case:=normal",
+      "check": "ros2 action list -t; python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort",
+      "ready": true,
+      "errors": [],
+      "started": 18,
+      "finished_cleanly": 18,
+      "discovery_retries": 0,
+      "directory": "logs/pick-place-znycIQ",
+      "process_exits": "client_exit=0 observer_exit=0",
+      "verdict": {
+        "status": "PASS",
+        "objects": {
+          "red": {
+            "lift_m": 0.09072809827354072,
+            "relative_drift_m": 7.514033150647039e-05,
+            "relative_rotation_rad": 0.0033215639381870134,
+            "initial": [
+              0.7273519240928991,
+              -0.16144275798956761,
+              0.3099994331291802
+            ],
+            "final": [
+              0.523259384763588,
+              -0.308757204792203,
+              0.3159999291323334
+            ],
+            "retreat_m": 0.09043123352709213,
+            "elapsed_sim_s": 70.06700000000001,
+            "stability_s": 57.109,
+            "samples": 3018,
+            "bin": [
+              0.52,
+              -0.31
+            ],
+            "stamp_ns": 22800000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 947,
+              "pregrasp": 98,
+              "descend": 75,
+              "lift": 75,
+              "carry": 131,
+              "place": 59,
+              "retreat": 59,
+              "camera_clear": 104
+            },
+            "released": true,
+            "stable_inside": true
+          },
+          "green": {
+            "lift_m": 0.09063917340780009,
+            "relative_drift_m": 0.000985433231465677,
+            "relative_rotation_rad": 0.007687515882818042,
+            "initial": [
+              0.7189524351028339,
+              -0.27921148765191983,
+              0.3099994331291802
+            ],
+            "final": [
+              0.48666133758150554,
+              -0.13051279817237285,
+              0.3159999815058547
+            ],
+            "retreat_m": 0.0897099608489912,
+            "elapsed_sim_s": 50.274,
+            "stability_s": 1.163,
+            "samples": 3018,
+            "bin": [
+              0.49,
+              -0.13
+            ],
+            "stamp_ns": 98600000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 345,
+              "pregrasp": 110,
+              "descend": 90,
+              "lift": 90,
+              "carry": 224,
+              "place": 59,
+              "retreat": 57
+            },
+            "released": true,
+            "stable_inside": true
+          }
+        }
+      },
+      "contact_waits": 0,
+      "settled_clear_ns": 97918000000
+    },
+    {
+      "name": "final61",
+      "revision": "fa7f8f3",
+      "exit": 0,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=normal",
+      "check": "ros2 action list -t; python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort",
+      "ready": true,
+      "errors": [],
+      "started": 17,
+      "finished_cleanly": 17,
+      "discovery_retries": 0,
+      "directory": "logs/pick-place-AHHBxq",
+      "process_exits": "client_exit=0 observer_exit=0",
+      "verdict": {
+        "status": "PASS",
+        "objects": {
+          "red": {
+            "lift_m": 0.09091620432579112,
+            "relative_drift_m": 6.718613711725795e-05,
+            "relative_rotation_rad": 0.006017842040756116,
+            "initial": [
+              0.7234503869238149,
+              -0.1579897744286734,
+              0.3099994331291802
+            ],
+            "final": [
+              0.5204931887797878,
+              -0.3121226860589978,
+              0.3159999581477033
+            ],
+            "retreat_m": 0.08924973639289507,
+            "elapsed_sim_s": 52.322,
+            "stability_s": 53.931000000000004,
+            "samples": 2301,
+            "bin": [
+              0.52,
+              -0.31
+            ],
+            "stamp_ns": 23200000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 605,
+              "pregrasp": 98,
+              "descend": 74,
+              "lift": 74,
+              "carry": 125,
+              "place": 57,
+              "retreat": 59,
+              "camera_clear": 104
+            },
+            "released": true,
+            "stable_inside": true
+          },
+          "green": {
+            "lift_m": 0.08997786208862907,
+            "relative_drift_m": 0.0009941541532927983,
+            "relative_rotation_rad": 0.004851514787612503,
+            "initial": [
+              0.7192824622778096,
+              -0.28007419512552123,
+              0.3099994331291802
+            ],
+            "final": [
+              0.4887891146516234,
+              -0.1284387597429664,
+              0.3159998749095985
+            ],
+            "retreat_m": 0.09041302058396694,
+            "elapsed_sim_s": 47.24,
+            "stability_s": 1.0210000000000001,
+            "samples": 2301,
+            "bin": [
+              0.49,
+              -0.13
+            ],
+            "stamp_ns": 81200000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 344,
+              "pregrasp": 110,
+              "descend": 90,
+              "lift": 90,
+              "carry": 225,
+              "place": 57,
+              "retreat": 57
+            },
+            "released": true,
+            "stable_inside": true
+          }
+        }
+      },
+      "contact_waits": 2,
+      "settled_clear_ns": 80514000000
+    },
+    {
+      "name": "final62",
+      "revision": "fa7f8f3",
+      "exit": 0,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=true camera:=true localize:=true manipulate:=true sort:=true seed:=62 sort_case:=normal",
+      "check": "ros2 action list -t; python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort",
+      "ready": true,
+      "errors": [],
+      "started": 18,
+      "finished_cleanly": 18,
+      "discovery_retries": 0,
+      "directory": "logs/pick-place-Ystpu0",
+      "process_exits": "client_exit=0 observer_exit=0",
+      "verdict": {
+        "status": "PASS",
+        "objects": {
+          "red": {
+            "lift_m": 0.08848748612837404,
+            "relative_drift_m": 8.335587180614803e-05,
+            "relative_rotation_rad": 0.003696228113750709,
+            "initial": [
+              0.7273519240928991,
+              -0.16144275798956761,
+              0.3099994331291802
+            ],
+            "final": [
+              0.5243194445126487,
+              -0.3107850214032808,
+              0.3159999523360902
+            ],
+            "retreat_m": 0.09004547110928873,
+            "elapsed_sim_s": 65.08200000000001,
+            "stability_s": 56.330000000000005,
+            "samples": 2804,
+            "bin": [
+              0.52,
+              -0.31
+            ],
+            "stamp_ns": 18000000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 890,
+              "pregrasp": 98,
+              "descend": 75,
+              "lift": 75,
+              "carry": 131,
+              "place": 59,
+              "retreat": 57,
+              "camera_clear": 104
+            },
+            "released": true,
+            "stable_inside": true
+          },
+          "green": {
+            "lift_m": 0.08976278335685994,
+            "relative_drift_m": 0.0008592800892972102,
+            "relative_rotation_rad": 0.0049495299789612595,
+            "initial": [
+              0.7189524351028339,
+              -0.27921148765191983,
+              0.3099994331291802
+            ],
+            "final": [
+              0.48964881818433265,
+              -0.12801049287112887,
+              0.31599995528600755
+            ],
+            "retreat_m": 0.09046291155564283,
+            "elapsed_sim_s": 48.36000000000001,
+            "stability_s": 1.193,
+            "samples": 2804,
+            "bin": [
+              0.49,
+              -0.13
+            ],
+            "stamp_ns": 89800000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 345,
+              "pregrasp": 110,
+              "descend": 90,
+              "lift": 90,
+              "carry": 224,
+              "place": 57,
+              "retreat": 57
+            },
+            "released": true,
+            "stable_inside": true
+          }
+        }
+      },
+      "contact_waits": 1,
+      "settled_clear_ns": 88163000000
+    },
+    {
+      "name": "dup",
+      "revision": "fa7f8f3",
+      "exit": 1,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=ambiguous",
+      "check": "python3 scripts/pick_place.py --sort --log logs/reliability/dup.jsonl",
+      "ready": true,
+      "errors": [],
+      "started": 17,
+      "finished_cleanly": 17,
+      "discovery_retries": 0,
+      "execute_requested": 0,
+      "failure": {
+        "utc": "2026-12-18T22:12:48.669546+00:00",
+        "sim_ns": 22177000000,
+        "event": "FAIL",
+        "reason": "No stable fresh unique camera target",
+        "holding": false,
+        "color": "red",
+        "stage": "acquire"
+      }
+    },
+    {
+      "name": "far",
+      "revision": "fa7f8f3",
+      "exit": 1,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=unreachable",
+      "check": "python3 scripts/pick_place.py --sort --log logs/reliability/far.jsonl",
+      "ready": true,
+      "errors": [],
+      "started": 17,
+      "finished_cleanly": 17,
+      "discovery_retries": 0,
+      "execute_requested": 0,
+      "failure": {
+        "utc": "2026-12-18T22:13:19.723528+00:00",
+        "sim_ns": 15280000000,
+        "event": "FAIL",
+        "reason": "No reachable pickup orientation",
+        "holding": false,
+        "color": "red",
+        "stage": "preflight"
+      }
+    },
+    {
+      "name": "m5",
+      "revision": "fa7f8f3",
+      "exit": 0,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true seed:=26",
+      "check": "python3 scripts/verify_jaws.py && bash scripts/run_pick_place.sh",
+      "ready": true,
+      "errors": [
+        "[move_group-16] [ERROR] [1797632039.605274441] [move_group.moveit.moveit.ros.validate_solution]: Computed path is not valid. Invalid states at index locations: [ 76 77 ] out of 162. Exp",
+        "[move_group-16] [ERROR] [1797632039.605635262] [move_group.moveit.moveit.ros.validate_solution]: Completed listing of explanations for invalid states.",
+        "[move_group-16] [ERROR] [1797632039.605970971] [move_group]: PlanningResponseAdapter 'ValidateSolution' failed with error code INVALID_MOTION_PLAN",
+        "[move_group-16] [ERROR] [1797632039.606012344] [move_group.moveit.moveit.ros.move_group.move_action]: Generating a plan with planning pipeline failed."
+      ],
+      "started": 16,
+      "finished_cleanly": 16,
+      "discovery_retries": 0,
+      "directory": "logs/pick-place-kF3QtS",
+      "process_exits": "client_exit=0 observer_exit=0",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.09001210692199363,
+        "relative_drift_m": 0.0003756942706779079,
+        "relative_rotation_rad": 0.005759098740466816,
+        "initial": [
+          0.723682281655582,
+          -0.23384860522097498,
+          0.3099994331291802
+        ],
+        "final": [
+          0.5190112534284033,
+          -0.30756719795012505,
+          0.31599989530092665
+        ],
+        "retreat_m": 0.090152441454635,
+        "elapsed_sim_s": 52.589000000000006,
+        "stability_s": 1.127,
+        "samples": 1194
+      },
+      "planner_note": "Rejected pad/fixture approach. Executed checked alternate only."
+    },
+    {
+      "name": "m4",
+      "revision": "fa7f8f3",
+      "exit": 0,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true seed:=25",
+      "check": "python3 scripts/verify_localization.py --seed 25 --output logs/reliability/localization",
+      "ready": true,
+      "errors": [],
+      "started": 14,
+      "finished_cleanly": 14,
+      "discovery_retries": 0
+    },
+    {
+      "name": "m3",
+      "revision": "fa7f8f3",
+      "exit": 0,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true seed:=7",
+      "check": "python3 scripts/verify_camera.py --output logs/reliability/camera",
+      "ready": true,
+      "errors": [],
+      "started": 13,
+      "finished_cleanly": 13,
+      "discovery_retries": 1
+    },
+    {
+      "name": "m2",
+      "revision": "fa7f8f3",
+      "exit": 0,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=false",
+      "check": "python3 scripts/verify_workcell.py",
+      "ready": true,
+      "errors": [
+        "[move_group-9] [ERROR] [1797632160.904140879] [move_group.moveit.moveit.planners.ompl.planner_manager]: ./src/ompl/geometric/planners/rrt/src/RRTConnect.cpp:265 - ur_manipulator/ur_mani",
+        "[move_group-9] [ERROR] [1797632160.904333885] [move_group.moveit.moveit.planners.ompl.planner_manager]: ./src/ompl/geometric/planners/rrt/src/RRTConnect.cpp:265 - ur_manipulator/ur_mani",
+        "[move_group-9] [ERROR] [1797632160.904486159] [move_group.moveit.moveit.planners.ompl.planner_manager]: ./src/ompl/geometric/planners/rrt/src/RRTConnect.cpp:265 - ur_manipulator/ur_mani",
+        "[move_group-9] [ERROR] [1797632160.904872140] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Unable to solve the planning problem",
+        "[move_group-9] [ERROR] [1797632160.904943879] [move_group]: Planner 'OMPL' failed with error code FAILURE",
+        "[move_group-9] [ERROR] [1797632160.904964525] [move_group.moveit.moveit.ros.move_group.move_action]: Generating a plan with planning pipeline failed."
+      ],
+      "started": 9,
+      "finished_cleanly": 9,
+      "discovery_retries": 0,
+      "planner_note": "Deliberately blocked fixture case."
+    },
+    {
+      "name": "m1",
+      "revision": "fa7f8f3",
+      "exit": 0,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_simulation.sh",
+      "check": "bash scripts/check_ros_interfaces.sh && python3 scripts/verify_motion.py --mode direct && python3 scripts/verify_motion.py --mode moveit && python3 scripts/verify_motion.py --mode direct --return-home",
+      "errors": [],
+      "started": 9,
+      "finished_cleanly": 9,
+      "discovery_retries": 0
+    },
+    {
+      "name": "m5repeat",
+      "revision": "fa7f8f3",
+      "exit": 0,
+      "launcher_exit": 0,
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true seed:=26",
+      "check": "python3 scripts/verify_jaws.py && bash scripts/run_pick_place.sh",
+      "ready": true,
+      "errors": [],
+      "started": 16,
+      "finished_cleanly": 16,
+      "discovery_retries": 0,
+      "directory": "logs/pick-place-EOdqNZ",
+      "process_exits": "client_exit=0 observer_exit=0",
+      "verdict": {
+        "status": "PASS",
+        "lift_m": 0.08900450566021667,
+        "relative_drift_m": 2.2813992423217248e-05,
+        "relative_rotation_rad": 7.486853101040922e-05,
+        "initial": [
+          0.723682281655582,
+          -0.23384860522097498,
+          0.3099994331291802
+        ],
+        "final": [
+          0.5155830606781179,
+          -0.3116175083855936,
+          0.3159999699615707
+        ],
+        "retreat_m": 0.0893017972605048,
+        "elapsed_sim_s": 47.683,
+        "stability_s": 1.124,
+        "samples": 1093
+      }
+    }
+  ],
+  "diagnostics": [
+    "Original GUI shutdown reproduced a move_group crash at an address mapped to libsequence_capability and Gazebo escalation.",
+    "OMPL alone exposed a second teardown fault in libmoveit_simple_controller_manager. Direct SIGINT to the Gazebo wrapper resulted in exit -2.",
+    "Keeping the manager loaded and using the Gazebo stop service allowed clean exits. The interactive RViz panel still queried optional recognition and logged a shutdown context error.",
+    "PlanningScene monitor subscribed to the published scene. Clean GUI startup and shutdown.",
+    "The first two runs below used 8373bc8. The remaining ten used the final implementation."
+  ]
+}

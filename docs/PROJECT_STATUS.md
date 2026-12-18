@@ -1,12 +1,18 @@
 # VisionPick project status
 
-## December 18 · Milestone 6 locally verified
+## December 18 · Milestone 6 published
+
+Tested implementation `fa7f8f39be8826031947ce6f3cb3b078c9413822` passed 125 pytest cases, both sorting scenes, both safe rejections and the M1–M5 regression checks. All ten final launchers exited cleanly. One lost discovery response recovered within the startup budget. MoveIt rejected one M5 approach and the checked alternate succeeded. [Replay and limitations](MILESTONE_06_VERIFICATION.md#reliability-follow-up)
+
+The next checkpoint is the 30-scene benchmark. Only simulation has been tested. The observed runs do not establish a general success rate.
+
+## December 18 · Initial Milestone 6 verification
 
 Implementation `562f7cf1805737ccf14eb002e881e2561e549581` on `milestone-6` passed `python3 -m pytest -q` (121 tests) and fresh M1–M5 regression checks. The M4 launch needed one restart after a ROS response timeout before readiness.
 
 With `camera:=true localize:=true manipulate:=true sort:=true`, run `python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort` after scene readiness. Seed 61 server-only and seed 62 GUI both produced two verified placements. Duplicate-color and unreachable scenes exited 1 with zero execution requests. [Commands, attempts and limits](MILESTONE_06_VERIFICATION.md)
 
-GitHub main at inspection was `ebc6aeb`. Owner replay and approval are pending. Startup and shutdown reliability remain open. The next planned measurement is the 30-scene benchmark.
+GitHub main at inspection was `ebc6aeb`. Startup and shutdown required the follow-up above. The next planned measurement is the 30-scene benchmark.
 
 ## December 14 · Milestone 5 follow-up published
 
