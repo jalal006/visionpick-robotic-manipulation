@@ -7,17 +7,30 @@ from workcell_logic import ROOT, load_config
 TASK = json.loads((ROOT / "config/manipulation.json").read_text())
 
 
-def workcell():
+BINS = json.loads((ROOT / "config/sorting.json").read_text())["bins"]
+
+
+def workcell(sorting=False):
     config = load_config()
-    x, y = TASK["tray_center"]
+    if sorting:
+        for color, center in BINS.items():
+            add_tray(config, color, center)
+    else:
+        add_tray(config, "tray", TASK["tray_center"])
+    return config
+
+
+def add_tray(config, identity, center):
+    x, y = center
+    tint = {"red":[.65,.18,.18,1.], "green":[.18,.65,.18,1.]}.get(identity,[.35,.35,.35,1.])
     width, depth = TASK["tray_inner"]
     wall, height, floor = (TASK[k] for k in ("wall_thickness", "wall_height", "floor_thickness"))
     table = next(obj for obj in config['objects'] if obj['id'] == 'visionpick_table')
     top = table['pose'][2] + table['dimensions'][2]/2
 
     def box(name, size, center):
-        config["objects"].append(dict(id="visionpick_tray_"+name, dimensions=size,
-            pose=[*center, 0, 0, 0], color=[0.35, 0.35, 0.35, 1.0]))
+        config["objects"].append(dict(id=f"visionpick_{identity}_"+name, dimensions=size,
+            pose=[*center, 0, 0, 0], color=tint))
 
     box("floor", [width+2*wall, depth+2*wall, floor], [x, y, top+floor/2])
     for sign, side in ((1,"positive"),(-1,"negative")):
@@ -25,7 +38,6 @@ def workcell():
             [x+sign*(width+wall)/2, y, top+floor+height/2])
         box("y_"+side, [width, wall, height],
             [x, y+sign*(depth+wall)/2, top+floor+height/2])
-    return config
 
 
 def controller_file():

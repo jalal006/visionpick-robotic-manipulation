@@ -14,7 +14,7 @@ from manipulation_scene import TASK
 from workcell_logic import ROOT
 
 
-def evaluate(samples,events,size):
+def evaluate(samples,events,size,center=None):
     times={}
     for e in events:
         key=e.get('label') if e['event']=='settled' else e['event']
@@ -46,7 +46,8 @@ def evaluate(samples,events,size):
     stable=window(times['retreat'],samples[-1]['t'])
     if stable[-1]['t']-stable[0]['t'] < TASK['stable_seconds']*1e9: raise ValueError('Short stability window')
     corners=np.array(list(itertools.product(*[(-v/2,v/2) for v in size])))
-    center=TASK['tray_center']
+    sorting = center is not None
+    if center is None: center=TASK['tray_center']
     for row in stable:
         pts=Rotation.from_quat(row['block_q']).apply(corners)+row['block']
         up=Rotation.from_quat(row['block_q']).apply([0,0,1])
@@ -58,7 +59,9 @@ def evaluate(samples,events,size):
     release=window(times['release'],stable[-1]['t'])
     if max(math.dist(s['block'],release[0]['block']) for s in release)>.005:
         raise ValueError('Released block followed retreat')
-    separation=math.dist(stable[-1]['mid'],release[0]['mid'])
+    # Measure retreat before any subsequent approach.
+    retreat=window(times['retreat'],times['retreat']+300_000_000) if sorting else stable
+    separation=math.dist(retreat[-1]['mid'],release[0]['mid'])
     if separation<TASK['min_verified_lift']: raise ValueError('Insufficient measured retreat')
     return dict(lift_m=lift,relative_drift_m=drift,relative_rotation_rad=angular_slip,
                 initial=initial['block'],final=stable[-1]['block'],retreat_m=separation,
@@ -66,25 +69,63 @@ def evaluate(samples,events,size):
                 stability_s=(stable[-1]['t']-stable[0]['t'])*1e-9,samples=len(samples))
 
 
+def score_sort(rows, events, size, bins):
+    # Score the first payload through the end of the second placement.
+    results = {}
+    previous = 0
+    for color, center in bins.items():
+        subset = [e for e in events if e.get('color') == color]
+        acquisition = next((e for e in subset if e['event'] == 'acquired'), None)
+        if not acquisition or not previous < acquisition['stamp_ns'] <= acquisition['sim_ns']:
+            raise ValueError('Missing fresh acquisition for ' + color)
+        stages = {e['label']: e['checks'] for e in subset if e['event'] == 'execute_requested'}
+        required = {'approach','pregrasp','descend','lift','carry','place','retreat'}
+        if not required <= stages.keys() or min(stages.values()) <= 0:
+            raise ValueError('Incomplete checked stages for ' + color)
+        if not any(e['event']=='grasp' and e['mode']=='contact' for e in subset):
+            raise ValueError('No contact grasp for ' + color)
+        samples = [dict(t=r['t'], mid=r['mid'], pad_q=r['pad_q'],
+                        block=r[color]['position'], block_q=r[color]['orientation']) for r in rows]
+        try:
+            metrics = evaluate(samples, subset, size, center)
+        except (ValueError, KeyError) as exc:
+            raise ValueError(f'{color}: {exc}') from exc
+        previous = max(e['sim_ns'] for e in subset if e['event']=='cycle_complete'
+                       or (e['event']=='settled' and e['label']=='camera_clear'))
+        results[color] = dict(metrics, bin=center, stamp_ns=acquisition['stamp_ns'],
+                              method='contact', checked_states=stages, released=True, stable_inside=True)
+    return results
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--run-dir',type=Path,required=True)
     parser.add_argument('--timeout',type=float,default=540.)
+    parser.add_argument('--sort',action='store_true')
     args=parser.parse_args()
+    if args.sort:
+        from manipulation_scene import BINS
+    names = ['left_pad','right_pad','block_red'] + (['block_green'] if args.sort else [])
     folder=args.run_dir
     lock=threading.Lock()
     rows=[]
     def receive(msg):
         t=msg.header.stamp.sec*10**9+msg.header.stamp.nsec
-        poses={p.name:p for p in msg.pose if p.name in ('block_red','left_pad','right_pad')}
-        if len(poses)!=3: return
+        poses={p.name:p for p in msg.pose if p.name in names}
+        if len(poses)!=len(names): return
         def pos(p): return [getattr(p.position,k) for k in 'xyz']
         def quat(p): return [getattr(p.orientation,k) for k in 'xyzw']
         left,right,obj=[poses[k] for k in ('left_pad','right_pad','block_red')]
         with lock:
             if rows and t-rows[-1]['t']<40_000_000: return
-            rows.append(dict(t=t,block=pos(obj),block_q=quat(obj),pad_q=quat(left),
-                             mid=((np.array(pos(left))+pos(right))/2).tolist()))
+            row = dict(t=t, pad_q=quat(left), mid=((np.array(pos(left))+pos(right))/2).tolist())
+            if args.sort:
+                for color in BINS:
+                    model = poses['block_'+color]
+                    row[color] = dict(position=pos(model), orientation=quat(model))
+            else:
+                row.update(block=pos(obj),block_q=quat(obj))
+            rows.append(row)
     node=Node()
     result={'status':'FAIL'}
     events=[]
@@ -107,10 +148,13 @@ def main():
                     if '"event": "feedback"' not in line:
                         events.append(json.loads(line))
             if events and events[-1]['event']=='FAIL': raise RuntimeError(events[-1]['reason'])
-            if events and events[-1]['event']=='cycle_complete' and rows and rows[-1]['t']>events[-1]['sim_ns']+1e9:
+            if events and events[-1]['event']==('sort_complete' if args.sort else 'cycle_complete') and rows and rows[-1]['t']>events[-1]['sim_ns']+1e9:
                 with lock: samples=list(rows)
                 size=json.loads((ROOT/'config/camera.json').read_text())['block_size']
-                result.update(evaluate(samples,events,size))
+                if args.sort:
+                    result['objects'] = score_sort(samples, events, size, BINS)
+                else:
+                    result.update(evaluate(samples,events,size))
                 result['status']='PASS'
                 break
         else: raise TimeoutError('Observer wall deadline')

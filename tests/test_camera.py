@@ -49,3 +49,26 @@ def test_clipped_square_merged_blank():
     for a,b in [((0,35),(70,65)),((100,100),(150,150)),((200,200),(335,230))]:
         cv2.rectangle(image,a,b,(0,0,255),-1)
     assert detect(image,CFG)==[]
+
+
+def test_sort_spawn_envelopes_fit_roi_and_clear_obstacles():
+    from manipulation_scene import workcell
+    config=json.loads((ROOT/'config/sorting.json').read_text())
+    radius=math.hypot(*CAM['block_size'][:2])/2
+    focal=CAM['width']/2/math.tan(CAM['horizontal_fov']/2)
+    scale=focal/(CAM['position'][2]-.32)
+    left,top,right,bottom=CFG['roi']
+    red,green=config['spawn'].values()
+    assert red[1][0]-green[1][1] > 2*radius+.035
+    for xs,ys,_ in (red,green):
+        for x in xs:
+            for y in ys:
+                u=CAM['width']/2-(y-CAM['position'][1])*scale
+                v=CAM['height']/2-(x-CAM['position'][0])*scale
+                assert min(u-left,right-u,v-top,bottom-v)>radius*scale
+                for box in workcell(True)['objects']:
+                    if box['id']=='visionpick_table':
+                        continue
+                    assert any(abs(a-b)>size/2+radius+CAM['clearance']
+                               for a,b,size in zip((x,y),box['pose'],box['dimensions']))
+    assert len({o['id'] for o in workcell(True)['objects']})==12

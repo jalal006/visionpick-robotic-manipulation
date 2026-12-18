@@ -1,4 +1,4 @@
-"""One observed block, one contact grasp and one fixed destination."""
+"""Camera-guided contact placement with optional two-color sorting."""
 import argparse
 from contextlib import contextmanager
 import fcntl
@@ -24,8 +24,8 @@ from workcell_logic import ROOT
 from workcell_runtime import GazeboScene, xyz, quaternion
 from verify_workcell import PlanRejected, WorkcellVerifier
 from verify_jaws import Jaws
-from manipulation_scene import TASK, workcell
-from pick_geometry import StableTarget, wrist_goal
+from manipulation_scene import BINS, TASK, workcell
+from pick_geometry import StableScene, StableTarget, wrist_goal
 
 PADS=['left_pad','right_pad']
 PAYLOAD='red_payload'
@@ -39,11 +39,18 @@ def pose_at(point,quat):
 
 
 class Cycle(WorkcellVerifier):
-    def __init__(self,log):
-        super().__init__(workcell(),log)
+    def __init__(self,log,sorting=False):
+        self.sorting = sorting
+        self.color = 'red'
+        self.stage = 'prepare'
+        self.occupancy = {}
+        self.guard_contact = False
+        self.last_clock = 0
+        super().__init__(workcell(sorting),log)
         self.args.controller='scaled_joint_trajectory_controller'
         self.size=json.loads((ROOT/'config/camera.json').read_text())['block_size']
         self.targets=StableTarget(self.size,TASK['pick_bounds'])
+        self.bounds=json.loads((ROOT/'config/camera.json').read_text())['bounds']
         self.detect=self.create_subscription(Detection3DArray,'/visionpick/localization/detections_3d',
             lambda msg:self.targets.observe(msg,self.get_clock().now().nanoseconds),qos_profile_sensor_data)
         self.jaws=Jaws(self)
@@ -51,15 +58,35 @@ class Cycle(WorkcellVerifier):
         self.contact_stamp = 0
         self.bilateral_stamp = 0
         self.bilateral_received = 0.
-        self.contact_sub = self.create_subscription(
-            Contacts, '/visionpick/payload_contacts', self.on_contact,
+        self.contacts = [self.create_subscription(
+            Contacts, '/visionpick/payload_contacts'+('_'+c if sorting else ''),
+            lambda msg, color=c: self.on_contact(msg, color),
             QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT))
+            for c in (BINS if sorting else ['red'])]
         self.holding=False
 
-    def on_contact(self, msg):
+    def event(self,kind,**data):
+        if self.sorting and kind != 'feedback':
+            data.update(color=self.color, stage=self.stage)
+        super().event(kind,**data)
+
+    def wait(self,condition,timeout,label):
+        def checked():
+            now = self.get_clock().now().nanoseconds
+            if now < self.last_clock:
+                raise RuntimeError('Simulation clock rewound')
+            self.last_clock = now
+            if self.guard_contact and now-self.bilateral_stamp >= 400_000_000:
+                raise RuntimeError('Lost selected payload contact')
+            return condition()
+        return super().wait(checked if self.sorting else condition,timeout,label)
+
+    def on_contact(self, msg, color='red'):
+        if color != getattr(self,'color','red'):
+            return
         stamp = msg.header.stamp.sec * 10**9 + msg.header.stamp.nanosec
         self.contact_stamp = stamp
-        block = 'block_red::body::block_collision'
+        block = f'block_{color}::body::block_collision'
         others = set()
         for pair in msg.contacts:
             names = (pair.collision1.name, pair.collision2.name)
@@ -100,7 +127,7 @@ class Cycle(WorkcellVerifier):
             raise RuntimeError('MoveIt scene update failed')
 
     def object(self,frame,pose):
-        obj=CollisionObject(id=PAYLOAD)
+        obj=CollisionObject(id=getattr(self,'color','red')+'_payload')
         obj.header.frame_id=frame
         obj.pose=pose
         obj.primitives=[SolidPrimitive(type=SolidPrimitive.BOX,dimensions=self.size)]
@@ -109,34 +136,43 @@ class Cycle(WorkcellVerifier):
 
     def check_payload(self,attached,expected):
         scene=self.scene()
-        world=[o for o in scene.world.collision_objects if o.id==PAYLOAD]
-        carried=[o for o in scene.robot_state.attached_collision_objects if o.object.id==PAYLOAD]
+        world=[o for o in scene.world.collision_objects if o.id==expected.id]
+        carried=[o for o in scene.robot_state.attached_collision_objects if o.object.id==expected.id]
         if (len(world),len(carried))!=((0,1) if attached else (1,0)):
             raise RuntimeError('Payload readback disagrees with commanded scene transition')
         obj=carried[0].object if attached else world[0]
-        if len(obj.primitives)!=1 or not np.allclose(obj.primitives[0].dimensions,self.size):
+        if (len(obj.primitives)!=1 or obj.primitives[0].type!=SolidPrimitive.BOX
+                or len(obj.primitive_poses)!=1 or obj.meshes or obj.planes
+                or not np.allclose(xyz(obj.primitive_poses[0].position),[0,0,0])
+                or not np.allclose(quaternion(obj.primitive_poses[0].orientation),[0,0,0,1])
+                or not np.allclose(obj.primitives[0].dimensions,expected.primitives[0].dimensions)):
             raise RuntimeError('Payload size readback failed')
         reference=expected.pose
         if (obj.header.frame_id!=expected.header.frame_id or
                 math.dist(xyz(obj.pose.position),xyz(reference.position))>.001 or
                 abs(np.dot(quaternion(obj.pose.orientation),quaternion(reference.orientation)))<.9999):
             raise RuntimeError(f'Payload readback mismatch: expected {expected.header.frame_id} {reference}, got {obj.header.frame_id} {obj.pose}')
-        self.event('scene_payload',attached=attached,frame=obj.header.frame_id,
+        self.event('scene_payload',payload=obj.id,attached=attached,frame=obj.header.frame_id,
                    position=xyz(obj.pose.position),dimensions=list(obj.primitives[0].dimensions))
         if attached and carried[0].link_name!='grasp_tcp':
             raise RuntimeError('Payload attached to wrong link')
+
+    def verify_occupancy(self):
+        for obj in self.occupancy.values():
+            self.check_payload(False,obj)
 
     @contextmanager
     def allow_contact(self,links):
         original=self.scene().allowed_collision_matrix
         from copy import deepcopy
         matrix=deepcopy(original)
-        for link in [PAYLOAD,*links]:
+        payload = self.color+'_payload'
+        for link in [payload,*links]:
             if link not in matrix.entry_names:
                 matrix.entry_names.append(link)
                 for row in matrix.entry_values: row.enabled.append(False)
                 matrix.entry_values.append(AllowedCollisionEntry(enabled=[False]*len(matrix.entry_names)))
-        i=matrix.entry_names.index(PAYLOAD)
+        i=matrix.entry_names.index(payload)
         for link in links:
             j=matrix.entry_names.index(link)
             matrix.entry_values[i].enabled[j]=matrix.entry_values[j].enabled[i]=True
@@ -174,6 +210,9 @@ class Cycle(WorkcellVerifier):
         return q
 
     def segment(self,label,point,yaw,alternate=False):
+        self.stage=label
+        if getattr(self,'sorting',False):
+            self.verify_occupancy()
         start_q=self.fresh()
         candidates = [yaw, yaw + math.pi] if alternate else [yaw]
         # OMPL can return an invalid path for both wrist choices from parked.
@@ -206,6 +245,12 @@ class Cycle(WorkcellVerifier):
         first=jt.points[0].positions
         if any(abs(q-first[jt.joint_names.index(j)])>.005 for j,q in zip(self.joints,start)):
             raise RuntimeError('Arm drifted before execution')
+        if self.sorting:
+            self.verify_occupancy()
+            if label != 'camera_clear':
+                self.check_payload(self.holding,self.active_box)
+        if self.guard_contact and not self.fresh_bilateral():
+            raise RuntimeError('No fresh contact before '+label)
         goal=ExecuteTrajectory.Goal(trajectory=traj,controllers=[self.args.controller])
         self.event('execute_requested',label=label,point=point,yaw=candidate,checks=checks)
         self.gazebo.check_contacts()
@@ -244,19 +289,67 @@ class Cycle(WorkcellVerifier):
         self.scene_boxes()
         self.gazebo=GazeboScene(self.config)
         self.gazebo.check_publishers()
-        self.targets.frames.clear()
-        self.wait(lambda:self.targets.get(self.get_clock().now().nanoseconds) is not None,12,
-                  'No stable fresh unique camera target')
-        stamp,(x,y,z,yaw)=self.targets.get(self.get_clock().now().nanoseconds)
-        self.event('acquired',stamp_ns=stamp,point=[x,y,z],yaw=yaw,destination=TASK['tray_center'])
+        destinations = BINS if self.sorting else {'red':TASK['tray_center']}
+        for index,(color,center) in enumerate(destinations.items()):
+            self.color = color
+            self.contact_stamp = self.bilateral_stamp = 0
+            self.stage = 'acquire'
+            if self.sorting:
+                self.scene_boxes()
+                self.verify_occupancy()
+                after = self.get_clock().now().nanoseconds
+                self.targets = StableScene(list(destinations)[index:],self.size,self.bounds,after)
+            else:
+                self.targets.frames.clear()
+            self.wait(lambda:self.targets.get(self.get_clock().now().nanoseconds) is not None,12,
+                      'No stable fresh unique camera target')
+            result = self.targets.get(self.get_clock().now().nanoseconds)
+            if result is None:
+                raise RuntimeError('Observation expired before selection')
+            stamp, observed = result
+            if self.sorting:
+                self.event('scene_acquired',stamp_ns=stamp,after_ns=after,observations=observed)
+                for name,(x,y,z,angle) in observed.items():
+                    box=self.object(self.frame,pose_at([x,y,z],Rotation.from_euler('z',angle).as_quat()))
+                    box.id=name+'_payload'
+                    self.occupancy[name]=box
+                self.update(world=[self.occupancy[name] for name in observed])
+                self.verify_occupancy()
+                self.active_box=self.occupancy.pop(color)
+                observed=observed[color]
+            self.place_one(stamp,observed,center,blocked)
+            if self.sorting and index == 0:
+                self.segment('camera_clear',[.47,-.32,.56],observed[3],True)
+        if self.sorting:
+            self.verify_occupancy()
+            self.scene_boxes()
+            self.event('sort_complete')
+
+    def place_one(self,stamp,observed,center,blocked):
+        x,y,z,yaw=observed
+        self.event('acquired',stamp_ns=stamp,point=[x,y,z],yaw=yaw,destination=center)
         if not self.executor_client.wait_for_server(timeout_sec=5): raise RuntimeError('Missing arm executor')
         wrist,tcp=[p.pose for p in self.fk(self.fresh(),[self.tip,'grasp_tcp'])]
         rot=Rotation.from_quat(quaternion(wrist.orientation))
         self.offset=rot.inv().apply(np.array(xyz(tcp.position))-xyz(wrist.position))
         self.relative=rot.inv()*Rotation.from_quat(quaternion(tcp.orientation))
-        obj=self.object(self.frame,pose_at([x,y,z],Rotation.from_euler('z',yaw).as_quat()))
-        self.update(world=[obj])
-        self.check_payload(False,obj)
+        if not self.sorting:
+            obj=self.object(self.frame,pose_at([x,y,z],Rotation.from_euler('z',yaw).as_quat()))
+            self.update(world=[obj])
+            self.check_payload(False,obj)
+        if self.sorting:
+            # Reject an unreachable image target before any arm or jaw command.
+            self.stage='preflight'
+            for angle in (yaw,yaw+math.pi):
+                try:
+                    self.ik([x,y,z+TASK['lift_height']],angle)
+                    self.ik([x,y,z],angle)
+                    break
+                except RuntimeError as exc:
+                    if not str(exc).startswith('No '): raise
+                    self.event('candidate_rejected',label='preflight',yaw=angle,reason=str(exc))
+            else:
+                raise RuntimeError('No reachable pickup orientation')
         if blocked:
             self.event('injected_unreachable',target=[3.,0.,1.])
             self.segment('injected_unreachable',[3.,0.,1.],yaw,True)
@@ -270,50 +363,67 @@ class Cycle(WorkcellVerifier):
         self.segment('descend',[x,y,z],yaw)
         with self.allow_contact(PADS+['visionpick_table']):
             self.bilateral_stamp = 0
+            self.stage='close'
+            self.holding=True  # Conservative until a confirmed release.
             close=self.jaws.command(.004,contact=True)
             self.event('jaws_closed',**close)
             self.wait(self.fresh_bilateral,3,
                       'Missing simultaneous bilateral block contact')
             if not .026<close['opening']<.039: raise RuntimeError('Measured contact aperture outside grasp gate')
-            self.holding=True
+            self.guard_contact=self.sorting
             self.event('grasp',mode='contact',contact_stamp_ns=self.bilateral_stamp,
                        pad_contact_age_s={p:time.monotonic()-self.bilateral_received for p in PADS},**close)
             att=AttachedCollisionObject(link_name='grasp_tcp',touch_links=PADS)
             att.object=self.object('grasp_tcp',pose_at([0,0,0],[1,0,0,0]))
             self.update(attached=[att])
+            self.active_box=att.object
             self.check_payload(True,att.object)
             self.segment('lift',[x,y,z+lift],yaw)
         # Wait at the settled lift pose for a new bilateral sample before carry.
         lift_stamp = self.get_clock().now().nanoseconds
         self.wait(lambda: self.bilateral_stamp >= lift_stamp and self.fresh_bilateral(),
                   2, 'No fresh bilateral contact at the settled lift pose')
-        tx,ty=TASK['tray_center']
+        tx,ty=center
         place_z=z+TASK['floor_thickness']+.001
         self.segment('carry',[tx,ty,place_z+lift],yaw)
-        with self.allow_contact(PADS+['visionpick_tray_floor']):
+        floor='visionpick_'+self.color+'_floor' if self.sorting else 'visionpick_tray_floor'
+        with self.allow_contact(PADS+[floor]):
             self.segment('place',[tx,ty,place_z],yaw)
+            self.stage='release'
+            self.guard_contact=False
             self.event('release',**self.jaws.command(.024))
             self.holding=False
             att.object.operation=CollisionObject.REMOVE
             placed=self.object(self.frame,pose_at([tx,ty,place_z],Rotation.from_euler('z',yaw).as_quat()))
             self.update(world=[placed],attached=[att])
+            self.active_box=placed
             self.check_payload(False,placed)
         self.segment('retreat',[tx,ty,place_z+lift],yaw)
+        if self.sorting:
+            # Enclose every yaw plus the allowed center error after clearing the jaws.
+            span=math.hypot(*self.size[:2])+2*TASK['placement_tolerance']
+            placed.primitives[0].dimensions=[span,span,self.size[2]+.006]
+            placed.pose.orientation=pose_at([0,0,0],[0,0,0,1]).orientation
+            self.update(world=[placed])
+            self.occupancy[self.color]=placed
+            self.verify_occupancy()
         self.event('cycle_complete')
 
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--inject-unreachable',action='store_true')
+    parser.add_argument('--sort',action='store_true')
     parser.add_argument('--log',required=True)
     args=parser.parse_args()
     with (ROOT/'logs/motion.lock').open('w') as lock, open(args.log,'x') as log:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         rclpy.init()
-        node=Cycle(log)
+        node=Cycle(log,args.sort)
         try:
             node.cycle(args.inject_unreachable)
         except Exception as exc:
+            node.guard_contact=False
             node.monitor_execution=False
             if node.goal and node.goal.accepted:
                 try: node.result(node.goal.cancel_goal_async(),2)

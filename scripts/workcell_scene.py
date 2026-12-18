@@ -10,6 +10,7 @@ from workcell_runtime import WorkcellClient, GazeboScene
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--manipulate", action="store_true")
+    parser.add_argument("--sort", action="store_true")
     args = parser.parse_args()
     (ROOT/'logs').mkdir(exist_ok=True)
     with (ROOT/'logs/motion.lock').open('w') as lock, (ROOT/'logs/workcell-scene.jsonl').open('w') as log:
@@ -20,7 +21,7 @@ def main():
             config = load_config()
             if args.manipulate:
                 from manipulation_scene import workcell
-                config = workcell()
+                config = workcell(args.sort)
             node = WorkcellClient(config, log, setup=True)
             if args.manipulate:
                 node.args.controller = "scaled_joint_trajectory_controller"

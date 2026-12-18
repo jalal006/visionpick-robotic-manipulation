@@ -32,12 +32,12 @@ def layout(config, seed, empty=False):
     return blocks
 
 
-def generate(seed, empty, calibration=False, manipulate=False):
+def generate(seed, empty, calibration=False, manipulate=False, sorting=False, case="normal"):
     config = json.loads((ROOT/'config/camera.json').read_text())
     workcell = load_config()
     if manipulate:
         from manipulation_scene import TASK, workcell as task_workcell
-        workcell = task_workcell()
+        workcell = task_workcell(sorting)
     root = ET.fromstring(world_xml(workcell))
     world = root.find('world')
     plugin = ET.SubElement(world,'plugin',filename='gz-sim-sensors-system',name='gz::sim::systems::Sensors')
@@ -63,6 +63,15 @@ def generate(seed, empty, calibration=False, manipulate=False):
         xmin,xmax,ymin,ymax = TASK["pick_bounds"]
         blocks = [] if empty else [dict(color="red", x=rng.uniform(xmin,xmax),
                                         y=rng.uniform(ymin,ymax), yaw=rng.uniform(-1.3,1.3))]
+    if sorting and not empty:
+        spec = json.loads((ROOT/'config/sorting.json').read_text())
+        blocks = []
+        rng = random.Random(seed)
+        for color, region in spec['spawn'].items():
+            x,y,yaw = (rng.uniform(*limits) for limits in region)
+            if case == 'unreachable' and color == 'red':
+                x = .99
+            blocks.append(dict(color=color,x=x,y=y,yaw=yaw))
     table=next(o for o in workcell['objects'] if o['id']=='visionpick_table')
     z=table['pose'][2]+(table['dimensions'][2]+config['block_size'][2])/2
     if calibration:
@@ -102,7 +111,7 @@ def generate(seed, empty, calibration=False, manipulate=False):
         ET.SubElement(box,'size').text=' '.join(map(str,config['block_size']))
         material=ET.SubElement(visual,'material')
         for tag in ('ambient','diffuse'):
-            ET.SubElement(material,tag).text=COLORS[b['color']]
+            ET.SubElement(material,tag).text=COLORS['red' if case == 'ambiguous' else b['color']]
         ET.SubElement(material,'specular').text='0 0 0 1'
     (ROOT/'logs/camera-layout.json').write_text(json.dumps(dict(seed=seed,blocks=blocks),indent=2))
     return ET.tostring(root,encoding='unicode')

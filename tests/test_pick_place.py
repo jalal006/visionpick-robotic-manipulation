@@ -184,3 +184,91 @@ def test_approach_replanning_is_bounded_and_plan_only():
     with pytest.raises(PlanRejected):
         Cycle.segment(node, 'approach', [.47, -.32, .56], .5, True)
     assert attempts == [.5, .5 + math.pi] * 2
+
+
+def pair(stamp):
+    msg = observation(stamp)
+    green = observation(stamp).detections[0]
+    green.results[0].hypothesis.class_id = 'green'
+    green.bbox.center.position.y = -.35
+    msg.detections.append(green)
+    return msg
+
+
+@pytest.mark.parametrize('bad', ['duplicate', 'missing', 'stale', 'clutter', 'gap', 'repeat', 'yaw'])
+def test_sort_requires_complete_stable_scene(bad):
+    from pick_geometry import StableScene
+    scene = StableScene(['red', 'green'], SIZE, [.69,1.05,-.45,-.13], 0)
+    for stamp in range(200_000_000, 1_000_000_000, 200_000_000):
+        scene.observe(pair(stamp), stamp)
+    assert scene.get(stamp)[1]['green'][1] == -.35
+    msg = pair(stamp + 200_000_000)
+    now = stamp + 200_000_000
+    if bad == 'duplicate': msg.detections[1].results[0].hypothesis.class_id = 'red'
+    if bad == 'missing': msg.detections.pop()
+    if bad == 'stale': now += 800_000_000
+    if bad == 'clutter': msg.detections[1].bbox.center.position.y = -.22
+    if bad == 'gap': msg = pair(now + 200_000_000); now += 200_000_000
+    if bad == 'repeat': msg = pair(stamp)
+    if bad == 'yaw': msg.detections[1].bbox.center.orientation = observation(now,1.).detections[0].bbox.center.orientation
+    scene.observe(msg, now)
+    assert scene.get(now) is None
+
+
+def test_second_pick_excludes_observations_before_clearance():
+    from pick_geometry import StableScene
+    scene = StableScene(['green'], SIZE, [.69,1.05,-.45,-.13], 10**9)
+    for stamp in range(10**9, 2*10**9, 200_000_000):
+        msg = pair(stamp)
+        msg.detections.pop(0)
+        scene.observe(msg, stamp)
+        assert bool(scene.get(stamp)) == (stamp == 1_800_000_000)
+
+
+def test_mixed_contact_cannot_authorize_grasp():
+    from types import SimpleNamespace
+    from ros_gz_interfaces.msg import Contact, Contacts
+    from pick_place import Cycle
+    state = SimpleNamespace(color='green', bilateral_stamp=0)
+    msg = Contacts()
+    msg.header.stamp.sec = 1
+    for side,color in [('left','red'), ('right','green')]:
+        contact = Contact()
+        contact.collision1.name = f'block_{color}::body::block_collision'
+        contact.collision2.name = f'ur::{side}_pad::collision'
+        msg.contacts.append(contact)
+    Cycle.on_contact(state,msg,'green')
+    assert state.bilateral_stamp == 0
+    msg.contacts[0].collision1.name = msg.contacts[1].collision1.name
+    Cycle.on_contact(state,msg,'red')
+    assert state.bilateral_stamp == 0
+    Cycle.on_contact(state,msg,'green')
+    assert state.bilateral_stamp == 10**9
+
+
+def test_sort_occupancy_survives_attachment():
+    from types import SimpleNamespace
+    from pick_place import Cycle, pose_at
+    from moveit_msgs.msg import PlanningScene, AttachedCollisionObject
+    scene = PlanningScene()
+    node = SimpleNamespace(size=SIZE, scene=lambda: scene, event=lambda *a,**kw: None)
+    green = Cycle.object(node,'world',pose_at([.71,-.3,.31],[0,0,0,1]))
+    green.id = 'green_payload'
+    red = Cycle.object(node,'grasp_tcp',pose_at([0,0,0],[1,0,0,0]))
+    scene.robot_state.attached_collision_objects=[AttachedCollisionObject(link_name='grasp_tcp',object=red)]
+    scene.world.collision_objects=[green]
+    node.occupancy={'green':green}
+    node.check_payload=lambda *args: Cycle.check_payload(node,*args)
+    Cycle.verify_occupancy(node)
+    scene.world.collision_objects=[]
+    with pytest.raises(RuntimeError): Cycle.verify_occupancy(node)
+
+
+def test_wrong_bin_and_late_displacement_fail():
+    from manipulation_scene import BINS
+    rows,events=trial()
+    with pytest.raises(ValueError,match='tray'):
+        evaluate(rows,events,SIZE,BINS['green'])
+    rows[-1]['block'][:2]=BINS['green']
+    with pytest.raises(ValueError,match='tray'):
+        evaluate(rows,events,SIZE,BINS['red'])

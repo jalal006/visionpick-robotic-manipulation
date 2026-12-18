@@ -25,16 +25,20 @@ def generate_launch_description():
         localize = LaunchConfiguration("localize").perform(context) == "true"
         calibration = LaunchConfiguration("calibration").perform(context) == "true"
         camera = LaunchConfiguration("camera").perform(context) == "true"
+        sorting = LaunchConfiguration("sort").perform(context) == "true"
+        case = LaunchConfiguration("sort_case").perform(context)
+        if sorting and not manipulate or case != 'normal' and not sorting:
+            raise ValueError("Sorting requires manipulate:=true and sort:=true")
         if manipulate and (not camera or not localize or calibration):
             raise ValueError("Manipulation requires camera and localization in a normal scene")
         if LaunchConfiguration("camera").perform(context) == "false":
             if localize or calibration:
                 raise ValueError("Enable camera:=true for localization or calibration")
             world.write_text(world_xml(load_config()))
-            return stack(False)
+            return stack(False, False)
         from camera_scene import generate
         world.write_text(generate(int(LaunchConfiguration("seed").perform(context)),
-                                  LaunchConfiguration("empty").perform(context) == "true", calibration, manipulate))
+                                  LaunchConfiguration("empty").perform(context) == "true", calibration, manipulate, sorting, case))
         config=json.loads((ROOT/'config/camera.json').read_text())
         mount=config['mount']
         def fixed(parent, child, xyz, rpy):
@@ -52,11 +56,11 @@ def generate_launch_description():
         if localize:
             nodes.append(ExecuteProcess(cmd=["python3", str(ROOT/"scripts/localize_blocks.py"),
                                              "--ros-args","-p","use_sim_time:=true"],output="screen"))
-        return nodes + stack(manipulate)
+        return nodes + stack(manipulate, sorting)
     def include(package, filename, arguments):
         path = Path(get_package_share_directory(package)) / "launch" / filename
         return IncludeLaunchDescription(PythonLaunchDescriptionSource(str(path)), launch_arguments=arguments.items())
-    def stack(manipulate):
+    def stack(manipulate, sorting):
         control = {"ur_type":"ur5e", "world_file":str(world), "launch_rviz":"false",
                    "gazebo_gui":LaunchConfiguration("gui")}
         extra = []
@@ -64,16 +68,18 @@ def generate_launch_description():
             from manipulation_scene import controller_file, robot_description
             controllers = controller_file()
             control.update(description_file=robot_description(controllers), controllers_file=controllers)
-            contact_topic = "/world/visionpick_workcell/model/block_red/link/body/sensor/payload_contacts/contact"
-            extra.append(Node(package="ros_gz_bridge", executable="parameter_bridge",
-                              name="payload_contact_bridge",
-                              arguments=[contact_topic+"@ros_gz_interfaces/msg/Contacts[gz.msgs.Contacts"],
-                              remappings=[(contact_topic, "/visionpick/payload_contacts")],
-                              parameters=[{"use_sim_time": True}]))
+            for color in (["red", "green"] if sorting else ["red"]):
+                contact_topic = f"/world/visionpick_workcell/model/block_{color}/link/body/sensor/payload_contacts/contact"
+                suffix = "_"+color if sorting else ""
+                extra.append(Node(package="ros_gz_bridge", executable="parameter_bridge",
+                                  name="payload_contact_bridge"+suffix,
+                                  arguments=[contact_topic+"@ros_gz_interfaces/msg/Contacts[gz.msgs.Contacts"],
+                                  remappings=[(contact_topic, "/visionpick/payload_contacts"+suffix)],
+                                  parameters=[{"use_sim_time": True}]))
             extra.append(Node(package="controller_manager", executable="spawner",
                               arguments=["jaw_controller","-c","/controller_manager",
                                          "--controller-manager-timeout","90"]))
-        setup = ExecuteProcess(cmd=["python3", str(ROOT / "scripts/workcell_scene.py"), *(["--manipulate"] if manipulate else [])], output="screen")
+        setup = ExecuteProcess(cmd=["python3", str(ROOT / "scripts/workcell_scene.py"), *(["--manipulate"] if manipulate else []), *(["--sort"] if sorting else [])], output="screen")
         def checked_setup(event, context):
             if event.returncode != 0:
                 raise RuntimeError('Workcell scene setup failed; see WORKCELL SCENE FAILED above')
@@ -89,6 +95,8 @@ def generate_launch_description():
         DeclareLaunchArgument("calibration", default_value="false", choices=["true","false"]),
         DeclareLaunchArgument("manipulate", default_value="false", choices=["true","false"]),
         DeclareLaunchArgument("localize", default_value="false", choices=["true","false"]),
+        DeclareLaunchArgument("sort", default_value="false", choices=["true","false"]),
+        DeclareLaunchArgument("sort_case", default_value="normal", choices=["normal","ambiguous","unreachable"]),
         DeclareLaunchArgument("seed", default_value="7"),
         OpaqueFunction(function=configure),
     ])

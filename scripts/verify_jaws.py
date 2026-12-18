@@ -74,11 +74,14 @@ class Jaws:
 def main():
     from workcell_runtime import WorkcellClient, xyz
     from manipulation_scene import workcell
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--sort", action="store_true")
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     with (ROOT/'logs/motion.lock').open('w') as lock, (ROOT/'logs'/f'jaw-check-{stamp}.jsonl').open('x') as log:
         fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
         rclpy.init()
-        node=WorkcellClient(workcell(),log)
+        node=WorkcellClient(workcell(parser.parse_args().sort),log)
         try:
             node.args.controller='scaled_joint_trajectory_controller'
             node.prepare()
