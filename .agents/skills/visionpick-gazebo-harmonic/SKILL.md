@@ -13,4 +13,4 @@ Camera mode adds the Ogre2 Sensors system and one-way image/info bridge to the s
 
 The calibration:=true camera scene substitutes five different-sized landmarks for the evaluation blocks. For a frame mismatch, trace the SDF sensor gz_frame_id through the bridge and the configured mount through the two static transforms. Compare the landed pixel centroids with scripts/verify_calibration.py.
 
-With camera, localization and manipulation enabled, confirm the dynamic block, fixed tray and both active trajectory controllers. The payload contact sensor supplies grasp feedback. Gazebo dynamic poses are reserved for the independent evaluator. Use a fresh launch for each pick.
+With camera, localization and manipulation enabled, confirm the dynamic block, fixed tray and both active trajectory controllers. The payload contact sensor supplies grasp feedback. Gazebo dynamic poses are reserved for the independent evaluator. Use a fresh launch per scene. With sort:=true verify two fixed bins, two dynamic bodies and separate payload_contacts_red and payload_contacts_green bridges. Keep the same world alive for both picks.

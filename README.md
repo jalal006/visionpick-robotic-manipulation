@@ -1,6 +1,8 @@
 # VisionPick — Autonomous Camera-Guided Robotic Manipulation
 
-VisionPick uses a rendered Gazebo camera to locate colored blocks on a simulated UR5e worktable. OpenCV detects each block in the image, and ROS 2 TF2 converts its center and long-axis orientation into the robot base frame at image acquisition time. In the localization-only launch the arm stays parked. The optional manipulation launch uses a camera observation to pick up one dynamic red block and place it in a fixed tray.
+VisionPick uses a rendered Gazebo camera to locate colored blocks on a simulated UR5e worktable. OpenCV detects each block in the image, and ROS 2 TF2 converts its center and long-axis orientation into the robot base frame at image acquisition time. In the localization-only launch the arm stays parked. The optional manipulation launch uses a camera observation to pick up one dynamic red block and place it in a fixed tray. With sorting enabled the arm picks red first, returns to a camera-clear pose, then locates green again and delivers it to its own bin.
+
+**Milestone 6 · Local verification.** The observer confirmed four placements across two scenes, including one GUI run. Duplicate colors and an unreachable red block each stopped before arm execution. [Two-terminal commands and results](docs/MILESTONE_06_VERIFICATION.md)
 
 **Seed 26 follow-up.** Six fresh observed placements passed on the revised pads, three per GUI setting. One additional launch timed out before scene readiness. [Follow-up results and replay](docs/MILESTONE_05_VERIFICATION.md#december-13--seed-26-repeatability)
 
@@ -18,7 +20,18 @@ bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulat
 
 In the second terminal run `bash scripts/run_pick_place.sh`. The client grasps the block using simulated pad contact. An independent Gazebo observer measures lift, retention, release and placement inside the tray. Use `gui:=true` to watch the robot. Stop the launcher with Ctrl+C before changing seeds. [Owner test and measured results](docs/MILESTONE_05_VERIFICATION.md)
 
-Multi-object sorting, expanded failure coverage and the 30-scene benchmark are future work.
+## Sort red and green
+
+For the GUI replay, use two sourced terminals as above. Wait for `SCENE_READY` between commands.
+
+```bash
+# Terminal 1
+bash scripts/launch_workcell.sh gui:=true camera:=true localize:=true manipulate:=true sort:=true seed:=62
+# Terminal 2
+python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort
+```
+
+Look for `sort_complete`, two verified objects and `client_exit=0 observer_exit=0`. Use a fresh launch with `gui:=false` and `seed:=61` for the server-only scene. The 30-scene benchmark and release packaging remain future work.
 
 ## Run Milestone 4 localization
 
@@ -189,7 +202,7 @@ For the RViz procedure and passive evidence recorder, see
 | 3 | Rendered RGB and colored-block detections in pixels | Published |
 | 4 | Calibration and TF2 robot-base localization | Published |
 | 5 | Single-block simulated contact grasp and placement | Published · [verification](docs/MILESTONE_05_VERIFICATION.md) |
-| 6 | Multi-object sorting, placement verification and safe failures | Planned |
+| 6 | Multi-object sorting, placement verification and safe failures | Local · [verification](docs/MILESTONE_06_VERIFICATION.md) |
 | 7 | Benchmark on at least 30 seeded scenes | Planned |
 | 8 | Final demo, documentation and CI packaging | Planned |
 
@@ -204,8 +217,7 @@ Raw logs, screenshots, caches and videos are ignored. The measured tiny direct
 controller errors reflect ideal simulated position control, not real-robot accuracy.
 
 Known upstream limitations include software rendering, shutdown failures, robot-name
-warnings and Gazebo mesh-collision warnings. No physical collision/contact or grasp
-performance is claimed. Follow the shutdown guidance in the environment document.
+warnings and Gazebo mesh-collision warnings. Contact and grasp measurements apply only to simulation. Follow the shutdown guidance in the environment document.
 
 No license has been selected on the owner's behalf. No LICENSE file is included;
 choose a license before inviting reuse. Upstream packages keep their own licenses.

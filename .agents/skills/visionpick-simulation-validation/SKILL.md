@@ -16,3 +16,5 @@ Camera acceptance compares live synchronized images, camera info, detections and
 For Milestone 4, score all four matched frames per seed, report both distinct blocks and total observations, and retain failed motion attempts alongside any fresh retry. See docs/MILESTONE_04_VERIFICATION.md.
 
 For Milestone 5 use the observed single-cycle runner on fresh seeds 25, 26 and 33. Require measured jaw feedback, contact acquisition, lift, carry retention, release, retreat and a passing independent Gazebo placement verdict. Check the empty and injected unreachable cases for zero arm execution requests. See docs/MILESTONE_05_VERIFICATION.md.
+
+For Milestone 6 follow docs/MILESTONE_06_VERIFICATION.md. Check seeds 61 and 62, acquisition after clearance, selected-body contact, both final bin footprints and both process exits. Run the ambiguous and unreachable cases separately and count execution requests. Record startup timeouts separately from observed cycles.

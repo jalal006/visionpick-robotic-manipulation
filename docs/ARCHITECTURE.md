@@ -1,5 +1,35 @@
 # VisionPick architecture
 
+## Milestone 6 · Two sequential contact placements
+
+```mermaid
+flowchart TD
+    Config[sorting.json] -->|Spawn regions and seed input| World[camera_scene.py]
+    Config -->|Bin centers| Boxes[manipulation_scene.py]
+    Boxes --> World
+    Boxes --> Scene[MoveIt planning scene]
+    World --> Sim[Gazebo blocks and bins]
+    Sim -->|RGB| Vision[OpenCV and stamped TF2 localization]
+    Vision -->|Detection3DArray| Gate[Four fresh frames]
+    Gate -->|Both colors| Red[Pick red and place in red bin]
+    Red --> Clear[Retreat and camera-clear motion]
+    Clear -->|Discard prior observations| Gate
+    Gate -->|Fresh green after clearance| Green[Pick green and place in green bin]
+    Red --> Cycle[Shared checked motion and jaw cycle]
+    Green --> Cycle
+    Cycle <-->|World and attached boxes| Scene
+    Cycle -->|Arm and jaw actions| Sim
+    Sim -->|Selected block contacts and measured joints| Cycle
+    Sim -->|Both block poses and pad poses| Observer[Passive bin verification]
+    Cycle -->|Stamped events| Observer
+```
+
+`sort:=true` adds two payloads to the manipulation mode. The generator alone samples pickup regions. The client uses the ordered bin mapping and camera observations on `/visionpick/localization/detections_3d` with sensor-data QoS. It installs both camera-derived boxes as `red_payload` and `green_payload`. The ROS bridges publish `/visionpick/payload_contacts_red` and `/visionpick/payload_contacts_green`. Both pad pairs must name the selected body in a single sample. Loss of bilateral evidence for 400 ms of simulation time while carrying stops the cycle.
+
+Each selected target gets a collision-aware `/compute_ik` preflight before approach. The pickup IK guess favors the elbow branch used at staging. Plans start at measured joints. The cycle below checks each trajectory and verifies occupancy before execution. Only the selected box attaches in MoveIt. The other remains in the world. The client restores the estimated world box at release, then expands it after retreat to cover arbitrary planar yaw and 18 mm center error. After red, the measured TCP returns to (0.47, −0.32, 0.56) m. Four new frames must contain only green in the pickup view. Its refreshed pose replaces the prior estimate.
+
+The observer reads `/world/visionpick_workcell/dynamic_pose/info` and scores both models independently through the final sample. It uses no control channel. [Sorting checks and failure modes](MILESTONE_06_VERIFICATION.md)
+
 ## Milestone 5 · From a camera observation to a measured placement
 
 ```mermaid

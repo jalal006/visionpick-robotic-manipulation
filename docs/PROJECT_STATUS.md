@@ -1,5 +1,13 @@
 # VisionPick project status
 
+## December 18 · Milestone 6 locally verified
+
+Implementation `562f7cf1805737ccf14eb002e881e2561e549581` on `milestone-6` passed `python3 -m pytest -q` (121 tests) and fresh M1–M5 regression checks. The M4 launch needed one restart after a ROS response timeout before readiness.
+
+With `camera:=true localize:=true manipulate:=true sort:=true`, run `python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort` after scene readiness. Seed 61 server-only and seed 62 GUI both produced two verified placements. Duplicate-color and unreachable scenes exited 1 with zero execution requests. [Commands, attempts and limits](MILESTONE_06_VERIFICATION.md)
+
+GitHub main at inspection was `ebc6aeb`. Owner replay and approval are pending. Startup and shutdown reliability remain open. The next planned measurement is the 30-scene benchmark.
+
 ## December 14 · Milestone 5 follow-up published
 
 Revision `9b30067c228817c2a96bea507e34e12ee2b2d560` passed three observed seed 26 trials each with and without the GUI, server-only seeds 25 and 33, both negative controls, M1–M4 baselines and 109 pytest tests. One additional startup timed out before readiness. Startup reliability remains open. Replay with `bash scripts/run_pick_place.sh` after the jaw check in a fresh manipulation launch. The December 13 verification record is in `1d8031b`. [Commands and all attempts](MILESTONE_05_VERIFICATION.md#december-13--seed-26-repeatability)

@@ -4,7 +4,7 @@ Use the Linux Git checkout in Ubuntu-24.04. On this machine, enter it from Power
 
 ## Environment and build
 
-Run the following from the checkout root in Bash. Source the environment in each terminal. The shipped Milestone 1–5 launchers use the installed Jazzy packages and run the repository's Python utilities directly. There is no package under `src/` to build. The README describes the conditional colcon workflow for a future package.
+Run the following from the checkout root in Bash. Source the environment in each terminal. The shipped Milestone 1–6 launchers use the installed Jazzy packages and run the repository's Python utilities directly. There is no package under `src/` to build. The README describes the conditional colcon workflow for a future package.
 
 ```bash
 source scripts/common.sh
@@ -39,3 +39,7 @@ Use the camera skill and docs/MILESTONE_03_VERIFICATION.md for seeded GUI, serve
 ## Single-block manipulation
 
 Use a fresh `camera:=true localize:=true manipulate:=true` workcell for each trial, then run `bash scripts/run_pick_place.sh` after `SCENE_READY`. The runner subscribes the read-only observer before starting the sole motion client. Check the observer verdict and controller log together. Preserve failed attempts and stop the launcher before changing seeds. See [Milestone 5 verification](docs/MILESTONE_05_VERIFICATION.md).
+
+## Two-color sorting
+
+Use one fresh manipulation launch with `sort:=true` for both picks. Pass `--sort` to the jaw check and runner. Preserve the first bin occupancy, acquire green again after clearance and require the independent two-object verdict. On a held-object failure stop the launcher and reset the scene. See [Milestone 6 verification](docs/MILESTONE_06_VERIFICATION.md).

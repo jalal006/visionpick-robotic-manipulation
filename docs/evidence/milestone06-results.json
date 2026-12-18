@@ -1,0 +1,1069 @@
+{
+  "tested_sha": "562f7cf1805737ccf14eb002e881e2561e549581",
+  "attempts": [
+    {
+      "attempt": "base",
+      "exit": 0,
+      "ready": true,
+      "directory": "logs/pick-place-eRv2bs",
+      "observer": {
+        "status": "PASS",
+        "lift_m": 0.08997842907288078,
+        "relative_drift_m": 0.0005092577710747469,
+        "relative_rotation_rad": 0.00377117806892568,
+        "initial": [
+          0.723682281655582,
+          -0.23384860522097498,
+          0.3099994331291802
+        ],
+        "final": [
+          0.5194626088834395,
+          -0.30763822235091387,
+          0.3159999743828755
+        ],
+        "retreat_m": 0.08965673043415716,
+        "elapsed_sim_s": 47.607000000000006,
+        "stability_s": 1.0430000000000001,
+        "samples": 1108
+      },
+      "exits": "client_exit=0 observer_exit=0",
+      "execute_requested": 7,
+      "events": [
+        {
+          "sim_ns": 49282000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 49280000000,
+          "command": 0.004,
+          "measured": [
+            0.005243880134024392,
+            0.01064968817428105
+          ],
+          "opening": 0.03189356830830544,
+          "stamp_ns": 49276000000
+        },
+        {
+          "sim_ns": 63838000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.023954714306732097,
+            0.023948722837461637
+          ],
+          "opening": 0.06390343714419373,
+          "stamp_ns": 63837000000
+        },
+        {
+          "sim_ns": 66832000000,
+          "event": "cycle_complete"
+        }
+      ],
+      "revision": "baseline",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true seed:=26",
+      "check": "python3 scripts/verify_jaws.py && bash scripts/run_pick_place.sh"
+    },
+    {
+      "attempt": "screen",
+      "exit": 0,
+      "ready": true,
+      "synthetic_probes": [
+        {
+          "label": "red_0.4",
+          "tcp_m": [
+            0.717,
+            -0.17,
+            0.4
+          ],
+          "yaw_deg": 40,
+          "accepted": true,
+          "checked_states": 2353
+        },
+        {
+          "label": "red_0.4",
+          "tcp_m": [
+            0.717,
+            -0.17,
+            0.4
+          ],
+          "yaw_deg": 220,
+          "accepted": true,
+          "checked_states": 420
+        },
+        {
+          "label": "red_0.31",
+          "tcp_m": [
+            0.717,
+            -0.17,
+            0.31
+          ],
+          "yaw_deg": 40,
+          "accepted": true,
+          "checked_states": 852
+        },
+        {
+          "label": "red_0.31",
+          "tcp_m": [
+            0.717,
+            -0.17,
+            0.31
+          ],
+          "yaw_deg": 220,
+          "accepted": true,
+          "checked_states": 513
+        },
+        {
+          "label": "green_0.4",
+          "tcp_m": [
+            0.705,
+            -0.3,
+            0.4
+          ],
+          "yaw_deg": 140,
+          "accepted": false,
+          "reason": "Expected a valid plan for green_0.4: 99999"
+        },
+        {
+          "label": "green_0.4",
+          "tcp_m": [
+            0.705,
+            -0.3,
+            0.4
+          ],
+          "yaw_deg": 320,
+          "accepted": true,
+          "checked_states": 694
+        },
+        {
+          "label": "green_0.31",
+          "tcp_m": [
+            0.705,
+            -0.3,
+            0.31
+          ],
+          "yaw_deg": 140,
+          "accepted": true,
+          "checked_states": 501
+        },
+        {
+          "label": "green_0.31",
+          "tcp_m": [
+            0.705,
+            -0.3,
+            0.31
+          ],
+          "yaw_deg": 320,
+          "accepted": true,
+          "checked_states": 1313
+        },
+        {
+          "label": "bin1_0.40700000000000003",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.40700000000000003
+          ],
+          "yaw_deg": 40,
+          "accepted": true,
+          "checked_states": 665
+        },
+        {
+          "label": "bin1_0.40700000000000003",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.40700000000000003
+          ],
+          "yaw_deg": 220,
+          "accepted": false,
+          "reason": "Expected a valid plan for bin1_0.40700000000000003: 99999"
+        },
+        {
+          "label": "bin1_0.317",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.317
+          ],
+          "yaw_deg": 40,
+          "accepted": false,
+          "reason": "Planned path is in collision: {'valid': False, 'contacts': [('visionpick_tray_y_negative', 'left_pad')]}"
+        },
+        {
+          "label": "bin1_0.317",
+          "tcp_m": [
+            0.52,
+            -0.31,
+            0.317
+          ],
+          "yaw_deg": 220,
+          "accepted": true,
+          "checked_states": 608
+        },
+        {
+          "label": "bin2_0.40700000000000003",
+          "tcp_m": [
+            0.49,
+            -0.13,
+            0.40700000000000003
+          ],
+          "yaw_deg": 140,
+          "accepted": true,
+          "checked_states": 852
+        },
+        {
+          "label": "bin2_0.40700000000000003",
+          "tcp_m": [
+            0.49,
+            -0.13,
+            0.40700000000000003
+          ],
+          "yaw_deg": 320,
+          "accepted": true,
+          "checked_states": 1391
+        },
+        {
+          "label": "bin2_0.317",
+          "tcp_m": [
+            0.49,
+            -0.13,
+            0.317
+          ],
+          "yaw_deg": 140,
+          "accepted": true,
+          "checked_states": 1043
+        },
+        {
+          "label": "bin2_0.317",
+          "tcp_m": [
+            0.49,
+            -0.13,
+            0.317
+          ],
+          "yaw_deg": 320,
+          "accepted": true,
+          "checked_states": 1313
+        }
+      ],
+      "execute_requested": 0,
+      "events": [],
+      "revision": "baseline",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true empty:=true seed:=26",
+      "check": "bash -e logs/m6/screen"
+    },
+    {
+      "attempt": "dev61",
+      "exit": 1,
+      "ready": true,
+      "directory": "logs/pick-place-zboKdo",
+      "observer": {
+        "status": "FAIL",
+        "reason": "No stable fresh unique camera target"
+      },
+      "exits": "client_exit=1 observer_exit=1",
+      "execute_requested": 0,
+      "events": [
+        {
+          "sim_ns": 33646000000,
+          "event": "FAIL",
+          "reason": "No stable fresh unique camera target",
+          "holding": false,
+          "color": "red"
+        }
+      ],
+      "failure": {
+        "utc": "2026-12-18T14:26:29.800839+00:00",
+        "sim_ns": 33646000000,
+        "event": "FAIL",
+        "reason": "No stable fresh unique camera target",
+        "holding": false,
+        "color": "red",
+        "stage": "acquire"
+      },
+      "revision": "development",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=normal",
+      "check": "python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort"
+    },
+    {
+      "attempt": "image",
+      "exit": 2,
+      "ready": true,
+      "execute_requested": 0,
+      "events": [],
+      "revision": "development",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61",
+      "check": "ros2 action list -t --no-daemon; PYTHONPATH=scripts:$PYTHONPATH python3 logs/m6/image.py",
+      "note": "Unsupported CLI flag, separate passive subscriber saw red alone."
+    },
+    {
+      "attempt": "dev2",
+      "exit": 1,
+      "ready": true,
+      "directory": "logs/pick-place-6Op4l7",
+      "observer": {
+        "status": "FAIL",
+        "reason": "Expected a valid plan for carry: 99999"
+      },
+      "exits": "client_exit=1 observer_exit=1",
+      "execute_requested": 12,
+      "events": [
+        {
+          "sim_ns": 26055000000,
+          "event": "scene_acquired",
+          "stamp_ns": 26000000000,
+          "after_ns": 25256000000,
+          "observations": {
+            "red": [
+              0.7258274923126694,
+              -0.1720406688761741,
+              0.31,
+              0.7853982263985491
+            ],
+            "green": [
+              0.7233844577655645,
+              -0.30144514554313545,
+              0.31,
+              2.5127963584151205
+            ]
+          },
+          "color": "red"
+        },
+        {
+          "sim_ns": 63662000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 63662000000,
+          "command": 0.004,
+          "measured": [
+            0.008526835681777842,
+            0.007425543270165557
+          ],
+          "opening": 0.0319523789519434,
+          "stamp_ns": 63656000000,
+          "color": "red"
+        },
+        {
+          "sim_ns": 77178000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.02397694471099338,
+            0.02397623604146271
+          ],
+          "opening": 0.0639531807524561,
+          "stamp_ns": 77178000000,
+          "color": "red"
+        },
+        {
+          "sim_ns": 80360000000,
+          "event": "cycle_complete",
+          "color": "red"
+        },
+        {
+          "sim_ns": 85014000000,
+          "event": "settled",
+          "label": "camera_clear",
+          "tcp": [
+            0.47006380142938603,
+            -0.32017628136478204,
+            0.5601097116803782
+          ],
+          "color": "red"
+        },
+        {
+          "sim_ns": 85825000000,
+          "event": "scene_acquired",
+          "stamp_ns": 85800000000,
+          "after_ns": 85045000000,
+          "observations": {
+            "green": [
+              0.7233844577655645,
+              -0.30144514554313545,
+              0.31,
+              2.5127963584151205
+            ]
+          },
+          "color": "green"
+        },
+        {
+          "sim_ns": 153342000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 153339000000,
+          "command": 0.004,
+          "measured": [
+            0.00801272347804288,
+            0.007982587643172232
+          ],
+          "opening": 0.03199531112121511,
+          "stamp_ns": 153334000000,
+          "color": "green"
+        },
+        {
+          "sim_ns": 158437000000,
+          "event": "candidate_rejected",
+          "label": "carry",
+          "yaw": 2.5127963584151205,
+          "reason": "Expected a valid plan for carry: 99999",
+          "color": "green"
+        },
+        {
+          "sim_ns": 158437000000,
+          "event": "FAIL",
+          "reason": "Expected a valid plan for carry: 99999",
+          "holding": true,
+          "color": "green"
+        }
+      ],
+      "failure": {
+        "utc": "2026-12-18T14:30:16.310059+00:00",
+        "sim_ns": 158437000000,
+        "event": "FAIL",
+        "reason": "Expected a valid plan for carry: 99999",
+        "holding": true,
+        "color": "green",
+        "stage": "carry"
+      },
+      "revision": "development",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=normal",
+      "check": "ros2 action list -t; python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort"
+    },
+    {
+      "attempt": "ambiguous",
+      "exit": 1,
+      "ready": true,
+      "duplicate_rejection": true,
+      "execute_requested": 0,
+      "events": [
+        {
+          "sim_ns": 34443000000,
+          "event": "FAIL",
+          "reason": "No stable fresh unique camera target",
+          "holding": false,
+          "color": "red"
+        }
+      ],
+      "failure": {
+        "utc": "2026-12-18T14:31:12.036433+00:00",
+        "sim_ns": 34443000000,
+        "event": "FAIL",
+        "reason": "No stable fresh unique camera target",
+        "holding": false,
+        "color": "red",
+        "stage": "acquire"
+      },
+      "revision": "7962d70",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=ambiguous",
+      "check": "python3 scripts/pick_place.py --sort --log logs/m6/ambiguous.jsonl"
+    },
+    {
+      "attempt": "unreachable",
+      "exit": 1,
+      "ready": true,
+      "execute_requested": 0,
+      "events": [
+        {
+          "sim_ns": 11830000000,
+          "event": "scene_acquired",
+          "stamp_ns": 11800000000,
+          "after_ns": 9987000000,
+          "observations": {
+            "red": [
+              0.9888048897620674,
+              -0.15893410376795983,
+              0.31,
+              0.7853982263985491
+            ],
+            "green": [
+              0.7214464835547358,
+              -0.2796996786742067,
+              0.31,
+              2.514284399732236
+            ]
+          },
+          "color": "red"
+        },
+        {
+          "sim_ns": 12853000000,
+          "event": "candidate_rejected",
+          "label": "preflight",
+          "yaw": 0.7853982263985491,
+          "reason": "No collision-free IK for [0.9888048897620674, -0.15893410376795983, 0.4]: -31",
+          "color": "red"
+        },
+        {
+          "sim_ns": 13828000000,
+          "event": "candidate_rejected",
+          "label": "preflight",
+          "yaw": 3.926990879988342,
+          "reason": "No collision-free IK for [0.9888048897620674, -0.15893410376795983, 0.4]: -31",
+          "color": "red"
+        },
+        {
+          "sim_ns": 13828000000,
+          "event": "FAIL",
+          "reason": "No reachable pickup orientation",
+          "holding": false,
+          "color": "red"
+        }
+      ],
+      "failure": {
+        "utc": "2026-12-18T14:31:46.340814+00:00",
+        "sim_ns": 13828000000,
+        "event": "FAIL",
+        "reason": "No reachable pickup orientation",
+        "holding": false,
+        "color": "red",
+        "stage": "preflight"
+      },
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=unreachable",
+      "check": "python3 scripts/pick_place.py --sort --log logs/m6/unreachable.jsonl"
+    },
+    {
+      "attempt": "server61",
+      "exit": 0,
+      "ready": true,
+      "directory": "logs/pick-place-ncAr8u",
+      "observer": {
+        "status": "PASS",
+        "objects": {
+          "red": {
+            "lift_m": 0.09074037221403192,
+            "relative_drift_m": 0.00046534258943723393,
+            "relative_rotation_rad": 0.006749804100201312,
+            "initial": [
+              0.7234503869238149,
+              -0.1579897744286734,
+              0.3099994331291802
+            ],
+            "final": [
+              0.5200484431569766,
+              -0.31147019499052386,
+              0.3159999541444967
+            ],
+            "retreat_m": 0.08942983431347158,
+            "elapsed_sim_s": 53.441,
+            "stability_s": 54.509,
+            "samples": 2353,
+            "bin": [
+              0.52,
+              -0.31
+            ],
+            "stamp_ns": 32600000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 632,
+              "pregrasp": 98,
+              "descend": 74,
+              "lift": 74,
+              "carry": 125,
+              "place": 59,
+              "retreat": 59,
+              "camera_clear": 104
+            },
+            "released": true,
+            "stable_inside": true
+          },
+          "green": {
+            "lift_m": 0.08868226479195113,
+            "relative_drift_m": 9.182878099937921e-05,
+            "relative_rotation_rad": 0.00513385511883134,
+            "initial": [
+              0.7192824622778096,
+              -0.28007419512552123,
+              0.3099994331291802
+            ],
+            "final": [
+              0.4874310588655124,
+              -0.1314341990057608,
+              0.31599990394890326
+            ],
+            "retreat_m": 0.09030829140226339,
+            "elapsed_sim_s": 47.685,
+            "stability_s": 1.058,
+            "samples": 2353,
+            "bin": [
+              0.49,
+              -0.13
+            ],
+            "stamp_ns": 91800000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 344,
+              "pregrasp": 111,
+              "descend": 92,
+              "lift": 90,
+              "carry": 225,
+              "place": 57,
+              "retreat": 57
+            },
+            "released": true,
+            "stable_inside": true
+          }
+        }
+      },
+      "exits": "client_exit=0 observer_exit=0",
+      "execute_requested": 15,
+      "events": [
+        {
+          "sim_ns": 32626000000,
+          "event": "scene_acquired",
+          "stamp_ns": 32600000000,
+          "after_ns": 31811000000,
+          "observations": {
+            "red": [
+              0.7258274923126694,
+              -0.15935689702323302,
+              0.31,
+              0.7853982263985491
+            ],
+            "green": [
+              0.7214464835547358,
+              -0.2796996786742067,
+              0.31,
+              2.514284399732236
+            ]
+          },
+          "color": "red"
+        },
+        {
+          "sim_ns": 69637000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 69637000000,
+          "command": 0.004,
+          "measured": [
+            0.008234868599674974,
+            0.007732545644560918
+          ],
+          "opening": 0.031967414244235895,
+          "stamp_ns": 69630000000,
+          "color": "red"
+        },
+        {
+          "sim_ns": 82905000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.023970268647689193,
+            0.023966571685886975
+          ],
+          "opening": 0.06393684033357616,
+          "stamp_ns": 82904000000,
+          "color": "red"
+        },
+        {
+          "sim_ns": 86088000000,
+          "event": "cycle_complete",
+          "color": "red"
+        },
+        {
+          "sim_ns": 91040000000,
+          "event": "settled",
+          "label": "camera_clear",
+          "tcp": [
+            0.46954134287685134,
+            -0.32022970538121426,
+            0.5604092946029705
+          ],
+          "color": "red"
+        },
+        {
+          "sim_ns": 91830000000,
+          "event": "scene_acquired",
+          "stamp_ns": 91800000000,
+          "after_ns": 91065000000,
+          "observations": {
+            "green": [
+              0.7214464835547358,
+              -0.2796996786742067,
+              0.31,
+              2.514284399732236
+            ]
+          },
+          "color": "green"
+        },
+        {
+          "sim_ns": 118065000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 118063000000,
+          "command": 0.004,
+          "measured": [
+            0.006687154722929213,
+            0.009149622682424304
+          ],
+          "opening": 0.03183677740535352,
+          "stamp_ns": 118064000000,
+          "color": "green"
+        },
+        {
+          "sim_ns": 136151000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.023892772381776818,
+            0.023925226808463238
+          ],
+          "opening": 0.06381799919024006,
+          "stamp_ns": 136148000000,
+          "color": "green"
+        },
+        {
+          "sim_ns": 139536000000,
+          "event": "cycle_complete",
+          "color": "green"
+        },
+        {
+          "sim_ns": 139570000000,
+          "event": "sort_complete",
+          "color": "green"
+        }
+      ],
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=normal",
+      "check": "ros2 action list -t; python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort",
+      "max_gap_ms": 55.0
+    },
+    {
+      "attempt": "gui62",
+      "exit": 0,
+      "ready": true,
+      "directory": "logs/pick-place-k54xp3",
+      "observer": {
+        "status": "PASS",
+        "objects": {
+          "red": {
+            "lift_m": 0.08900285800817986,
+            "relative_drift_m": 5.6253415407850715e-05,
+            "relative_rotation_rad": 0.0041459895286171155,
+            "initial": [
+              0.7273519240928991,
+              -0.16144275798956761,
+              0.3099994331291802
+            ],
+            "final": [
+              0.5233518052699107,
+              -0.31108412578019556,
+              0.3159999445780781
+            ],
+            "retreat_m": 0.09064240281702109,
+            "elapsed_sim_s": 60.290000000000006,
+            "stability_s": 57.409000000000006,
+            "samples": 2760,
+            "bin": [
+              0.52,
+              -0.31
+            ],
+            "stamp_ns": 19600000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 722,
+              "pregrasp": 98,
+              "descend": 75,
+              "lift": 75,
+              "carry": 131,
+              "place": 57,
+              "retreat": 59,
+              "camera_clear": 104
+            },
+            "released": true,
+            "stable_inside": true
+          },
+          "green": {
+            "lift_m": 0.08924128575183549,
+            "relative_drift_m": 0.0008660297596604457,
+            "relative_rotation_rad": 0.0031812618113050695,
+            "initial": [
+              0.7189524351028339,
+              -0.27921148765191983,
+              0.3099994331291802
+            ],
+            "final": [
+              0.486714025657212,
+              -0.13115110141058578,
+              0.31599996575101846
+            ],
+            "retreat_m": 0.09017578699446441,
+            "elapsed_sim_s": 49.992000000000004,
+            "stability_s": 1.23,
+            "samples": 2760,
+            "bin": [
+              0.49,
+              -0.13
+            ],
+            "stamp_ns": 86200000000,
+            "method": "contact",
+            "checked_states": {
+              "approach": 345,
+              "pregrasp": 110,
+              "descend": 90,
+              "lift": 90,
+              "carry": 224,
+              "place": 57,
+              "retreat": 57
+            },
+            "released": true,
+            "stable_inside": true
+          }
+        }
+      },
+      "exits": "client_exit=0 observer_exit=0",
+      "execute_requested": 15,
+      "events": [
+        {
+          "sim_ns": 19640000000,
+          "event": "scene_acquired",
+          "stamp_ns": 19600000000,
+          "after_ns": 18471000000,
+          "observations": {
+            "red": [
+              0.7297794113878113,
+              -0.16278383454156004,
+              0.31,
+              0.849141452631506
+            ],
+            "green": [
+              0.721114731271721,
+              -0.2788959482830485,
+              0.31,
+              2.586098872212683
+            ]
+          },
+          "color": "red"
+        },
+        {
+          "sim_ns": 61990000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 61990000000,
+          "command": 0.004,
+          "measured": [
+            0.010601617122204789,
+            0.005328501626330223
+          ],
+          "opening": 0.03193011874853501,
+          "stamp_ns": 61988000000,
+          "color": "red"
+        },
+        {
+          "sim_ns": 76638000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.023919443456782062,
+            0.023885153192395946
+          ],
+          "opening": 0.06380459664917801,
+          "stamp_ns": 76635000000,
+          "color": "red"
+        },
+        {
+          "sim_ns": 80017000000,
+          "event": "cycle_complete",
+          "color": "red"
+        },
+        {
+          "sim_ns": 85273000000,
+          "event": "settled",
+          "label": "camera_clear",
+          "tcp": [
+            0.4693989514583293,
+            -0.320459986201522,
+            0.5609546681533224
+          ],
+          "color": "red"
+        },
+        {
+          "sim_ns": 86246000000,
+          "event": "scene_acquired",
+          "stamp_ns": 86200000000,
+          "after_ns": 85431000000,
+          "observations": {
+            "green": [
+              0.721114731271721,
+              -0.2788959482830485,
+              0.31,
+              2.586098872212683
+            ]
+          },
+          "color": "green"
+        },
+        {
+          "sim_ns": 114127000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 114125000000,
+          "command": 0.004,
+          "measured": [
+            0.004211941773205599,
+            0.011724756986242897
+          ],
+          "opening": 0.0319366987594485,
+          "stamp_ns": 114124000000,
+          "color": "green"
+        },
+        {
+          "sim_ns": 132973000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.02387912747883727,
+            0.02391557028257736
+          ],
+          "opening": 0.06379469776141464,
+          "stamp_ns": 132971000000,
+          "color": "green"
+        },
+        {
+          "sim_ns": 136263000000,
+          "event": "cycle_complete",
+          "color": "green"
+        },
+        {
+          "sim_ns": 136295000000,
+          "event": "sort_complete",
+          "color": "green"
+        }
+      ],
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_workcell.sh gui:=true camera:=true localize:=true manipulate:=true sort:=true seed:=62 sort_case:=normal",
+      "check": "ros2 action list -t; python3 scripts/verify_jaws.py --sort && bash scripts/run_pick_place.sh --sort",
+      "max_gap_ms": 57.0
+    },
+    {
+      "attempt": "duplicate",
+      "exit": 1,
+      "ready": true,
+      "duplicate_rejection": true,
+      "execute_requested": 0,
+      "events": [
+        {
+          "sim_ns": 24939000000,
+          "event": "FAIL",
+          "reason": "No stable fresh unique camera target",
+          "holding": false,
+          "color": "red"
+        }
+      ],
+      "failure": {
+        "utc": "2026-12-18T14:39:21.897425+00:00",
+        "sim_ns": 24939000000,
+        "event": "FAIL",
+        "reason": "No stable fresh unique camera target",
+        "holding": false,
+        "color": "red",
+        "stage": "acquire"
+      },
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true sort:=true seed:=61 sort_case:=ambiguous",
+      "check": "python3 scripts/pick_place.py --sort --log logs/m6/duplicate.jsonl"
+    },
+    {
+      "attempt": "m5",
+      "exit": 0,
+      "ready": true,
+      "directory": "logs/pick-place-CilF5M",
+      "observer": {
+        "status": "PASS",
+        "lift_m": 0.08993653969435667,
+        "relative_drift_m": 0.0005910637216384198,
+        "relative_rotation_rad": 0.0034557229358173815,
+        "initial": [
+          0.723682281655582,
+          -0.23384860522097498,
+          0.3099994331291802
+        ],
+        "final": [
+          0.5158386428490389,
+          -0.31123213112576303,
+          0.3159998558913123
+        ],
+        "retreat_m": 0.09029470177246357,
+        "elapsed_sim_s": 64.274,
+        "stability_s": 1.105,
+        "samples": 1442
+      },
+      "exits": "client_exit=0 observer_exit=0",
+      "execute_requested": 7,
+      "events": [
+        {
+          "sim_ns": 76539000000,
+          "event": "grasp",
+          "mode": "contact",
+          "contact_stamp_ns": 76539000000,
+          "command": 0.004,
+          "measured": [
+            0.005570192630064007,
+            0.010312551577725893
+          ],
+          "opening": 0.0318827442077899,
+          "stamp_ns": 76530000000
+        },
+        {
+          "sim_ns": 91328000000,
+          "event": "release",
+          "command": 0.024,
+          "measured": [
+            0.023931108250286028,
+            0.023958662911636328
+          ],
+          "opening": 0.06388977116192235,
+          "stamp_ns": 91326000000
+        },
+        {
+          "sim_ns": 94497000000,
+          "event": "cycle_complete"
+        }
+      ],
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true manipulate:=true seed:=26",
+      "check": "python3 scripts/verify_jaws.py && bash scripts/run_pick_place.sh"
+    },
+    {
+      "attempt": "m4",
+      "exit": 1,
+      "ready": false,
+      "startup_error": "[python3-13] WORKCELL SCENE FAILED: ROS response timeout",
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true seed:=25",
+      "check": null
+    },
+    {
+      "attempt": "m3",
+      "exit": 0,
+      "ready": true,
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true seed:=7",
+      "check": "python3 scripts/verify_camera.py --output logs/m6/camera"
+    },
+    {
+      "attempt": "m2",
+      "exit": 0,
+      "ready": true,
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_workcell.sh gui:=false",
+      "check": "python3 scripts/verify_workcell.py"
+    },
+    {
+      "attempt": "m1",
+      "exit": 0,
+      "ready": null,
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_simulation.sh",
+      "check": "bash scripts/check_ros_interfaces.sh && python3 scripts/verify_motion.py --mode direct && python3 scripts/verify_motion.py --mode moveit && python3 scripts/verify_motion.py --mode direct --return-home"
+    },
+    {
+      "attempt": "m4retry",
+      "exit": 0,
+      "ready": true,
+      "events": [],
+      "revision": "tested_sha",
+      "launch": "bash scripts/launch_workcell.sh gui:=false camera:=true localize:=true seed:=25",
+      "check": "python3 scripts/verify_localization.py --seed 25 --output logs/m6/localization"
+    }
+  ],
+  "baseline_sha": "ebc6aebdcfc51b1de782fbd818d5ae61d816a9ba",
+  "baseline_tests": 109,
+  "pytest": 121
+}
