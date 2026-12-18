@@ -102,6 +102,15 @@ class Cycle(WorkcellVerifier):
         return (self.bilateral_stamp > 0 and 0 <= age < 400_000_000 and
                 time.monotonic() - self.bilateral_received < .4)
 
+    def confirm_contact(self, label):
+        # /clock and the bridge use independent queues. A contact can arrive
+        # just before its clock tick. Never accept negative age or extend the
+        # loss deadline checked on every spin in wait().
+        if not self.fresh_bilateral():
+            self.event('contact_wait', label=label, stamp_ns=self.bilateral_stamp)
+            self.wait(self.fresh_bilateral, .4, 'No fresh contact before '+label)
+        self.event('contact_confirmed', label=label, stamp_ns=self.bilateral_stamp)
+
     def scene(self):
         req=GetPlanningScene.Request()
         req.components.components=(PlanningSceneComponents.ROBOT_STATE |
@@ -253,8 +262,8 @@ class Cycle(WorkcellVerifier):
             self.verify_occupancy()
             if label != 'camera_clear':
                 self.check_payload(self.holding,self.active_box)
-        if self.guard_contact and not self.fresh_bilateral():
-            raise RuntimeError('No fresh contact before '+label)
+        if self.guard_contact:
+            self.confirm_contact(label)
         goal=ExecuteTrajectory.Goal(trajectory=traj,controllers=[self.args.controller])
         self.event('execute_requested',label=label,point=point,yaw=candidate,checks=checks)
         self.gazebo.check_contacts()

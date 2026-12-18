@@ -272,3 +272,29 @@ def test_wrong_bin_and_late_displacement_fail():
     rows[-1]['block'][:2]=BINS['green']
     with pytest.raises(ValueError,match='tray'):
         evaluate(rows,events,SIZE,BINS['red'])
+
+
+def test_contact_must_be_current_even_if_bridge_precedes_clock():
+    from unittest.mock import Mock
+    from pick_place import Cycle
+    import time
+    node = Mock()
+    node.bilateral_stamp = 10**9
+    node.bilateral_received = time.monotonic()
+    now = node.get_clock().now.return_value
+    now.nanoseconds = 10**9 - 1
+    node.fresh_bilateral = lambda: Cycle.fresh_bilateral(node)
+
+    def tick(condition, timeout, reason):
+        assert timeout == .4 and not condition()
+        now.nanoseconds += 1
+        assert condition()
+
+    node.wait.side_effect = tick
+    Cycle.confirm_contact(node, 'carry')
+    node.wait.assert_called_once()
+    now.nanoseconds += 400_000_000
+    assert not node.fresh_bilateral()
+    node.wait.side_effect = TimeoutError('stale')
+    with pytest.raises(TimeoutError):
+        Cycle.confirm_contact(node, 'carry')
