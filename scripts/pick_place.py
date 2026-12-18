@@ -191,6 +191,10 @@ class Cycle(WorkcellVerifier):
         seed = measured
         if abs(measured[2]) < .1:
             seed = [-.55, -1.35, 1.15, -1.37, -1.57, 0.]
+        # Prefer the same elbow branch used at staging. This is only an IK
+        # initial guess. MoveGroup still plans from the measured joint state.
+        if self.sorting and self.stage in ('preflight','pregrasp'):
+            seed = [-.55, -.90, .45, -1.12, -1.57, measured[5]]
         ik.robot_state.joint_state.position=seed
         ik.avoid_collisions=True
         ik.timeout.sec=1
